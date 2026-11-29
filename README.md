@@ -97,6 +97,25 @@
       <a href="https://yogupro.github.io/open-motion/12-voice-particles-webgl/index.html">在线体验</a> · <a href="./12-voice-particles-webgl/README.md">案例资料</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <strong>卡片状态切换 · 光带折射</strong><br>
+      点击卡片重播，观察转账虹彩向上扫过、充值绿光向下展开，以及底部卡片从左向右更新。<br>
+      <a href="https://yogupro.github.io/open-motion/13-prism-transitions-webgl/index.html">在线体验</a>
+    </td>
+    <td width="50%">
+      <strong>3D 光谱文字丝带</strong><br>
+      文字在起伏的丝带上逐字解码。拖动画面旋转视角，按空格暂停。<br>
+      <a href="https://yogupro.github.io/open-motion/14-kinetic-type-ribbons-webgl/index.html">在线体验</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <strong>跑步步频与海拔点阵遥测</strong><br>
+      切换公里和英里，观察指标联动换算，或拖动图表跳转时间轴。<br>
+      <a href="https://yogupro.github.io/open-motion/15-run-cadence-telemetry/index.html">在线体验</a>
+    </td>
+  </tr>
 </table>
 
 ## 资料索引
@@ -115,6 +134,9 @@
 | 上滑转账 | 手势与 WebGL | [界面入口](./04-swipe-send/index.html) | [README](./04-swipe-send/README.md) · [原理速查手册](./04-swipe-send/上滑转账-微交互原理速查手册.md) |
 | 文档索引工作流 | Vue Flow 与 WebGL | [界面入口](./11-anuar-node-connections/index.html) | [README](./11-anuar-node-connections/README.md) |
 | 语音助手 · 粒子声波 | WebGL 粒子 | [界面入口](./12-voice-particles-webgl/index.html) | [README](./12-voice-particles-webgl/README.md) |
+| 卡片状态切换 · 光带折射 | WebGL 折射 | [界面入口](./13-prism-transitions-webgl/index.html) | [动效逻辑](./13-prism-transitions-webgl/motion.js) · [光学效果](./13-prism-transitions-webgl/optics.js) |
+| 3D 光谱文字丝带 | WebGL 3D 文字 | [界面入口](./14-kinetic-type-ribbons-webgl/index.html) | [丝带几何](./14-kinetic-type-ribbons-webgl/ribbons.js) · [渲染器](./14-kinetic-type-ribbons-webgl/renderer.js) |
+| 跑步步频与海拔点阵遥测 | Canvas 与弹簧动画 | [界面入口](./15-run-cadence-telemetry/index.html) | [遥测模拟](./15-run-cadence-telemetry/simulation.js) · [图表绘制](./15-run-cadence-telemetry/chart.js) |
 
 ## 关于智慧力量
 

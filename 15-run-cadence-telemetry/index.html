@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0c0c" />
+  <link rel="icon" href="data:," />
+  <title>跑步步频与海拔遥测</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="viewport" id="viewport" aria-label="实时跑步步频与海拔遥测">
+    <header class="topbar">
+      <div class="run-clock" aria-live="off">
+        <span>跑步</span><span class="sep" aria-hidden="true"></span><span id="clock-elapsed">13:00</span><span> / 40:00</span>
+      </div>
+
+      <div class="unit-pill" id="unit-pill" role="radiogroup" aria-label="距离单位">
+        <div class="pill-thumb" id="pill-thumb" aria-hidden="true"></div>
+        <button type="button" class="pill-btn is-active" id="btn-km" role="radio" aria-checked="true" data-unit="km">公里</button>
+        <button type="button" class="pill-btn" id="btn-mi" role="radio" aria-checked="false" data-unit="mi">英里</button>
+      </div>
+    </header>
+
+    <section class="stage-wrap">
+      <div class="dashboard" id="dashboard">
+        <!-- Left Y-axis labels gutter (40px wide) -->
+        <aside class="y-gutter" aria-hidden="true">
+          <span class="y-unit y-spm">步频</span>
+          <span class="y-tick y-200">200</span>
+          <span class="y-tick y-180">180</span>
+          <span class="y-tick y-160">160</span>
+          <span class="y-tick y-140">140</span>
+          <span class="y-unit y-elev">海拔</span>
+        </aside>
+
+        <!-- Main 520px plot + bottom telemetry column -->
+        <div class="plot-column">
+          <!-- Dynamic cursor callout -->
+          <div class="callout-track">
+            <div class="callout" id="callout">
+              <span id="callout-spm">170 步/分</span><span class="callout-grade" id="callout-grade" hidden><span class="sep" aria-hidden="true"></span><span id="callout-grade-text"></span></span>
+            </div>
+          </div>
+
+          <!-- High-DPI dot-matrix canvas (SPM + ELEV + gridlines + ticks) -->
+          <div class="chart-stage" id="chart-stage" role="slider" tabindex="0" aria-label="跑步时间轴进度" aria-valuemin="0" aria-valuemax="40" aria-valuenow="13" aria-valuetext="13:00 / 40:00">
+            <canvas id="telemetry-canvas" aria-hidden="true"></canvas>
+
+            <div class="ref-label" aria-hidden="true">
+              170 步/分<span class="sep sep-sm"></span>由此进入高效区
+            </div>
+
+            <div class="elev-stats" id="elev-stats" aria-hidden="true">
+              <span class="elev-item">
+                <svg class="arrow-icon" viewBox="0 0 8 10" aria-hidden="true"><path d="M4 9V1.5M1.4 4L4 1.4 6.6 4" /></svg>
+                <span id="elev-gain">8 米</span>
+              </span>
+              <span class="elev-item">
+                <svg class="arrow-icon" viewBox="0 0 8 10" aria-hidden="true"><path d="M4 1v7.5M1.4 6L4 8.6 6.6 6" /></svg>
+                <span id="elev-loss">5 米</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- X-axis minute labels -->
+          <div class="x-axis" aria-hidden="true">
+            <span style="left: 0%">0</span>
+            <span style="left: 12.5%">5</span>
+            <span style="left: 25%">10</span>
+            <span style="left: 37.5%">15</span>
+            <span style="left: 50%">20</span>
+            <span style="left: 62.5%">25</span>
+            <span style="left: 75%">30</span>
+            <span style="left: 87.5%">35</span>
+            <span style="left: 100%">40</span>
+          </div>
+
+          <!-- Bottom 4-column telemetry metrics -->
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-label">配速</div>
+              <div class="metric-main">
+                <span class="metric-val" id="val-pace">4:59</span>
+                <span class="metric-unit" id="unit-pace">/公里</span>
+              </div>
+              <div class="metric-sub" id="sub-pace">已跑 2.43 公里</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">速度</div>
+              <div class="metric-main">
+                <span class="metric-val" id="val-speed">12.0</span>
+                <span class="metric-unit" id="unit-speed">公里/时</span>
+              </div>
+              <div class="metric-sub" id="sub-speed">步幅 1.18 米</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">平均消耗</div>
+              <div class="metric-main">
+                <span class="metric-val" id="val-burn">920</span>
+                <span class="metric-unit">千卡/时</span>
+              </div>
+              <div class="metric-sub" id="sub-burn">累计 199 千卡</div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label metric-label-steps">
+                <span>步数</span>
+                <span class="step-dot" id="step-dot" aria-hidden="true"></span>
+              </div>
+              <div class="metric-main">
+                <span class="metric-val" id="val-steps">2,159</span>
+              </div>
+              <div class="metric-sub" id="sub-steps">每分钟 170 步</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

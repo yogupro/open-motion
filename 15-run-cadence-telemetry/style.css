@@ -1,0 +1,408 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c0c0c;
+  --fg: #eeeeee;
+  --muted: #707070;
+  --dim: #3c3c3c;
+  --pill-bg: #161616;
+  --pill-border: #282828;
+  --pill-thumb: #2e2e2e;
+  --step-rest: #383838;
+  --font-mono: "Geist Mono", Menlo, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", ui-monospace, monospace;
+  --s: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top bar hugs viewport corners cleanly at every aspect ratio */
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16px * var(--s)) calc(16px * var(--s)) 0;
+  pointer-events: none;
+}
+
+.run-clock {
+  display: inline-flex;
+  align-items: center;
+  font-size: calc(14.6px * var(--s));
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: var(--fg);
+  white-space: pre;
+  transform: translateY(calc(-1.5px * var(--s)));
+}
+
+.sep {
+  display: inline-block;
+  width: calc(2.7px * var(--s));
+  height: calc(2.7px * var(--s));
+  background: currentColor;
+  margin: 0 calc(9px * var(--s));
+  vertical-align: middle;
+  flex: none;
+}
+
+.sep-sm {
+  width: calc(2.1px * var(--s));
+  height: calc(2.1px * var(--s));
+  margin: 0 calc(6.5px * var(--s));
+}
+
+/* Elastic KM / MI segmented control */
+.unit-pill {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: calc(92px * var(--s));
+  height: calc(30px * var(--s));
+  padding: calc(2px * var(--s));
+  border-radius: 9999px;
+  background: var(--pill-bg);
+  border: max(1px, calc(1px * var(--s))) solid var(--pill-border);
+  pointer-events: auto;
+}
+
+.pill-thumb {
+  position: absolute;
+  top: calc(2px * var(--s));
+  bottom: calc(2px * var(--s));
+  left: 0;
+  width: calc(43px * var(--s));
+  border-radius: 9999px;
+  background: var(--pill-thumb);
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.pill-btn {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  height: 100%;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: calc(11.4px * var(--s));
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pill-btn:hover {
+  color: #b4b4b4;
+}
+
+.pill-btn.is-active {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.pill-btn:focus-visible {
+  outline: 2px solid #4283f0;
+  outline-offset: 2px;
+}
+
+/* Dead-center telemetry dashboard */
+.stage-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.dashboard {
+  position: relative;
+  width: 560px;
+  height: 364px;
+  display: flex;
+  transform: translateY(calc(-1.5px * var(--s))) scale(var(--s));
+  transform-origin: center center;
+}
+
+/* Left Y-axis gutter (40px) */
+.y-gutter {
+  position: relative;
+  width: 40px;
+  height: 270px;
+  flex: none;
+}
+
+.y-gutter span {
+  position: absolute;
+  right: 13px;
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+
+.y-unit {
+  color: var(--dim);
+}
+
+.y-tick {
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+
+.y-spm { top: 4.5px; }
+.y-200 { top: 26px; }
+.y-180 { top: 70.33px; }
+.y-160 { top: 114.67px; }
+.y-140 { top: 159px; }
+.y-elev { top: 199.5px; }
+
+/* Main 520px plot + metrics column */
+.plot-column {
+  position: relative;
+  width: 520px;
+  flex: none;
+}
+
+/* Dynamic live callout above cursor hairline */
+.callout-track {
+  position: relative;
+  height: 15px;
+  width: 520px;
+}
+
+.callout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14.6px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: var(--fg);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.callout .sep {
+  width: 2.7px;
+  height: 2.7px;
+  margin: 0 9px;
+}
+
+.callout-grade {
+  display: inline-flex;
+  align-items: center;
+}
+
+.callout-grade[hidden] {
+  display: none;
+}
+
+/* Canvas container (520x248 logical px) */
+.chart-stage {
+  position: relative;
+  width: 520px;
+  height: 248px;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.chart-stage:focus-visible {
+  outline: 1px solid rgba(66, 131, 240, 0.65);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+#telemetry-canvas {
+  display: block;
+  width: 520px;
+  height: 248px;
+  pointer-events: none;
+}
+
+.ref-label {
+  position: absolute;
+  top: 57.5px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  color: var(--muted);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.ref-label .sep-sm {
+  width: 2px;
+  height: 2px;
+  margin: 0 7px;
+}
+
+.elev-stats {
+  position: absolute;
+  top: 184.5px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.elev-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.arrow-icon {
+  width: 6.5px;
+  height: 8.5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* X-axis numeric labels */
+.x-axis {
+  position: relative;
+  width: 520px;
+  height: 12px;
+  margin-top: 0.5px;
+}
+
+.x-axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 11.5px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* Bottom 4-column telemetry metrics row */
+.metrics {
+  display: grid;
+  grid-template-columns: 149.7px 133.3px 149.7px 87.3px;
+  width: 520px;
+  margin-top: 22px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.metric-label {
+  font-size: 12.2px;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.metric-label-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 7.5px;
+}
+
+.step-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--step-rest);
+  flex: none;
+  transform-origin: center center;
+  will-change: transform, background-color;
+}
+
+.metric-main {
+  display: flex;
+  align-items: baseline;
+  margin-top: 15px;
+  white-space: nowrap;
+}
+
+.metric-val {
+  font-size: 24.6px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.metric-unit {
+  font-size: 12.2px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-left: 5.5px;
+}
+
+.metric-sub {
+  margin-top: 10.5px;
+  font-size: 12.2px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-btn {
+    transition: none;
+  }
+}

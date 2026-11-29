@@ -99,21 +99,24 @@
   </tr>
   <tr valign="top">
     <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/13-prism-transitions-webgl/index.html"><img src="./assets/13-prism-transitions-webgl.webp" alt="虹彩光带扫过深色转账卡片，旁边是充值卡片和两张通知卡片" width="480"></a><br>
       <strong>卡片状态切换 · 光带折射</strong><br>
       点击卡片重播，观察转账虹彩向上扫过、充值绿光向下展开，以及底部卡片从左向右更新。<br>
-      <a href="https://yogupro.github.io/open-motion/13-prism-transitions-webgl/index.html">在线体验</a>
+      <a href="https://yogupro.github.io/open-motion/13-prism-transitions-webgl/index.html">在线体验</a> · <a href="./13-prism-transitions-webgl/README.md">案例资料</a>
     </td>
     <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/14-kinetic-type-ribbons-webgl/index.html"><img src="./assets/14-kinetic-type-ribbons-webgl.webp" alt="彩色文字沿黑色背景上起伏交织的丝带排列" width="480"></a><br>
       <strong>3D 光谱文字丝带</strong><br>
       文字在起伏的丝带上逐字解码。拖动画面旋转视角，按空格暂停。<br>
-      <a href="https://yogupro.github.io/open-motion/14-kinetic-type-ribbons-webgl/index.html">在线体验</a>
+      <a href="https://yogupro.github.io/open-motion/14-kinetic-type-ribbons-webgl/index.html">在线体验</a> · <a href="./14-kinetic-type-ribbons-webgl/README.md">案例资料</a>
     </td>
   </tr>
   <tr valign="top">
     <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/15-run-cadence-telemetry/index.html"><img src="./assets/15-run-cadence-telemetry.webp" alt="深色跑步面板中的步频与海拔点阵图，下方列出配速、距离、爬升和步数" width="480"></a><br>
       <strong>跑步步频与海拔点阵遥测</strong><br>
       切换公里和英里，观察指标联动换算，或拖动图表跳转时间轴。<br>
-      <a href="https://yogupro.github.io/open-motion/15-run-cadence-telemetry/index.html">在线体验</a>
+      <a href="https://yogupro.github.io/open-motion/15-run-cadence-telemetry/index.html">在线体验</a> · <a href="./15-run-cadence-telemetry/README.md">案例资料</a>
     </td>
   </tr>
 </table>
@@ -134,9 +137,9 @@
 | 上滑转账 | 手势与 WebGL | [界面入口](./04-swipe-send/index.html) | [README](./04-swipe-send/README.md) · [原理速查手册](./04-swipe-send/上滑转账-微交互原理速查手册.md) |
 | 文档索引工作流 | Vue Flow 与 WebGL | [界面入口](./11-anuar-node-connections/index.html) | [README](./11-anuar-node-connections/README.md) |
 | 语音助手 · 粒子声波 | WebGL 粒子 | [界面入口](./12-voice-particles-webgl/index.html) | [README](./12-voice-particles-webgl/README.md) |
-| 卡片状态切换 · 光带折射 | WebGL 折射 | [界面入口](./13-prism-transitions-webgl/index.html) | [动效逻辑](./13-prism-transitions-webgl/motion.js) · [光学效果](./13-prism-transitions-webgl/optics.js) |
-| 3D 光谱文字丝带 | WebGL 3D 文字 | [界面入口](./14-kinetic-type-ribbons-webgl/index.html) | [丝带几何](./14-kinetic-type-ribbons-webgl/ribbons.js) · [渲染器](./14-kinetic-type-ribbons-webgl/renderer.js) |
-| 跑步步频与海拔点阵遥测 | Canvas 与弹簧动画 | [界面入口](./15-run-cadence-telemetry/index.html) | [遥测模拟](./15-run-cadence-telemetry/simulation.js) · [图表绘制](./15-run-cadence-telemetry/chart.js) |
+| 卡片状态切换 · 光带折射 | WebGL 折射 | [界面入口](./13-prism-transitions-webgl/index.html) | [README](./13-prism-transitions-webgl/README.md) |
+| 3D 光谱文字丝带 | WebGL 3D 文字 | [界面入口](./14-kinetic-type-ribbons-webgl/index.html) | [README](./14-kinetic-type-ribbons-webgl/README.md) |
+| 跑步步频与海拔点阵遥测 | Canvas 与弹簧动画 | [界面入口](./15-run-cadence-telemetry/index.html) | [README](./15-run-cadence-telemetry/README.md) |
 
 ## 关于智慧力量
 

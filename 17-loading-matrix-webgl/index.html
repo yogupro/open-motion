@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>54 WebGL2 Loading Matrix (6×9)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="gl-canvas" aria-label="6x9 WebGL2 Loading Animations Matrix"></canvas>
+
+  <!-- Minimal Top HUD -->
+  <header class="hud-top">
+    <div class="hud-title">
+      <span class="dot-live"></span>
+      <span class="title-text">54 WebGL2 Loaders</span>
+      <span class="meta-sep">·</span>
+      <span id="hud-stats" class="hud-stats">6×9 · 1 ctx</span>
+    </div>
+
+    <div class="hud-controls">
+      <div class="seg" role="group" aria-label="Grid layout">
+        <button id="btn-6x9" class="seg-btn active" type="button">6×9</button>
+        <button id="btn-9x6" class="seg-btn" type="button">9×6</button>
+      </div>
+      <div class="seg" role="group" aria-label="Color mode">
+        <button id="btn-wave" class="seg-btn active" type="button">Wave</button>
+        <button id="btn-coral" class="seg-btn" type="button">Coral</button>
+        <button id="btn-white" class="seg-btn" type="button">White</button>
+      </div>
+      <button id="btn-compare" class="pill-btn" type="button" title="逐格对照原片" hidden>原片对照</button>
+      <button id="btn-bloom" class="pill-btn active" type="button">Bloom</button>
+      <button id="btn-pause" class="pill-btn" type="button" title="Space">Pause</button>
+    </div>
+  </header>
+
+  <!-- Side-by-Side Original vs WebGL2 Comparison Stage -->
+  <div id="compare-stage" class="compare-stage" hidden>
+    <div class="compare-slot slot-ref">
+      <div class="slot-label">
+        <span class="badge badge-ref">ORIGINAL</span>
+        <span id="ref-meta" class="slot-meta">112×112 · 60fps</span>
+      </div>
+      <video id="ref-video" loop muted playsinline preload="auto"></video>
+    </div>
+
+    <div id="slot-webgl" class="compare-slot slot-webgl">
+      <div class="slot-label">
+        <span class="badge badge-gl">WEBGL2</span>
+        <span id="gl-meta" class="slot-meta">SDF + MRT Bloom</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hover / Inspector Caption -->
+  <div id="hud-caption" class="hud-caption" aria-live="polite">
+    <span id="cap-index" class="cap-index">#01</span>
+    <span id="cap-name" class="cap-name">Pendulum Trail I</span>
+    <span id="cap-cat" class="cap-cat">Physics</span>
+    <span id="cap-hint" class="cap-hint">点击放大查看</span>
+  </div>
+
+  <!-- Inspector Navigation (visible when inspecting a single loader) -->
+  <div id="inspector-bar" class="inspector-bar" hidden>
+    <div class="scrub-wrap">
+      <input id="scrub-range" class="scrub-range" type="range" min="0" max="10" step="0.01" value="0" aria-label="Timeline scrub" />
+      <span id="scrub-time" class="scrub-time">0.00s</span>
+    </div>
+    <div class="inspector-row">
+      <button id="btn-prev" class="pill-btn" type="button" title="Previous (←)">← 上一个</button>
+      <div class="seg" role="group" aria-label="Playback speed">
+        <button class="seg-btn speed-btn" data-speed="0.25" type="button">0.25×</button>
+        <button class="seg-btn speed-btn" data-speed="0.5" type="button">0.5×</button>
+        <button class="seg-btn speed-btn active" data-speed="1" type="button">1×</button>
+      </div>
+      <button id="btn-toggle-ref" class="pill-btn" type="button" hidden>对照原片</button>
+      <button id="btn-back" class="pill-btn primary" type="button" title="Return to 6×9 (Esc)">返回 6×9</button>
+      <button id="btn-next" class="pill-btn" type="button" title="Next (→)">下一个 →</button>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

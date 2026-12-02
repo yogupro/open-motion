@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:," />
+  <title>BFCM 26 — Just another weekend on Vercel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Fixed Full-Viewport WebGL2 Canvas -->
+  <canvas id="gl-canvas" class="gl-canvas" aria-hidden="true"></canvas>
+  <div id="webgl-fallback" class="webgl-fallback" hidden>
+    <p>WebGL2 is required for the full 3D telemetry visualization.</p>
+  </div>
+
+  <!-- Fixed Top Navigation Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" id="brand-top" aria-label="Vercel BFCM 26 Home">
+        <svg class="vercel-mark" viewBox="0 0 76 65" fill="currentColor" aria-hidden="true">
+          <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" />
+        </svg>
+        <span class="brand-slash" aria-hidden="true">/</span>
+        <span class="brand-title">BFCM</span>
+        <span class="brand-badge">26</span>
+      </a>
+
+      <div class="live-strip" aria-live="off">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="live-word">LIVE</span>
+        <span class="live-range">BLACK FRIDAY <span class="live-arrow">→</span> CYBER MONDAY 2026</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-audio" aria-label="Toggle ambient audio" aria-pressed="false" title="Toggle ambient audio">
+          <span class="eq-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-tour" aria-label="Toggle cinematic auto-tour" aria-pressed="false" title="Auto-tour (Space)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true">
+            <path d="M3.2 12.2C5.4 11.8 7.1 9.8 8.3 8.1C9.5 6.4 10.6 5.2 12.4 4.3" />
+            <circle cx="12.5" cy="4.2" r="1.45" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-share" aria-label="Copy page link" title="Share link">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2.8v6.8" />
+            <path d="M5.4 5.3L8 2.7l2.6 2.6" />
+            <path d="M3.2 9.2v2.4a1.2 1.2 0 0 0 1.2 1.2h7.2a1.2 1.2 0 0 0 1.2-1.2V9.2" />
+          </svg>
+        </button>
+        <button type="button" class="nav-pill" id="btn-livestream">Join the livestream</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle Right-Edge Chapter Navigation Rail -->
+  <nav class="chapter-rail" id="chapter-rail" aria-label="Scene navigation"></nav>
+
+  <!-- Pinned San Jose Bottom-Left HUD (stagger-reveals on dive, exits on flip under horizon) -->
+  <section class="sanjose-pinned" id="ov-sanjose" aria-label="San Jose regional traffic">
+    <div class="container">
+      <div class="sanjose-block">
+        <h2 class="section-heading sj-item" id="sj-title">San Jose</h2>
+        <p class="section-meta sj-item" id="sj-sub">Served from SFO1, San Francisco</p>
+
+        <p class="sanjose-label sj-item" id="sj-label">Human requests/s (% of all human traffic)</p>
+        <div class="sanjose-metrics sj-item" id="sj-metrics">
+          <div class="sanjose-col">
+            <div class="metric-md tabular" id="num-sj-city">624</div>
+            <div class="metric-sub">San Jose</div>
+          </div>
+          <div class="sanjose-col">
+            <div class="metric-md tabular" id="num-sj-us">121,550</div>
+            <div class="metric-sub">United States (31%)</div>
+          </div>
+          <div class="sanjose-col">
+            <div class="metric-md tabular" id="num-sj-americas">198,355</div>
+            <div class="metric-sub">Americas (50%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Flowing Vertical Scroll Document (Lenis + GSAP ScrollTrigger) -->
+  <!-- Every section scrolls naturally UP through the viewport in 1:1 lockstep with the 3D WebGL2 camera! -->
+  <main id="top" class="scroll-root">
+    <!-- Chapter 1: Global World Map (0.0s–3.2s, scrolls naturally upward off screen on dive!) -->
+    <section class="story-section section-hero" id="sec-hero" aria-label="Global traffic overview">
+      <div class="hero-inner">
+        <h1 class="hero-title">Just another<br />weekend on Vercel</h1>
+        <div class="hero-counter-block">
+          <div class="metric-xl tabular" id="num-hero-requests">38,848,947,835</div>
+          <div class="metric-sub">Requests today (34× the web’s age in seconds)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: San Jose Dive + Oblique Region + Flip Under Horizon (3.2s–7.8s) -->
+    <section class="story-section section-sanjose-spacer" id="sec-sanjose" aria-hidden="true"></section>
+
+    <!-- Chapter 3: Total Requests Particle River (7.8s–11.4s — scrolls naturally up into view & out top!) -->
+    <section class="story-section section-river" id="sec-river" aria-label="Total requests telemetry">
+      <div class="river-stage">
+        <div class="river-head">
+          <div class="metric-xl tabular" id="num-river-requests">38,857,254,627</div>
+          <div class="metric-sub">Total requests today</div>
+        </div>
+
+        <div class="river-callout river-right-top">
+          <div class="metric-lg tabular" id="num-rps">871K</div>
+          <div class="metric-sub">Requests/s</div>
+        </div>
+
+        <div class="river-callout river-left-mid">
+          <div class="metric-lg tabular" id="num-fn">670K</div>
+          <div class="metric-sub">Function invocations/s</div>
+        </div>
+
+        <div class="river-callout river-right-bot">
+          <div class="metric-lg tabular" id="num-ai">2.68K</div>
+          <div class="metric-sub">AI Gateway requests/s</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: 5-Stream Traffic Classification Split (11.4s–14.8s) -->
+    <section class="story-section section-split" id="sec-split" aria-label="Traffic classification breakdown">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-col" data-tip="Verified browser sessions driven by human shoppers.">
+            <div class="metric-lg tabular">45%</div>
+            <div class="split-label">Humans</div>
+            <div class="split-rate tabular" id="num-s-humans">394,368/s</div>
+          </div>
+          <div class="split-col" data-tip="Autonomous AI shopping and tool-calling agents.">
+            <div class="metric-lg tabular">3%</div>
+            <div class="split-label">AI agents</div>
+            <div class="split-rate tabular" id="num-s-agents">24,155/s</div>
+          </div>
+          <div class="split-col" data-tip="Verified LLM search and indexing crawlers.">
+            <div class="metric-lg tabular">3%</div>
+            <div class="split-label">AI crawlers</div>
+            <div class="split-rate tabular" id="num-s-crawlers">28,641/s</div>
+          </div>
+          <div class="split-col" data-tip="Automated scrapers, monitors, and non-AI bots.">
+            <div class="metric-lg tabular">38%</div>
+            <div class="split-label">Other bots</div>
+            <div class="split-rate tabular" id="num-s-bots">327,666/s</div>
+          </div>
+          <div class="split-col" data-tip="Edge requests pending signature classification.">
+            <div class="metric-lg tabular">11%</div>
+            <div class="split-label">Unclassified</div>
+            <div class="split-rate tabular" id="num-s-unclass">95,849/s</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Firewall Mesh Interception (14.8s–18.4s) -->
+    <section class="story-section section-left-stat" id="sec-firewall" aria-label="Firewall actions">
+      <div class="container">
+        <div class="left-stat-block fw-offset">
+          <div class="metric-xl tabular" id="num-firewall">754,227,662</div>
+          <div class="metric-sub">Firewall actions today (11.5K/s)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Edge Cache Hits (18.4s–22.0s) -->
+    <section class="story-section section-left-stat" id="sec-cache" aria-label="Cache hits">
+      <div class="container">
+        <div class="left-stat-block cache-offset">
+          <div class="metric-xl tabular" id="num-cache">19,258,559,650</div>
+          <div class="metric-sub">Cache hits today (50%)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7: Hyperspace Burst + Inside BFCM 2026 (22.0s–26.8s) -->
+    <section class="story-section section-inside" id="sec-inside" aria-label="Inside BFCM 2026 Livestream">
+      <div class="container">
+        <div class="inside-block">
+          <h2 class="section-heading">Inside BFCM 2026</h2>
+          <p class="inside-copy">
+            Join Fabletics, Cozey, Domaine, Sonos and members of the Vercel team live on December 10 to talk through the weekend.
+          </p>
+          <button type="button" class="cta-white" id="btn-save-spot">Save your spot</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapters 8 & 9: Orb Collapse -> Neon City Boulevard -> High-Speed Flythrough -> Aerial Skyline (26.8s–34.2s) -->
+    <section class="story-section section-city-runway" id="sec-city" aria-hidden="true"></section>
+
+    <!-- Chapter 10: Shipping, Retail Leaders & Footer CTA (34.2s–40.0s) -->
+    <section class="editorial-band" id="editorial-band">
+      <div class="container">
+        <div class="shipping-section">
+          <h2 class="editorial-heading">Shipping through the busiest weekend</h2>
+          <div class="shipping-stats">
+            <div class="shipping-col">
+              <div class="metric-xl tabular" id="num-deploys">5,071,591</div>
+              <div class="metric-sub">Deployments today</div>
+            </div>
+            <div class="shipping-col">
+              <div class="metric-xl tabular" id="num-dps">139</div>
+              <div class="metric-sub">Deployments per second</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="leaders-section" id="leaders-section">
+          <div class="leaders-header">
+            <h2 class="editorial-heading">Retail leaders on Vercel</h2>
+            <p class="leaders-copy">
+              See how retailers build faster storefronts, improve conversion, and ship personalized experiences at scale.
+            </p>
+            <button type="button" class="pill-dark" id="btn-meet-leaders">Meet the leaders</button>
+          </div>
+
+          <div class="leaders-grid">
+            <figure class="leader-card" tabindex="0">
+              <img src="./assets/leader-1.webp" alt="Retail engineering leader portrait" loading="lazy" decoding="async" />
+              <figcaption class="leader-caption">
+                <span class="leader-brand">Fabletics</span>
+                <span class="leader-role">Global Digital Commerce</span>
+              </figcaption>
+            </figure>
+            <figure class="leader-card" tabindex="0">
+              <img src="./assets/leader-2.webp" alt="Retail product leader portrait" loading="lazy" decoding="async" />
+              <figcaption class="leader-caption">
+                <span class="leader-brand">Cozey</span>
+                <span class="leader-role">Storefront Architecture</span>
+              </figcaption>
+            </figure>
+            <figure class="leader-card" tabindex="0">
+              <img src="./assets/leader-3.webp" alt="Retail technology leader portrait" loading="lazy" decoding="async" />
+              <figcaption class="leader-caption">
+                <span class="leader-brand">Sonos</span>
+                <span class="leader-role">Direct-to-Consumer Engineering</span>
+              </figcaption>
+            </figure>
+            <figure class="leader-card" tabindex="0">
+              <img src="./assets/leader-4.webp" alt="Retail brand leader portrait" loading="lazy" decoding="async" />
+              <figcaption class="leader-caption">
+                <span class="leader-brand">Khaite</span>
+                <span class="leader-role">Luxury Brand Experience</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <footer class="footer-cta">
+          <h2 class="editorial-heading">Build what’s next for your brand on Vercel</h2>
+          <div class="footer-actions">
+            <button type="button" class="cta-white" id="btn-expert">Talk to an expert</button>
+            <button type="button" class="agent-pill" id="btn-onboard-agent" title="Copy agent onboarding prompt">
+              <span class="agent-icons" aria-hidden="true">
+                <span class="agent-dot">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+                    <path d="M8 2.5v11M2.5 8h11M4.1 4.1l7.8 7.8M11.9 4.1l-7.8 7.8" />
+                  </svg>
+                </span>
+                <span class="agent-dot">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <circle cx="8" cy="8" r="4.8" />
+                    <path d="M8 3.2c2 1.2 2 8.4 0 9.6M3.8 5.6c2.2 0 6.2 4.8 8.4 4.8M12.2 5.6c-2.2 0-6.2 4.8-8.4 4.8" />
+                  </svg>
+                </span>
+                <span class="agent-dot">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+                    <polygon points="8,2.4 13,5.2 13,10.8 8,13.6 3,10.8 3,5.2" />
+                    <path d="M8 2.4v5.6l5-2.8M8 8v5.6M8 8L3 5.2" />
+                  </svg>
+                </span>
+              </span>
+              <span class="agent-label" id="agent-label">Onboard your agent</span>
+              <svg class="copy-icon" id="agent-copy-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="7.2" height="7.2" rx="1.4" />
+                <path d="M3.8 10.5H3.3a1.2 1.2 0 0 1-1.2-1.2V3.3a1.2 1.2 0 0 1 1.2-1.2h6a1.2 1.2 0 0 1 1.2 1.2v.5" />
+              </svg>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Livestream / RSVP Modal -->
+  <div class="modal-backdrop" id="rsvp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rsvp-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span class="modal-eyebrow">LIVE SESSION · DEC 10, 2026</span>
+        <button type="button" class="modal-x" id="rsvp-close" aria-label="Close">×</button>
+      </div>
+      <h3 class="modal-title" id="rsvp-title">Inside BFCM 2026</h3>
+      <p class="modal-desc">
+        Hear directly from engineering leaders at Fabletics, Cozey, Domaine, Sonos, and Vercel on scaling storefronts through peak traffic.
+      </p>
+      <form class="rsvp-form" id="rsvp-form">
+        <input type="email" id="rsvp-email" required placeholder="you@company.com" autocomplete="email" />
+        <button type="submit" class="cta-white">Save your spot</button>
+      </form>
+      <p class="modal-status" id="rsvp-status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <script src="./vendor/lenis.min.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

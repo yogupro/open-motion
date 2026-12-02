@@ -118,6 +118,20 @@
       切换公里和英里，观察指标联动换算，或拖动图表跳转时间轴。<br>
       <a href="https://yogupro.github.io/open-motion/15-run-cadence-telemetry/index.html">在线体验</a> · <a href="./15-run-cadence-telemetry/README.md">案例资料</a>
     </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/17-loading-matrix-webgl/index.html"><img src="./assets/17-loading-matrix-webgl.webp" alt="深色网格上排列着 54 枚暖橙色加载动效" width="480"></a><br>
+      <strong>54 枚 WebGL2 加载动效矩阵</strong><br>
+      切换网格排列与配色，点击任意动效放大查看。<br>
+      <a href="https://yogupro.github.io/open-motion/17-loading-matrix-webgl/index.html">在线体验</a> · <a href="./17-loading-matrix-webgl/README.md">案例资料</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/18-vercel-bfcm-webgl/index.html"><img src="./assets/18-vercel-bfcm-webgl.webp" alt="深色页面上的白色全球流量点阵地图" width="480"></a><br>
+      <strong>Vercel BFCM 2026 · 全景数据流卷轴</strong><br>
+      滚动穿越全球流量、边缘缓存与品牌城市等十幕 WebGL 场景。<br>
+      <a href="https://yogupro.github.io/open-motion/18-vercel-bfcm-webgl/index.html">在线体验</a> · <a href="./18-vercel-bfcm-webgl/README.md">案例资料</a>
+    </td>
   </tr>
 </table>
 
@@ -140,6 +154,8 @@
 | 卡片状态切换 · 光带折射 | WebGL 折射 | [界面入口](./13-prism-transitions-webgl/index.html) | [README](./13-prism-transitions-webgl/README.md) |
 | 3D 光谱文字丝带 | WebGL 3D 文字 | [界面入口](./14-kinetic-type-ribbons-webgl/index.html) | [README](./14-kinetic-type-ribbons-webgl/README.md) |
 | 跑步步频与海拔点阵遥测 | Canvas 与弹簧动画 | [界面入口](./15-run-cadence-telemetry/index.html) | [README](./15-run-cadence-telemetry/README.md) |
+| 54 枚 WebGL2 加载动效矩阵 | WebGL 2 实例化与 HDR 泛光 | [界面入口](./17-loading-matrix-webgl/index.html) | [README](./17-loading-matrix-webgl/README.md) |
+| Vercel BFCM 2026 · 全景数据流卷轴 | WebGL 2 与滚动叙事 | [界面入口](./18-vercel-bfcm-webgl/index.html) | [README](./18-vercel-bfcm-webgl/README.md) |
 
 ## 关于智慧力量
 

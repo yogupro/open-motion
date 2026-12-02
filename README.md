@@ -2,6 +2,8 @@
   <img src="./assets/cover.webp" alt="OpenMotion · 智慧力量" width="1120">
 </h1>
 
+<p align="center"><strong>简体中文</strong> · <a href="./README.en.md" lang="en">English</a></p>
+
 <p align="center"><strong>开源 UI 微交互资料库</strong></p>
 <p align="center">从滑块、状态提示到加载与手势确认，每个案例都提供界面源码与动效拆解。</p>
 <p align="center">

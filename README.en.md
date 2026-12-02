@@ -1,0 +1,175 @@
+<h1 align="center">
+  <img src="./assets/cover.webp" alt="OpenMotion · Yogu" width="1120">
+</h1>
+
+<p align="center"><a href="./README.md" lang="zh-CN">简体中文</a> · <strong>English</strong></p>
+
+<p align="center"><strong>An open-source collection of UI microinteractions</strong></p>
+<p align="center">Explore sliders, status indicators, loading animations, and confirmation gestures through live demos, source code, and motion breakdowns.</p>
+<p align="center">
+  <strong><a href="https://yogupro.github.io/open-motion/">Live site</a></strong> · <a href="#case-gallery">Case gallery</a> · <a href="#source-index">Source index</a> · <a href="#about-yogu">About Yogu</a> · <a href="./LICENSE">MIT</a>
+</p>
+
+> Case references come from X (formerly Twitter). The original designs belong to their creators. OpenMotion provides implementations and motion breakdowns for learning.
+
+## Case Gallery
+
+<table>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/05-liquid-dock/index.html"><img src="./assets/05-liquid-dock.webp" alt="A draggable capsule and liquid-effect controls on a gradient background" width="480"></a><br>
+      <strong>Liquid Edge Dock</strong><br>
+      Drag the capsule away from the screen edge to see the liquid bridge stretch, break, and reconnect.<br>
+      <a href="https://yogupro.github.io/open-motion/05-liquid-dock/index.html">Live demo</a> · <a href="./05-liquid-dock/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/06-before-after-physics/index.html"><img src="./assets/06-before-after-physics.webp" alt="A draggable divider between an architectural blueprint and an interior rendering" width="480"></a><br>
+      <strong>Before / After Drag Comparison</strong><br>
+      Drag the same divider to compare spring, inertia, and snap behavior.<br>
+      <a href="https://yogupro.github.io/open-motion/06-before-after-physics/index.html">Live demo</a> · <a href="./06-before-after-physics/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/07-patient-funnel-webgl/index.html"><img src="./assets/07-patient-funnel-webgl.webp" alt="Patient counts and an orange particle funnel on a dark panel" width="480"></a><br>
+      <strong>Patient Flow Funnel</strong><br>
+      Switch between care scenarios to see the funnel outline, counts, and particles transition together.<br>
+      <a href="https://yogupro.github.io/open-motion/07-patient-funnel-webgl/index.html">Live demo</a> · <a href="./07-patient-funnel-webgl/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/02-agent-orb/"><img src="./assets/02-agent-orb.webp" alt="The Agent Orb dot globe with a row of state controls" width="480"></a><br>
+      <strong>Agent Orb</strong><br>
+      A single WebGL point-cloud sphere shows six agent states.<br>
+      <a href="https://yogupro.github.io/open-motion/02-agent-orb/">Live demo</a> · <a href="./02-agent-orb/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/01-codex-ultra-slider/codex-ultra-slider.html"><img src="./assets/01-codex-ultra-slider.webp" alt="A purple aurora filling the Codex Ultra slider track" width="480"></a><br>
+      <strong>Codex Ultra Power Slider</strong><br>
+      A spring-driven knob, an aurora fill, and particle feedback at each setting.<br>
+      <a href="https://yogupro.github.io/open-motion/01-codex-ultra-slider/codex-ultra-slider.html">Live demo</a> · <a href="./01-codex-ultra-slider/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/03-webgl-loading/"><img src="./assets/03-webgl-loading.webp" alt="A warm band of light and progress text at the bottom of an export dialog" width="480"></a><br>
+      <strong>Export Progress Glow</strong><br>
+      A warm band of light rises as the file summary comes into focus one line at a time.<br>
+      <a href="https://yogupro.github.io/open-motion/03-webgl-loading/">Live demo</a> · <a href="./03-webgl-loading/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/08-kippe-progress-motion/index.html"><img src="./assets/08-kippe-progress-motion.webp" alt="A paused progress line bent into a wave near its endpoint" width="480"></a><br>
+      <strong>Progress Line Pause and Springback</strong><br>
+      The line folds when paused, then unfolds from the bend and continues when resumed.<br>
+      <a href="https://yogupro.github.io/open-motion/08-kippe-progress-motion/index.html">Live demo</a> · <a href="./08-kippe-progress-motion/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/09-cutout-particles-webgl/index.html"><img src="./assets/09-cutout-particles-webgl.webp" alt="A lemon lifts away from the background and gains a white sticker outline" width="480"></a><br>
+      <strong>Cutout Particles and Highlight Outline</strong><br>
+      The photo background breaks into squares as the subject lifts and gains a white sticker outline.<br>
+      <a href="https://yogupro.github.io/open-motion/09-cutout-particles-webgl/index.html">Live demo</a> · <a href="./09-cutout-particles-webgl/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/10-tactile-button/index.html"><img src="./assets/10-tactile-button.webp" alt="A white pill button with a prismatic border and a red heart" width="480"></a><br>
+      <strong>Prism Glow Button</strong><br>
+      Hover to light up the prismatic border. Press to make the heart bounce.<br>
+      <a href="https://yogupro.github.io/open-motion/10-tactile-button/index.html">Live demo</a> · <a href="./10-tactile-button/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/04-swipe-send/"><img src="./assets/04-swipe-send.webp" alt="A dark transfer confirmation screen with a glowing button" width="480"></a><br>
+      <strong>Swipe to Send</strong><br>
+      Swipe past the confirmation threshold and release to reveal a glowing arrow and a refractive receipt.<br>
+      <a href="https://yogupro.github.io/open-motion/04-swipe-send/">Live demo</a> · <a href="./04-swipe-send/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/11-anuar-node-connections/index.html"><img src="./assets/11-anuar-node-connections.webp" alt="Illuminated connections between document intake, parsing, and index writing nodes" width="480"></a><br>
+      <strong>Document Indexing Workflow</strong><br>
+      Start the workflow to watch data packets move through intake, parsing, and index writing.<br>
+      <a href="https://yogupro.github.io/open-motion/11-anuar-node-connections/index.html">Live demo</a> · <a href="./11-anuar-node-connections/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/12-voice-particles-webgl/index.html"><img src="./assets/12-voice-particles-webgl.webp" alt="Colorful particle waves along the bottom of two dark voice panels" width="480"></a><br>
+      <strong>Voice Assistant Particle Waves</strong><br>
+      Two independent panels show listening and thinking states with animated particle waves.<br>
+      <a href="https://yogupro.github.io/open-motion/12-voice-particles-webgl/index.html">Live demo</a> · <a href="./12-voice-particles-webgl/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/13-prism-transitions-webgl/index.html"><img src="./assets/13-prism-transitions-webgl.webp" alt="An iridescent band sweeps across a transfer card beside a top-up card and two notifications" width="480"></a><br>
+      <strong>Refractive Card Transitions</strong><br>
+      Click to replay. The transfer glow sweeps upward, the green top-up glow moves down, and the bottom cards update left to right.<br>
+      <a href="https://yogupro.github.io/open-motion/13-prism-transitions-webgl/index.html">Live demo</a> · <a href="./13-prism-transitions-webgl/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/14-kinetic-type-ribbons-webgl/index.html"><img src="./assets/14-kinetic-type-ribbons-webgl.webp" alt="Colorful text arranged along interwoven ribbons on a black background" width="480"></a><br>
+      <strong>3D Spectrum Text Ribbons</strong><br>
+      Text resolves letter by letter along the ribbons. Drag to rotate the view and press Space to pause.<br>
+      <a href="https://yogupro.github.io/open-motion/14-kinetic-type-ribbons-webgl/index.html">Live demo</a> · <a href="./14-kinetic-type-ribbons-webgl/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/15-run-cadence-telemetry/index.html"><img src="./assets/15-run-cadence-telemetry.webp" alt="Cadence and elevation dot charts above pace, distance, ascent, and step counts" width="480"></a><br>
+      <strong>Running Cadence and Elevation Telemetry</strong><br>
+      Switch between kilometers and miles to update the metrics, or drag the chart to scrub the timeline.<br>
+      <a href="https://yogupro.github.io/open-motion/15-run-cadence-telemetry/index.html">Live demo</a> · <a href="./15-run-cadence-telemetry/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/16-activity-grid/activity-grid.html"><img src="./assets/16-activity-grid.webp" alt="A blue focus activity heatmap and streak statistics in a phone preview" width="480"></a><br>
+      <strong>Activity Grid</strong><br>
+      Hover or use the arrow keys to explore daily focus sessions. Highlight activity levels or change the color palette.<br>
+      <a href="https://yogupro.github.io/open-motion/16-activity-grid/activity-grid.html">Live demo</a> · <a href="./16-activity-grid/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/17-loading-matrix-webgl/index.html"><img src="./assets/17-loading-matrix-webgl.webp" alt="A dark grid of 54 warm orange loading animations" width="480"></a><br>
+      <strong>54 WebGL 2 Loading Animations</strong><br>
+      Switch the grid layout or color palette, and click any animation for a closer look.<br>
+      <a href="https://yogupro.github.io/open-motion/17-loading-matrix-webgl/index.html">Live demo</a> · <a href="./17-loading-matrix-webgl/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/18-vercel-bfcm-webgl/index.html"><img src="./assets/18-vercel-bfcm-webgl.webp" alt="A global traffic map made of white dots on a dark page" width="480"></a><br>
+      <strong>Vercel BFCM 2026 Scroll Experience</strong><br>
+      Scroll through ten WebGL scenes featuring global traffic, edge caching, and branded cityscapes.<br>
+      <a href="https://yogupro.github.io/open-motion/18-vercel-bfcm-webgl/index.html">Live demo</a> · <a href="./18-vercel-bfcm-webgl/README.md">Case notes</a>
+    </td>
+  </tr>
+</table>
+
+## Source Index
+
+| Case | Technology | Source | Case notes (Chinese) |
+| --- | --- | --- | --- |
+| Liquid Edge Dock | WebGL 2D SDF | [Demo source](./05-liquid-dock/index.html) | [README](./05-liquid-dock/README.md) |
+| Before / After Drag Comparison | SVG and spring physics | [Demo source](./06-before-after-physics/index.html) | [README](./06-before-after-physics/README.md) |
+| Patient Flow Funnel | WebGL particles | [Demo source](./07-patient-funnel-webgl/index.html) | [README](./07-patient-funnel-webgl/README.md) |
+| Agent Orb | WebGL point-cloud sphere | [Demo source](./02-agent-orb/index.html) | [README](./02-agent-orb/README.md) |
+| Codex Ultra Power Slider | Springs and WebGL | [Demo source](./01-codex-ultra-slider/codex-ultra-slider.html) | [README](./01-codex-ultra-slider/README.md) · [Quick reference](./01-codex-ultra-slider/Codex-Ultra-微交互原理速查手册.md) |
+| Export Progress Glow | WebGL shaders | [Single-file HTML](./03-webgl-loading/index.html) | [README](./03-webgl-loading/README.md) · [Quick reference](./03-webgl-loading/导出光带-微交互原理速查手册.md) |
+| Progress Line Pause and Springback | SVG and springs | [Demo source](./08-kippe-progress-motion/index.html) | [README](./08-kippe-progress-motion/README.md) |
+| Cutout Particles and Highlight Outline | WebGL 2 particles | [Demo source](./09-cutout-particles-webgl/index.html) | [README](./09-cutout-particles-webgl/README.md) |
+| Prism Glow Button | CSS Houdini | [Demo source](./10-tactile-button/index.html) | [README](./10-tactile-button/README.md) |
+| Swipe to Send | Gestures and WebGL | [Demo source](./04-swipe-send/index.html) | [README](./04-swipe-send/README.md) · [Quick reference](./04-swipe-send/上滑转账-微交互原理速查手册.md) |
+| Document Indexing Workflow | Vue Flow and WebGL | [Demo source](./11-anuar-node-connections/index.html) | [README](./11-anuar-node-connections/README.md) |
+| Voice Assistant Particle Waves | WebGL particles | [Demo source](./12-voice-particles-webgl/index.html) | [README](./12-voice-particles-webgl/README.md) |
+| Refractive Card Transitions | WebGL refraction | [Demo source](./13-prism-transitions-webgl/index.html) | [README](./13-prism-transitions-webgl/README.md) |
+| 3D Spectrum Text Ribbons | WebGL 3D typography | [Demo source](./14-kinetic-type-ribbons-webgl/index.html) | [README](./14-kinetic-type-ribbons-webgl/README.md) |
+| Running Cadence and Elevation Telemetry | Canvas and spring animation | [Demo source](./15-run-cadence-telemetry/index.html) | [README](./15-run-cadence-telemetry/README.md) |
+| Activity Grid | CSS Grid and SVG animation | [Demo source](./16-activity-grid/activity-grid.html) | [README](./16-activity-grid/README.md) |
+| 54 WebGL 2 Loading Animations | WebGL 2 instancing and HDR bloom | [Demo source](./17-loading-matrix-webgl/index.html) | [README](./17-loading-matrix-webgl/README.md) |
+| Vercel BFCM 2026 Scroll Experience | WebGL 2 and scroll-driven animation | [Demo source](./18-vercel-bfcm-webgl/index.html) | [README](./18-vercel-bfcm-webgl/README.md) |
+
+## About Yogu
+
+Yogu builds AI products for individuals and teams working with knowledge, creating content, and managing business workflows.
+
+OpenMotion is maintained by Yogu.
+
+[Yogu website](https://yogu.pro)

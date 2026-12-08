@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>长按确认删除</title>
+  <style>
+    @property --progress {
+      syntax: "<number>";
+      inherits: true;
+      initial-value: 0;
+    }
+    * { box-sizing: border-box }
+    body {
+      min-height: 100svh; margin: 0; padding: 32px 20px;
+      display: grid; place-items: center;
+      background: radial-gradient(ellipse at 50% 46%, #fbfaf8, #f1f0ec 78%);
+      color: #1b1b1c;
+      font: 16px/1.35 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    main {
+      --unit: clamp(.69px, .145vw, 1px);
+      width: min(100%, 590px);
+      display: grid; row-gap: calc(var(--unit) * 34);
+    }
+    .card {
+      border: 1px solid #e6e5e2; border-radius: calc(var(--unit) * 32);
+      background: #fff; padding: calc(var(--unit) * 26) calc(var(--unit) * 31) calc(var(--unit) * 16);
+      box-shadow: 0 1px 2px #20202505, 0 20px 45px -21px #35373938;
+    }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
+    h1 { margin: 0; font-size: calc(var(--unit) * 22); font-weight: 650; letter-spacing: -.025em }
+    .count, .hint, .size { color: #747577; font-size: calc(var(--unit) * 19) }
+    ul { margin: calc(var(--unit) * 15) 0 0; padding: 0; list-style: none }
+    .row {
+      display: grid; grid-template-rows: 1fr; opacity: 1;
+      transition: grid-template-rows 320ms cubic-bezier(.25,.74,.28,1), opacity 150ms ease-out;
+    }
+    .row[data-removed] { grid-template-rows: 0fr; opacity: 0 }
+    .file {
+      display: flex; align-items: center; gap: calc(var(--unit) * 18);
+      min-height: 0; overflow-x: visible; overflow-y: clip; padding-inline: 1px;
+    }
+    .file::before { content: ""; flex: 0 0 0; height: calc(var(--unit) * 89); margin-inline-end: calc(var(--unit) * -18) }
+    .badge {
+      flex: 0 0 calc(var(--unit) * 61); height: calc(var(--unit) * 61);
+      display: grid; place-items: center; border-radius: calc(var(--unit) * 14);
+      background: #e8eefc; color: #3e60ab; font-size: calc(var(--unit) * 15); font-weight: 700;
+    }
+    .badge.doc { background: #e9f3ed; color: #3a7156 }
+    .badge.mov { background: #f0ebfb; color: #7654ad }
+    .details { flex: 1; min-width: 0 }
+    .name {
+      display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: calc(var(--unit) * 22); font-weight: 500; letter-spacing: -.02em;
+    }
+    .size { display: block; margin-top: calc(var(--unit) * 4) }
+    button { font: inherit; color: inherit; cursor: pointer }
+    button:focus-visible { outline: 2px solid #4666a9; outline-offset: 2px }
+    .hold {
+      --progress: 0;
+      position: relative; flex: 0 0 calc(var(--unit) * 54); height: calc(var(--unit) * 54);
+      display: grid; place-items: center; border: 0; border-radius: 50%; margin-right: calc(var(--unit) * -8);
+      background: transparent; color: #737579; touch-action: none; user-select: none; -webkit-touch-callout: none;
+      transition: color 150ms, background 150ms, --progress 200ms ease-out;
+    }
+    .hold:hover, .hold:focus-visible { background: #f3f3f4; color: #242527 }
+    .hold::before {
+      content: ""; position: absolute; inset: 1px; border-radius: inherit;
+      background: conic-gradient(#cf5e56 calc(var(--progress) * 1turn), #f0d9d7 0);
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 0);
+      opacity: clamp(0, calc(var(--progress) * 50), 1);
+      pointer-events: none;
+    }
+    .hold[data-holding] { background: #fcf4f3; color: #b84d47; transition: color 140ms, background 140ms }
+    .bin {
+      position: relative; width: calc(var(--unit) * 15); height: calc(var(--unit) * 15);
+      margin-top: 4px; border: 1.6px solid; border-top: 0; border-radius: 0 0 4px 4px;
+      background: linear-gradient(currentColor, currentColor) 37% 45% / 1px 60% no-repeat,
+        linear-gradient(currentColor, currentColor) 66% 45% / 1px 60% no-repeat;
+    }
+    .bin::before, .bin::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%) }
+    .bin::before { top: -2px; width: calc(var(--unit) * 20); height: 1.6px; border-radius: 1px; background: currentColor }
+    .bin::after { top: -5px; width: calc(var(--unit) * 7); height: 4px; border: 1.5px solid; border-radius: 2px 2px 0 0; border-bottom: 0 }
+    .empty { margin: 25px 0 15px; text-align: center; color: #747577 }
+    .hint { position: relative; margin: 0; text-align: center }
+    .restore {
+      position: absolute; left: 50%; top: 30px; transform: translateX(-50%);
+      width: max-content; padding: 5px 10px;
+      border: 0; border-radius: 6px; background: transparent; color: #5f6062; font-size: 13px;
+    }
+    .restore:hover { background: #e9e8e4; color: #242527 }
+    .helper { position: relative; margin-top: -2px; min-height: 38px }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+    [hidden] { display: none }
+    @media (prefers-reduced-motion: reduce) {
+      .row, .hold, .hold[data-holding] { transition: none }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="uploads-title">
+    <section class="card">
+      <header>
+        <h1 id="uploads-title">已上传文件</h1>
+        <span class="count">3 个文件</span>
+      </header>
+      <ul aria-label="已上传文件列表">
+        <li class="row">
+          <div class="file">
+            <span class="badge" aria-hidden="true">KEY</span>
+            <div class="details"><span class="name">设计评审.key</span><span class="size">18.2 MB</span></div>
+            <button type="button" class="hold" aria-label="长按删除设计评审.key" aria-describedby="hold-hint"><span class="bin" aria-hidden="true"></span></button>
+          </div>
+        </li>
+        <li class="row">
+          <div class="file">
+            <span class="badge doc" aria-hidden="true">DOC</span>
+            <div class="details"><span class="name">调研笔记.docx</span><span class="size">214 KB</span></div>
+            <button type="button" class="hold" aria-label="长按删除调研笔记.docx" aria-describedby="hold-hint"><span class="bin" aria-hidden="true"></span></button>
+          </div>
+        </li>
+        <li class="row">
+          <div class="file">
+            <span class="badge mov" aria-hidden="true">MOV</span>
+            <div class="details"><span class="name">动效稿.mov</span><span class="size">1.4 GB</span></div>
+            <button type="button" class="hold" aria-label="长按删除动效稿.mov" aria-describedby="hold-hint"><span class="bin" aria-hidden="true"></span></button>
+          </div>
+        </li>
+      </ul>
+      <p class="empty" hidden>暂无文件</p>
+    </section>
+    <div class="helper">
+      <p class="hint" id="hold-hint">长按垃圾桶图标删除文件</p>
+      <button class="restore" type="button" hidden>恢复文件</button>
+    </div>
+    <p class="status sr-only" role="status"></p>
+  </main>
+
+  <script>
+    // Interaction reference: https://x.com/Dharmeesh_dev/status/2123481431326576747
+    const holdDuration = 1400;
+    const rows = [...document.querySelectorAll('.row')];
+    const count = document.querySelector('.count');
+    const hint = document.querySelector('.hint');
+    const empty = document.querySelector('.empty');
+    const restore = document.querySelector('.restore');
+    const status = document.querySelector('.status');
+    let active = null;
+    let completedKey = null;
+    let frame = 0;
+
+    function updateList() {
+      const total = rows.filter(row => !row.inert).length;
+      count.textContent = `${total} 个文件`;
+      restore.hidden = total === rows.length;
+      empty.hidden = total > 0;
+      hint.style.visibility = total ? 'visible' : 'hidden';
+    }
+
+    function endHold(confirmed = false) {
+      if (!active) return;
+      const { button, size, initialSize, pointerId, key } = active;
+      const row = button.closest('.row');
+      active = null;
+      cancelAnimationFrame(frame);
+      if (pointerId !== undefined && button.hasPointerCapture(pointerId)) {
+        button.releasePointerCapture(pointerId);
+      }
+
+      button.removeAttribute('data-holding');
+      button.style.setProperty('--progress', 0);
+      size.textContent = initialSize;
+      if (confirmed) {
+        const name = row.querySelector('.name').textContent;
+        row.setAttribute('data-removed', '');
+        row.inert = true;
+        updateList();
+        status.textContent = `已删除 ${name}`;
+        if (key) {
+          completedKey = key;
+          const remaining = rows.filter(item => !item.inert);
+          const next = remaining.find(item => rows.indexOf(item) > rows.indexOf(row)) || remaining.at(-1);
+          (next?.querySelector('button') || restore).focus();
+        }
+      } else {
+        status.textContent = '已取消删除';
+      }
+    }
+
+    function startHold(button, input) {
+      if (active || button.closest('.row').inert) return;
+      const size = button.closest('.file').querySelector('.size');
+      active = { button, size, initialSize: size.textContent, ...input };
+      button.style.setProperty('--progress', 0);
+      button.setAttribute('data-holding', '');
+      size.textContent = '继续按住以删除';
+      status.textContent = '';
+      const startedAt = performance.now();
+      function update(now) {
+        const progress = Math.max(0, Math.min(1, (now - startedAt) / holdDuration));
+        button.style.setProperty('--progress', progress);
+        if (progress === 1) endHold(true);
+        else frame = requestAnimationFrame(update);
+      }
+      frame = requestAnimationFrame(update);
+    }
+
+    for (const button of document.querySelectorAll('.hold')) {
+      button.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || !event.isPrimary || active) return;
+        button.setPointerCapture(event.pointerId);
+        startHold(button, { pointerId: event.pointerId });
+      });
+      button.addEventListener('pointermove', event => {
+        if (active?.pointerId !== event.pointerId) return;
+        const bounds = button.getBoundingClientRect();
+        const outside = event.clientX < bounds.left - 12 || event.clientX > bounds.right + 12
+          || event.clientY < bounds.top - 12 || event.clientY > bounds.bottom + 12;
+        if (outside) endHold();
+      });
+      function endPointer(event) {
+        if (active?.pointerId === event.pointerId) endHold();
+      }
+      button.addEventListener('pointerup', endPointer);
+      button.addEventListener('pointercancel', endPointer);
+      button.addEventListener('lostpointercapture', endPointer);
+      button.addEventListener('contextmenu', event => event.preventDefault());
+      button.addEventListener('blur', () => {
+        if (active?.button === button) endHold();
+      });
+      button.addEventListener('keydown', event => {
+        if (event.key === 'Escape') endHold();
+        if (event.key !== ' ' && event.key !== 'Enter') return;
+        event.preventDefault();
+        if (!event.repeat) startHold(button, { key: event.key });
+      });
+    }
+
+    document.addEventListener('keyup', event => {
+      if (completedKey === event.key) {
+        completedKey = null;
+        event.preventDefault();
+      }
+      if (active?.key !== event.key) return;
+      event.preventDefault();
+      endHold();
+    });
+    window.addEventListener('blur', () => {
+      completedKey = null;
+      endHold();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) endHold();
+    });
+    restore.addEventListener('keydown', event => {
+      if (event.key === completedKey && event.repeat) event.preventDefault();
+    });
+    restore.addEventListener('click', () => {
+      endHold();
+      for (const row of rows) {
+        row.inert = false;
+        row.removeAttribute('data-removed');
+      }
+      updateList();
+      rows[0].querySelector('button').focus();
+      status.textContent = '已恢复文件';
+    });
+  </script>
+</body>
+</html>

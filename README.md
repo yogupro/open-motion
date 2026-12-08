@@ -5,7 +5,6 @@
 <p align="center"><strong>简体中文</strong> · <a href="./README.en.md" lang="en">English</a></p>
 
 <p align="center"><strong>开源 UI 微交互资料库</strong></p>
-<p align="center">从滑块、状态提示到加载与手势确认，每个案例都提供界面源码与动效拆解。</p>
 <p align="center">
   <strong><a href="https://yogupro.github.io/open-motion/">在线站点</a></strong> · <a href="#案例画廊">案例画廊</a> · <a href="#资料索引">资料索引</a> · <a href="#关于智慧力量">关于智慧力量</a> · <a href="./LICENSE">MIT</a>
 </p>
@@ -145,7 +144,7 @@
     <td width="50%">
       <a href="https://yogupro.github.io/open-motion/demos/19-snap-dissolve-webgl/index.html"><img src="./assets/19-snap-dissolve-webgl.webp" alt="深色聊天界面里，一张礼物照片碎成红白色粉尘，向右上方飘散" width="480"></a><br>
       <strong>消息消散删除</strong><br>
-      点按消息选择删除，消息从左侧起爆，碎成细密的粉尘飘散。照片、贴纸和语音都能碎开。<br>
+      复刻纸飞机（Telegram）删除消息时的消散效果。点按消息选择删除，消息从左侧起爆，碎成细密的粉尘飘散。照片、贴纸和语音都能碎开。<br>
       <a href="https://yogupro.github.io/open-motion/demos/19-snap-dissolve-webgl/index.html">在线体验</a> · <a href="./demos/19-snap-dissolve-webgl/README.md">案例资料</a>
     </td>
     <td width="50%">

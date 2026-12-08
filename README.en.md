@@ -5,7 +5,6 @@
 <p align="center"><a href="./README.md" lang="zh-CN">简体中文</a> · <strong>English</strong></p>
 
 <p align="center"><strong>An open-source collection of UI microinteractions</strong></p>
-<p align="center">Explore sliders, status indicators, loading animations, and confirmation gestures through live demos, source code, and motion breakdowns.</p>
 <p align="center">
   <strong><a href="https://yogupro.github.io/open-motion/">Live site</a></strong> · <a href="#case-gallery">Case gallery</a> · <a href="#source-index">Source index</a> · <a href="#about-yogu">About Yogu</a> · <a href="./LICENSE">MIT</a>
 </p>
@@ -145,7 +144,7 @@
     <td width="50%">
       <a href="https://yogupro.github.io/open-motion/demos/19-snap-dissolve-webgl/index.html"><img src="./assets/19-snap-dissolve-webgl.webp" alt="In a dark chat, a photo of gifts breaks into red and white dust that drifts up and to the right" width="480"></a><br>
       <strong>Message Dissolve on Delete</strong><br>
-      Tap a message and choose Delete. It bursts from the left into fine dust that drifts away. Photos, stickers, and voice messages all break apart.<br>
+      A recreation of the dissolve effect Telegram plays when you delete a message. Tap a message and choose Delete. It bursts from the left into fine dust that drifts away. Photos, stickers, and voice messages all break apart.<br>
       <a href="https://yogupro.github.io/open-motion/demos/19-snap-dissolve-webgl/index.html">Live demo</a> · <a href="./demos/19-snap-dissolve-webgl/README.md">Case notes</a>
     </td>
     <td width="50%">

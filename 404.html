@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面未找到 · OpenMotion</title>
+</head>
+<body>
+  <main>
+    <h1>页面未找到</h1>
+    <a id="home" href="/open-motion/">返回 OpenMotion 画廊</a>
+  </main>
+  <script>
+    const legacyDemos = new Set([
+      '01-codex-ultra-slider',
+      '02-agent-orb',
+      '03-webgl-loading',
+      '04-swipe-send',
+      '05-liquid-dock',
+      '06-before-after-physics',
+      '07-patient-funnel-webgl',
+      '08-kippe-progress-motion',
+      '09-cutout-particles-webgl',
+      '10-tactile-button',
+      '11-anuar-node-connections',
+      '12-voice-particles-webgl',
+      '13-prism-transitions-webgl',
+      '14-kinetic-type-ribbons-webgl',
+      '15-run-cadence-telemetry',
+      '16-activity-grid',
+      '17-loading-matrix-webgl',
+      '18-vercel-bfcm-webgl',
+      '19-hold-to-delete',
+      '20-swipe-dismiss-toast'
+    ]);
+    const entryFiles = {
+      '01-codex-ultra-slider': 'codex-ultra-slider.html',
+      '16-activity-grid': 'activity-grid.html'
+    };
+    const base = location.pathname.startsWith('/open-motion/') ? '/open-motion/' : '/';
+    document.querySelector('#home').href = base;
+    const oldDemo = /^([^/]+)(?:\/([^/]*))?$/.exec(location.pathname.slice(base.length));
+    if (oldDemo && legacyDemos.has(oldDemo[1])) {
+      const [, demo, file] = oldDemo;
+      const entry = entryFiles[demo] || 'index.html';
+      if (!file || file === entry) {
+        location.replace(`${base}demos/${demo}/${entry}${location.search}${location.hash}`);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -149,7 +149,7 @@
       <a href="https://yogupro.github.io/open-motion/demos/19-hold-to-delete/index.html">Live demo</a> · <a href="./demos/19-hold-to-delete/README.md">Case notes</a>
     </td>
     <td width="50%">
-      <a href="https://yogupro.github.io/open-motion/demos/20-swipe-dismiss-toast/index.html"><img src="./assets/20-swipe-dismiss-toast.webp" alt="Three expanded Sonner notifications in the bottom-right corner of a white window" width="480"></a><br>
+      <a href="https://yogupro.github.io/open-motion/demos/20-swipe-dismiss-toast/index.html"><img src="./assets/20-swipe-dismiss-toast.webp" alt="Three expanded Sonner notifications on a dark background, with the bottom card being dragged down" width="480"></a><br>
       <strong>Swipe Down to Dismiss</strong><br>
       Hover to expand the stack, then drag the bottom notification down to dismiss it. Drag upward to feel the resistance build.<br>
       <a href="https://yogupro.github.io/open-motion/demos/20-swipe-dismiss-toast/index.html">Live demo</a> · <a href="./demos/20-swipe-dismiss-toast/README.md">Case notes</a>

@@ -1,6 +1,6 @@
 # 下滑关闭通知
 
-![白色窗口右下角展开的三张 Sonner 通知卡片](../../assets/20-swipe-dismiss-toast.webp)
+![深色背景上展开的三张 Sonner 通知，最下面一张正在下拖](../../assets/20-swipe-dismiss-toast.webp)
 
 [在线体验](https://yogupro.github.io/open-motion/demos/20-swipe-dismiss-toast/index.html) · [界面源码](./index.html)
 

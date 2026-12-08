@@ -149,7 +149,7 @@
       <a href="https://yogupro.github.io/open-motion/demos/19-hold-to-delete/index.html">在线体验</a> · <a href="./demos/19-hold-to-delete/README.md">案例资料</a>
     </td>
     <td width="50%">
-      <a href="https://yogupro.github.io/open-motion/demos/20-swipe-dismiss-toast/index.html"><img src="./assets/20-swipe-dismiss-toast.webp" alt="白色窗口右下角展开的三张 Sonner 通知卡片" width="480"></a><br>
+      <a href="https://yogupro.github.io/open-motion/demos/20-swipe-dismiss-toast/index.html"><img src="./assets/20-swipe-dismiss-toast.webp" alt="深色背景上展开的三张 Sonner 通知，最下面一张正在下拖" width="480"></a><br>
       <strong>下滑关闭通知</strong><br>
       悬停展开通知，向下拖动最下面一张即可关闭。试着向上拖，感受逐渐增大的阻力。<br>
       <a href="https://yogupro.github.io/open-motion/demos/20-swipe-dismiss-toast/index.html">在线体验</a> · <a href="./demos/20-swipe-dismiss-toast/README.md">案例资料</a>

@@ -141,6 +141,20 @@
       <a href="https://yogupro.github.io/open-motion/18-vercel-bfcm-webgl/index.html">在线体验</a> · <a href="./18-vercel-bfcm-webgl/README.md">案例资料</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/19-hold-to-delete/index.html"><img src="./assets/19-hold-to-delete.webp" alt="白色文件列表中，垃圾桶图标外的红色进度环正在填充" width="480"></a><br>
+      <strong>长按确认删除</strong><br>
+      长按垃圾桶图标，进度环走完后移除该文件。提前松手，进度环回退。<br>
+      <a href="https://yogupro.github.io/open-motion/19-hold-to-delete/index.html">在线体验</a> · <a href="./19-hold-to-delete/README.md">案例资料</a> · <a href="https://x.com/Dharmeesh_dev/status/2123481431326576747">X 原帖</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/20-swipe-dismiss-toast/index.html"><img src="./assets/20-swipe-dismiss-toast.webp" alt="白色窗口右下角展开的三张 Sonner 通知卡片" width="480"></a><br>
+      <strong>下滑关闭通知</strong><br>
+      悬停展开通知，向下拖动最下面一张即可关闭。试着向上拖，感受逐渐增大的阻力。<br>
+      <a href="https://yogupro.github.io/open-motion/20-swipe-dismiss-toast/index.html">在线体验</a> · <a href="./20-swipe-dismiss-toast/README.md">案例资料</a> · <a href="https://x.com/emilkowalski/status/2109640956882592128">X 原帖</a>
+    </td>
+  </tr>
 </table>
 
 ## 资料索引
@@ -165,6 +179,8 @@
 | Activity Grid · 专注活动热力图 | CSS Grid 与 SVG 动画 | [界面入口](./16-activity-grid/activity-grid.html) | [README](./16-activity-grid/README.md) |
 | 54 枚 WebGL2 加载动效矩阵 | WebGL 2 实例化与 HDR 泛光 | [界面入口](./17-loading-matrix-webgl/index.html) | [README](./17-loading-matrix-webgl/README.md) |
 | Vercel BFCM 2026 · 全景数据流卷轴 | WebGL 2 与滚动叙事 | [界面入口](./18-vercel-bfcm-webgl/index.html) | [README](./18-vercel-bfcm-webgl/README.md) |
+| 长按确认删除 | Pointer Events 与 CSS 进度环 | [界面入口](./19-hold-to-delete/index.html) | [README](./19-hold-to-delete/README.md) · [X 原帖](https://x.com/Dharmeesh_dev/status/2123481431326576747) |
+| 下滑关闭通知 | Pointer Events 与 CSS 过渡 | [界面入口](./20-swipe-dismiss-toast/index.html) | [README](./20-swipe-dismiss-toast/README.md) · [X 原帖](https://x.com/emilkowalski/status/2109640956882592128) |
 
 ## Star History
 

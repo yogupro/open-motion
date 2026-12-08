@@ -131,7 +131,7 @@
       font-size: 16px; text-align: left; border-bottom: .5px solid #ffffff12;
     }
     .item:last-child { border-bottom: 0 }
-    .item:hover, .item[data-hot] { background: #ffffff12 }
+    .item:hover, .item[data-hot], .item:focus-visible { background: #ffffff14; outline: none }
     .item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .9 }
     .item.danger { color: #ff5d58 }
     .gap { height: 7px; background: #0000004d }
@@ -457,7 +457,7 @@
       menu.dataset.step = n;
       menu.style.height = menu.querySelector(n === '2' ? '.p2' : '.p1').offsetHeight + 'px';
     }
-    function openMenu(row) {
+    function openMenu(row, byKey = false) {
       if (target || row.hasAttribute('data-gone')) return;
       target = row;
       const bubble = row.querySelector('.bubble');
@@ -483,7 +483,7 @@
       Object.assign(react.style, side, { top: `${reactTop}px`, transformOrigin: out ? 'right bottom' : 'left bottom' });
       Object.assign(menu.style, side, { top: `${menuTop}px`, transformOrigin: out ? 'right top' : 'left top' });
       screen.setAttribute('data-menu', '');
-      menu.querySelector('.item').focus({ preventScroll: true });
+      if (byKey) menu.querySelector('.item').focus({ preventScroll: true });
     }
     function closeMenu() {
       if (!target) return null;
@@ -517,7 +517,7 @@
       if (row && !target) { setAuto(false); openMenu(row); }
     });
     list.addEventListener('keydown', e => {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.bubble')) { e.preventDefault(); setAuto(false); openMenu(e.target.closest('.row')); }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.bubble')) { e.preventDefault(); setAuto(false); openMenu(e.target.closest('.row'), true); }
     });
     list.addEventListener('contextmenu', e => {
       const row = e.target.closest('.row');
@@ -529,7 +529,7 @@
       const btn = e.target.closest('.item');
       if (!btn) return;
       if (e.isTrusted) setAuto(false);
-      if (btn.matches('[data-delete]')) { setStep('2'); menu.querySelector('[data-confirm]').focus({ preventScroll: true }); }
+      if (btn.matches('[data-delete]')) { setStep('2'); if (e.isTrusted && e.detail === 0) menu.querySelector('[data-confirm]').focus({ preventScroll: true }); }
       else if (btn.matches('[data-step1]')) { setStep('1'); }
       else if (btn.matches('[data-confirm]')) { const row = closeMenu(); if (row) snap(row); }
       else closeMenu();

@@ -2,7 +2,7 @@
 
 ![白色窗口右下角展开的三张 Sonner 通知卡片](../assets/20-swipe-dismiss-toast.webp)
 
-[在线体验](https://yogupro.github.io/open-motion/20-swipe-dismiss-toast/index.html) · [界面源码](./index.html) · [Emil Kowalski 的 X 原帖](https://x.com/emilkowalski/status/2109640956882592128)
+[在线体验](https://yogupro.github.io/open-motion/20-swipe-dismiss-toast/index.html) · [界面源码](./index.html)
 
 ## 交互
 

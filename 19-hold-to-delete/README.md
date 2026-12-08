@@ -2,7 +2,7 @@
 
 ![白色文件列表中，垃圾桶图标外的红色进度环正在填充](../assets/19-hold-to-delete.webp)
 
-[在线体验](https://yogupro.github.io/open-motion/19-hold-to-delete/index.html) · [界面源码](./index.html) · [Dharmeesh Rathod 的 X 原帖](https://x.com/Dharmeesh_dev/status/2123481431326576747)
+[在线体验](https://yogupro.github.io/open-motion/19-hold-to-delete/index.html) · [界面源码](./index.html)
 
 ## 交互
 

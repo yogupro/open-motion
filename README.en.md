@@ -146,13 +146,13 @@
       <a href="https://yogupro.github.io/open-motion/19-hold-to-delete/index.html"><img src="./assets/19-hold-to-delete.webp" alt="A red progress ring filling around the trash icon in a white file list" width="480"></a><br>
       <strong>Hold to Delete</strong><br>
       Hold the trash icon until the ring fills to remove the file. Release early to reset the ring.<br>
-      <a href="https://yogupro.github.io/open-motion/19-hold-to-delete/index.html">Live demo</a> · <a href="./19-hold-to-delete/README.md">Case notes</a> · <a href="https://x.com/Dharmeesh_dev/status/2123481431326576747">Original X post</a>
+      <a href="https://yogupro.github.io/open-motion/19-hold-to-delete/index.html">Live demo</a> · <a href="./19-hold-to-delete/README.md">Case notes</a>
     </td>
     <td width="50%">
       <a href="https://yogupro.github.io/open-motion/20-swipe-dismiss-toast/index.html"><img src="./assets/20-swipe-dismiss-toast.webp" alt="Three expanded Sonner notifications in the bottom-right corner of a white window" width="480"></a><br>
       <strong>Swipe Down to Dismiss</strong><br>
       Hover to expand the stack, then drag the bottom notification down to dismiss it. Drag upward to feel the resistance build.<br>
-      <a href="https://yogupro.github.io/open-motion/20-swipe-dismiss-toast/index.html">Live demo</a> · <a href="./20-swipe-dismiss-toast/README.md">Case notes</a> · <a href="https://x.com/emilkowalski/status/2109640956882592128">Original X post</a>
+      <a href="https://yogupro.github.io/open-motion/20-swipe-dismiss-toast/index.html">Live demo</a> · <a href="./20-swipe-dismiss-toast/README.md">Case notes</a>
     </td>
   </tr>
 </table>
@@ -179,8 +179,8 @@
 | Activity Grid | CSS Grid and SVG animation | [Demo source](./16-activity-grid/activity-grid.html) | [README](./16-activity-grid/README.md) |
 | 54 WebGL 2 Loading Animations | WebGL 2 instancing and HDR bloom | [Demo source](./17-loading-matrix-webgl/index.html) | [README](./17-loading-matrix-webgl/README.md) |
 | Vercel BFCM 2026 Scroll Experience | WebGL 2 and scroll-driven animation | [Demo source](./18-vercel-bfcm-webgl/index.html) | [README](./18-vercel-bfcm-webgl/README.md) |
-| Hold to Delete | Pointer Events and CSS progress ring | [Demo source](./19-hold-to-delete/index.html) | [README](./19-hold-to-delete/README.md) · [Original X post](https://x.com/Dharmeesh_dev/status/2123481431326576747) |
-| Swipe Down to Dismiss | Pointer Events and CSS transitions | [Demo source](./20-swipe-dismiss-toast/index.html) | [README](./20-swipe-dismiss-toast/README.md) · [Original X post](https://x.com/emilkowalski/status/2109640956882592128) |
+| Hold to Delete | Pointer Events and CSS progress ring | [Demo source](./19-hold-to-delete/index.html) | [README](./19-hold-to-delete/README.md) |
+| Swipe Down to Dismiss | Pointer Events and CSS transitions | [Demo source](./20-swipe-dismiss-toast/index.html) | [README](./20-swipe-dismiss-toast/README.md) |
 
 ## Star History
 

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>液态金属边框</title>
+  <style>
+    :root {
+      --bg: #050505; --card: #141414; --card2: #101010; --pill: #1c1c1c; --pill-line: #ffffff0f;
+      --text: #f3f3f3; --muted: #7c7c80; --faint: #4d4d52;
+    }
+    :root[data-mode="light"] {
+      --bg: #f2f2f3; --card: #ffffff; --card2: #fafafa; --pill: #f4f4f5; --pill-line: #0000000d;
+      --text: #141416; --muted: #85858c; --faint: #b4b4ba;
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0; display: grid; place-items: center; overflow: hidden; background: var(--bg); color: var(--text);
+      font: 15px/1.4 "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased; transition: background 400ms, color 400ms;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
+    :focus-visible { outline: none }
+    .scene { display: flex; align-items: center; gap: clamp(36px, 7vw, 96px); padding: 24px }
+    .col { display: grid; gap: 34px; width: clamp(300px, 46vw, 440px) }
+    .composer { border-radius: 34px; background: var(--card); padding: 22px 16px 16px 22px; transition: background 400ms }
+    .ph { margin: 0 0 30px; color: var(--faint); font-size: 18px }
+    .tools { display: flex; align-items: center; gap: 10px }
+    .pill {
+      height: 42px; padding: 0 14px 0 17px; border-radius: 99px; display: inline-flex; align-items: center; gap: 7px;
+      background: var(--pill); box-shadow: inset 0 0 0 1px var(--pill-line); color: #c9c9cc; font-size: 15px;
+      transition: background 400ms;
+    }
+    :root[data-mode="light"] .pill { color: #3a3a40 }
+    .pill svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 1.8; fill: none; opacity: .7 }
+    .tools .flex { flex: 1 }
+    .send { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #1d1d1f; transition: transform 380ms cubic-bezier(.3,1.6,.5,1) }
+    :root[data-mode="light"] .send { background: #f4f4f5 }
+    .send svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round }
+    .dock { border-radius: 34px; background: var(--card2); padding: 22px 22px 46px; display: flex; align-items: center; gap: 14px; transition: background 400ms }
+    .round { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--pill); box-shadow: inset 0 0 0 1px var(--pill-line); color: #9a9a9f; font-size: 18px; letter-spacing: 2px; transition: background 400ms }
+    .pro {
+      height: 46px; padding: 0 22px; border-radius: 99px; font-size: 16px; font-weight: 550; letter-spacing: -.01em;
+      background: linear-gradient(180deg, #262628, #1c1c1e); transition: transform 380ms cubic-bezier(.3,1.6,.5,1), background 400ms;
+    }
+    :root[data-mode="light"] .pro { background: linear-gradient(180deg, #ffffff, #f2f2f3) }
+    .send:active, .pro:active { transform: scale(.95) }
+    .intro { display: grid; width: 240px }
+    .app { width: 92px; height: 92px; border-radius: 26px; background: #000; margin: 0 0 40px 2px; transition: background 400ms, transform 380ms cubic-bezier(.3,1.6,.5,1) }
+    :root[data-mode="light"] .app { background: #fff; box-shadow: 0 10px 30px -12px #0002 }
+    .app:active { transform: scale(.95) }
+    .intro h1 { margin: 0 0 10px; font-size: 30px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1 }
+    .intro p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.45 }
+    .controls { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--pill-line); font-size: 12.5px; transition: background 400ms }
+    .controls button { padding: 5px 11px; border-radius: 99px; color: var(--muted) }
+    .controls button[aria-pressed="true"] { background: var(--pill); color: var(--text) }
+    .controls .sep { width: 1px; margin: 5px 3px; background: var(--pill-line) }
+    .metal { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5 }
+    .no-gl [data-metal] { box-shadow: inset 0 0 0 1.5px #8a8a90 }
+    @media (max-width: 760px) { .intro { display: none } }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="col">
+      <section class="composer" data-receive aria-label="输入框">
+        <p class="ph">问点什么…</p>
+        <div class="tools">
+          <button class="pill" type="button" data-receive>Agent <svg viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
+          <button class="pill" type="button" data-receive>自动 <svg viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
+          <span class="flex"></span>
+          <button class="send" type="button" aria-label="发送" data-metal><svg viewBox="0 0 18 18"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button>
+        </div>
+      </section>
+      <section class="dock" data-receive aria-label="操作栏">
+        <button class="round" type="button" aria-label="添加" data-receive>+</button>
+        <button class="pro" type="button" data-metal>升级到 Pro</button>
+        <button class="round" type="button" aria-label="更多" data-receive>···</button>
+      </section>
+    </div>
+    <aside class="intro">
+      <div class="app" data-metal data-w="2" data-glow="1.6" role="img" aria-label="应用图标"></div>
+      <h1>液态金属</h1>
+      <p>带动画的液态金属<br>边框组件</p>
+    </aside>
+  </main>
+  <div class="controls" role="group" aria-label="外观">
+    <button type="button" data-style="0" aria-pressed="true">银</button>
+    <button type="button" data-style="1" aria-pressed="false">幻彩</button>
+    <button type="button" data-style="2" aria-pressed="false">金</button>
+    <span class="sep"></span>
+    <button type="button" data-mode="dark" aria-pressed="true">深色</button>
+    <button type="button" data-mode="light" aria-pressed="false">浅色</button>
+  </div>
+  <canvas class="metal" aria-hidden="true"></canvas>
+
+  <script>
+    // Interaction reference: https://x.com/Jakubantalik/status/2051692646830387711
+    const MM = 6, MR = 8;
+    const canvas = document.querySelector('.metal');
+    const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const FS = `
+      precision highp float;
+      uniform vec2 uRes; uniform float uTime; uniform float uDpr; uniform vec3 uStyle; uniform float uDark;
+      uniform vec4 uM[${MM}]; uniform vec4 uMP[${MM}]; uniform float uMG[${MM}]; uniform int uMN;
+      uniform vec4 uR[${MR}]; uniform float uRR[${MR}]; uniform int uRN;
+      const float TAU = 6.2831853;
+
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+      }
+      float fbm(vec2 p) { return noise(p) * 0.55 + noise(p * 2.07 + 3.7) * 0.3 + noise(p * 4.13 - 1.3) * 0.15; }
+      float sdBox(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+
+      // 沿边框的亮度：缓慢游走的高光 + 液体扰动 + 顶光
+      float metalV(vec2 q, vec2 b, float hov, float press, float seed, out float u) {
+        vec2 n = q / max(b, vec2(1.0));
+        u = atan(n.y, n.x) / TAU + 0.5;
+        vec2 cs = vec2(cos(u * TAU), sin(u * TAU));
+        float sp = 1.0 + 1.8 * hov;
+        float t = uTime;
+        float flow = fbm(cs * 1.4 + vec2(t * 0.16 * sp, seed * 10.0));
+        float l1 = pow(0.5 + 0.5 * cos(TAU * (u - t * 0.055 * sp - seed)), 34.0);
+        float l2 = pow(0.5 + 0.5 * cos(TAU * (u + t * 0.04 * sp + 0.41 + seed)), 48.0);
+        float top = clamp(-normalize(n).y, 0.0, 1.0);
+        float v = 0.2 + 0.42 * flow * flow + 0.85 * l1 + 0.6 * l2 + 0.35 * top * top * flow;
+        if (press >= 0.0) {
+          float d = abs(fract(u - press * 1.15 + 0.5) - 0.5);
+          v += 1.3 * exp(-d * d * 220.0) * (1.0 - press);
+        }
+        return v * (1.0 + 0.4 * hov);
+      }
+      vec3 tint(float v, float u) {
+        vec3 film = 0.5 + 0.5 * cos(TAU * (u * 2.0 + v * 0.35 + uTime * 0.03 + vec3(0.0, 0.33, 0.67)));
+        vec3 silver = v * mix(vec3(0.96, 0.98, 1.0), 0.55 + 0.6 * film, 0.3);
+        vec3 iri = v * (0.3 + 0.95 * film);
+        vec3 gold = v * vec3(1.0, 0.76, 0.42) + pow(max(v - 0.7, 0.0), 2.0) * vec3(0.4, 0.4, 0.3);
+        return silver * uStyle.x + iri * uStyle.y + gold * uStyle.z;
+      }
+
+      void main() {
+        vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+        vec3 ring = vec3(0.0); float ringA = 0.0; vec3 glow = vec3(0.0);
+        for (int i = 0; i < ${MM}; i++) {
+          if (i >= uMN) break;
+          vec2 c = uM[i].xy, b = uM[i].zw;
+          float r = uMP[i].x, w = uMP[i].y, hov = uMP[i].z, press = uMP[i].w;
+          vec2 q = p - c;
+          float d = sdBox(q, b, r);
+          float e = d + w * 0.5;
+          if (abs(e) > 70.0 * uDpr) continue;
+          float u;
+          float v = metalV(q, b, hov, press, float(i) * 0.173, u);
+          vec3 col = tint(v, u);
+          // 截面：中间亮、两侧暗，外缘一道细高光
+          float s = e / (w * 0.5);
+          float aa = 1.0 / (w * 0.5);
+          float cover = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, abs(s));
+          if (cover > 0.0) {
+            float h = sqrt(max(0.0, 1.0 - s * s));
+            float edge = exp(-(s + 0.45) * (s + 0.45) * 12.0);
+            vec3 m = col * (0.55 + 0.45 * h) + tint(v, u + 0.1) * 0.35 * edge;
+            ring = ring * (1.0 - cover) + min(m, vec3(1.6)) * cover;
+            ringA = ringA * (1.0 - cover) + cover;
+          }
+          // 高光处的柔光
+          float dist = max(abs(e) - w * 0.5, 0.0) / uDpr;
+          float g = uMG[i] * (1.0 + 0.8 * hov);
+          float hi = pow(min(v, 1.3), 3.0);
+          float inside = d < 0.0 ? 0.0 : 1.0;
+          glow += col / max(v, 0.05) * hi * (0.16 * exp(-dist / 4.0) + 0.07 * exp(-dist / 18.0)) * g * inside;
+        }
+        // 相邻控件：边缘被映亮
+        vec3 rim = vec3(0.0);
+        for (int j = 0; j < ${MR}; j++) {
+          if (j >= uRN) break;
+          float dj = sdBox(p - uR[j].xy, uR[j].zw, uRR[j]);
+          float band = smoothstep(-2.2 * uDpr, -0.6 * uDpr, dj) * (1.0 - smoothstep(-0.2 * uDpr, 0.8 * uDpr, dj));
+          if (band <= 0.0) continue;
+          for (int i = 0; i < ${MM}; i++) {
+            if (i >= uMN) break;
+            vec2 q = p - uM[i].xy;
+            float d = sdBox(q, uM[i].zw, uMP[i].x);
+            if (d < 0.0 || d > 90.0 * uDpr) continue;
+            float u;
+            float v = metalV(q, uM[i].zw, uMP[i].z, uMP[i].w, float(i) * 0.173, u);
+            rim += tint(v, u) / max(v, 0.05) * pow(min(v, 1.3), 2.0) * exp(-d / (24.0 * uDpr)) * band * 0.5;
+          }
+        }
+        if (uDark > 0.5) {
+          gl_FragColor = vec4(ring + (glow + rim) * (1.0 - ringA), ringA);
+        } else {
+          // 浅色：金属偏深，柔光很淡
+          vec3 lr = ring * 0.82 + vec3(0.04);
+          float ga = clamp(dot(glow + rim, vec3(0.33)) * 0.25, 0.0, 0.25);
+          gl_FragColor = vec4(lr * ringA + (glow + rim) * 0.1 * (1.0 - ringA), ringA + ga * (1.0 - ringA));
+        }
+      }`;
+    const VS = 'attribute vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }';
+
+    let ok = !!gl, U = {};
+    if (ok) {
+      try {
+        const make = (type, src) => {
+          const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+          return s;
+        };
+        const prog = gl.createProgram();
+        gl.attachShader(prog, make(gl.VERTEX_SHADER, VS));
+        gl.attachShader(prog, make(gl.FRAGMENT_SHADER, FS));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+        for (const n of ['uRes', 'uTime', 'uDpr', 'uStyle', 'uDark', 'uM', 'uMP', 'uMG', 'uMN', 'uR', 'uRR', 'uRN']) U[n] = gl.getUniformLocation(prog, n);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const a = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(a);
+        gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      } catch (err) { console.error(err); ok = false }
+    }
+    if (!ok) document.documentElement.classList.add('no-gl');
+
+    let dpr = 1;
+    function fit() {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.width = Math.round(innerWidth * dpr);
+      canvas.height = Math.round(innerHeight * dpr);
+      if (ok) gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    fit();
+    addEventListener('resize', fit);
+
+    // ---------- 状态 ----------
+    const metals = [...document.querySelectorAll('[data-metal]')];
+    const receivers = [...document.querySelectorAll('[data-receive]')];
+    const st = new Map(metals.map(el => [el, { hover: 0, pressAt: -1e9 }]));
+    for (const el of metals) {
+      el.addEventListener('pointerdown', () => { st.get(el).pressAt = performance.now() });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') st.get(el).pressAt = performance.now() });
+    }
+    let style = [1, 0, 0], styleTarget = [1, 0, 0];
+    for (const b of document.querySelectorAll('[data-style]')) {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-style]').forEach(x => x.setAttribute('aria-pressed', x === b));
+        styleTarget = [0, 0, 0]; styleTarget[Number(b.dataset.style)] = 1;
+      });
+    }
+    for (const b of document.querySelectorAll('[data-mode]')) {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+        document.documentElement.dataset.mode = b.dataset.mode;
+      });
+    }
+
+    const M = new Float32Array(MM * 4), MP = new Float32Array(MM * 4), MG = new Float32Array(MM);
+    const R = new Float32Array(MR * 4), RR = new Float32Array(MR);
+    const rad = (el, r) => Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, r.width / 2, r.height / 2);
+    const t0 = performance.now();
+    let last = t0;
+    function frame(now) {
+      const dt = Math.min(.05, (now - last) / 1000);
+      last = now;
+      style = style.map((w, i) => w + (styleTarget[i] - w) * (1 - Math.exp(-dt * 5)));
+      metals.forEach((el, i) => {
+        const s = st.get(el);
+        const hot = el.matches(':hover, :focus-visible') ? 1 : 0;
+        s.hover += (hot - s.hover) * (1 - Math.exp(-dt * 6));
+        const r = el.getBoundingClientRect();
+        M.set([(r.left + r.width / 2) * dpr, (r.top + r.height / 2) * dpr, r.width / 2 * dpr, r.height / 2 * dpr], i * 4);
+        const age = (now - s.pressAt) / 1100;
+        MP.set([rad(el, r) * dpr, (Number(el.dataset.w) || 1.6) * dpr, s.hover, age >= 0 && age < 1 ? age : -1], i * 4);
+        MG[i] = Number(el.dataset.glow) || 1;
+      });
+      receivers.forEach((el, j) => {
+        const r = el.getBoundingClientRect();
+        R.set([(r.left + r.width / 2) * dpr, (r.top + r.height / 2) * dpr, r.width / 2 * dpr, r.height / 2 * dpr], j * 4);
+        RR[j] = rad(el, r) * dpr;
+      });
+      if (ok) {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U.uRes, canvas.width, canvas.height);
+        gl.uniform1f(U.uTime, reduceMotion.matches ? 4 : (now - t0) / 1000);
+        gl.uniform1f(U.uDpr, dpr);
+        gl.uniform3f(U.uStyle, ...style);
+        gl.uniform1f(U.uDark, document.documentElement.dataset.mode === 'light' ? 0 : 1);
+        gl.uniform4fv(U.uM, M); gl.uniform4fv(U.uMP, MP); gl.uniform1fv(U.uMG, MG); gl.uniform1i(U.uMN, metals.length);
+        gl.uniform4fv(U.uR, R); gl.uniform1fv(U.uRR, RR); gl.uniform1i(U.uRN, receivers.length);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

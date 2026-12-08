@@ -141,6 +141,20 @@
       <a href="https://yogupro.github.io/open-motion/demos/18-vercel-bfcm-webgl/index.html">Live demo</a> · <a href="./demos/18-vercel-bfcm-webgl/README.md">Case notes</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/19-snap-dissolve-webgl/index.html"><img src="./assets/19-snap-dissolve-webgl.webp" alt="In a dark chat, a photo of gifts breaks into red and white dust that drifts up and to the right" width="480"></a><br>
+      <strong>Message Dissolve on Delete</strong><br>
+      Tap a message and choose Delete. It bursts from the left into fine dust that drifts away. Photos, stickers, and voice messages all break apart.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/19-snap-dissolve-webgl/index.html">Live demo</a> · <a href="./demos/19-snap-dissolve-webgl/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/20-liquid-metal-border-webgl/index.html"><img src="./assets/20-liquid-metal-border-webgl.webp" alt="Buttons and an app icon on a dark interface with thin metal borders glowing at their highlights" width="480"></a><br>
+      <strong>Liquid Metal Border</strong><br>
+      Highlights travel slowly around a thin metal border and light up the edges of nearby controls. Hover to speed it up; press to send light around the edge.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/20-liquid-metal-border-webgl/index.html">Live demo</a> · <a href="./demos/20-liquid-metal-border-webgl/README.md">Case notes</a>
+    </td>
+  </tr>
 </table>
 
 ## Source Index
@@ -165,6 +179,8 @@
 | Activity Grid | CSS Grid and SVG animation | [Demo source](./demos/16-activity-grid/activity-grid.html) | [README](./demos/16-activity-grid/README.md) |
 | 54 WebGL 2 Loading Animations | WebGL 2 instancing and HDR bloom | [Demo source](./demos/17-loading-matrix-webgl/index.html) | [README](./demos/17-loading-matrix-webgl/README.md) |
 | Vercel BFCM 2026 Scroll Experience | WebGL 2 and scroll-driven animation | [Demo source](./demos/18-vercel-bfcm-webgl/index.html) | [README](./demos/18-vercel-bfcm-webgl/README.md) |
+| Message Dissolve on Delete | WebGL point particles | [Demo source](./demos/19-snap-dissolve-webgl/index.html) | [README](./demos/19-snap-dissolve-webgl/README.md) |
+| Liquid Metal Border | WebGL SDF shader | [Demo source](./demos/20-liquid-metal-border-webgl/index.html) | [README](./demos/20-liquid-metal-border-webgl/README.md) |
 
 ## Star History
 

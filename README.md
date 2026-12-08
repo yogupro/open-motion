@@ -141,6 +141,20 @@
       <a href="https://yogupro.github.io/open-motion/demos/18-vercel-bfcm-webgl/index.html">在线体验</a> · <a href="./demos/18-vercel-bfcm-webgl/README.md">案例资料</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/19-snap-dissolve-webgl/index.html"><img src="./assets/19-snap-dissolve-webgl.webp" alt="深色聊天界面里，一张礼物照片碎成红白色粉尘，向右上方飘散" width="480"></a><br>
+      <strong>消息消散删除</strong><br>
+      点按消息选择删除，消息从左侧起爆，碎成细密的粉尘飘散。照片、贴纸和语音都能碎开。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/19-snap-dissolve-webgl/index.html">在线体验</a> · <a href="./demos/19-snap-dissolve-webgl/README.md">案例资料</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/20-liquid-metal-border-webgl/index.html"><img src="./assets/20-liquid-metal-border-webgl.webp" alt="深色界面中，按钮和应用图标带着细细的金属边框，高光处泛着柔光" width="480"></a><br>
+      <strong>液态金属边框</strong><br>
+      高光沿极细的金属边框缓慢游走，并把旁边控件的边缘映亮。悬停加速，按下时亮光绕框一圈。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/20-liquid-metal-border-webgl/index.html">在线体验</a> · <a href="./demos/20-liquid-metal-border-webgl/README.md">案例资料</a>
+    </td>
+  </tr>
 </table>
 
 ## 资料索引
@@ -165,6 +179,8 @@
 | Activity Grid · 专注活动热力图 | CSS Grid 与 SVG 动画 | [界面入口](./demos/16-activity-grid/activity-grid.html) | [README](./demos/16-activity-grid/README.md) |
 | 54 枚 WebGL2 加载动效矩阵 | WebGL 2 实例化与 HDR 泛光 | [界面入口](./demos/17-loading-matrix-webgl/index.html) | [README](./demos/17-loading-matrix-webgl/README.md) |
 | Vercel BFCM 2026 · 全景数据流卷轴 | WebGL 2 与滚动叙事 | [界面入口](./demos/18-vercel-bfcm-webgl/index.html) | [README](./demos/18-vercel-bfcm-webgl/README.md) |
+| 消息消散删除 | WebGL 点粒子 | [界面入口](./demos/19-snap-dissolve-webgl/index.html) | [README](./demos/19-snap-dissolve-webgl/README.md) |
+| 液态金属边框 | WebGL SDF 着色器 | [界面入口](./demos/20-liquid-metal-border-webgl/index.html) | [README](./demos/20-liquid-metal-border-webgl/README.md) |
 
 ## Star History
 

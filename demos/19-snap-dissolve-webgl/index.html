@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>消息消散删除</title>
+  <style>
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0; display: grid; place-items: center; overflow: hidden;
+      background:
+        radial-gradient(1px 1px at 12% 18%, #ffffff55 50%, transparent 51%),
+        radial-gradient(1px 1px at 78% 12%, #ffffff44 50%, transparent 51%),
+        radial-gradient(1.4px 1.4px at 88% 64%, #ffffff40 50%, transparent 51%),
+        radial-gradient(1px 1px at 24% 82%, #ffffff33 50%, transparent 51%),
+        radial-gradient(1px 1px at 6% 52%, #ffffff30 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 64% 90%, #ffffff3a 50%, transparent 51%),
+        radial-gradient(ellipse at 50% 35%, #1b2a3c 0, #0d1520 55%, #080d14 100%);
+      color: #fff;
+      font: 15px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none; -webkit-user-select: none;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
+    button:focus-visible, .bubble:focus-visible { outline: 2px solid #6fb6ff; outline-offset: 3px }
+
+    /* ---------- 手机外壳 ---------- */
+    .phone {
+      --h: min(760px, calc(100svh - 40px));
+      position: relative; width: min(372px, calc(100vw - 32px)); height: var(--h);
+      border-radius: 54px; padding: 11px; background: #05070a;
+      box-shadow: 0 0 0 1.5px #2a3340, 0 0 0 3px #0b0f15, 0 40px 90px -20px #000c, inset 0 0 0 1px #ffffff10;
+    }
+    .screen {
+      position: relative; height: 100%; overflow: hidden; border-radius: 44px; isolation: isolate;
+      display: grid; grid-template-rows: auto auto 1fr auto;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M20 14v16M12 22h16M14.5 16.5l11 11M25.5 16.5l-11 11'/%3E%3Ccircle cx='84' cy='30' r='9'/%3E%3Cpath d='M70 86c6-8 16-8 22 0M58 60l8 4-8 4M100 70h10v10h-10zM30 96l6-10 6 10z'/%3E%3C/svg%3E") 0 0 / 120px 120px,
+        linear-gradient(180deg, #0e1117, #0b0d12);
+    }
+    .status { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 6px 30px 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em }
+    .island { width: 108px; height: 31px; border-radius: 20px; background: #000 }
+    .sys { display: flex; gap: 5px; align-items: center }
+    .sys i { display: block; background: #fff; border-radius: 1px }
+    .bars { display: flex; gap: 1.5px; align-items: end; height: 11px }
+    .bars i { width: 3px }
+    .bat { width: 24px; height: 11px; border: 1.2px solid #ffffff90; border-radius: 3.5px; padding: 1.2px; position: relative }
+    .bat::after { content: ""; position: absolute; right: -3.5px; top: 3px; width: 1.5px; height: 4px; border-radius: 1px; background: #ffffff90 }
+    .bat i { width: 80%; height: 100%; border-radius: 1.5px }
+    .top {
+      display: grid; grid-template-columns: 80px 1fr 80px; align-items: center; padding: 4px 12px 10px;
+      background: #13161ccc; backdrop-filter: blur(20px); border-bottom: .5px solid #ffffff12; z-index: 2;
+    }
+    .back { justify-self: start; color: #5fb0f5; font-size: 16px; display: flex; align-items: center; gap: 2px }
+    .back svg { width: 12px; height: 20px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round }
+    .peer { text-align: center; line-height: 1.2 }
+    .peer b { display: block; font-size: 16px; font-weight: 600 }
+    .peer span { font-size: 12.5px; color: #8b95a3 }
+    .ava { justify-self: end; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #2a2e35; box-shadow: 0 0 0 .5px #ffffff26 }
+
+    /* ---------- 消息 ---------- */
+    .thread { position: relative; overflow: hidden auto; padding: 10px 10px 8px; scrollbar-width: none; display: flex; flex-direction: column }
+    .thread::-webkit-scrollbar { display: none }
+    .list { margin-top: auto; display: flex; flex-direction: column }
+    .day { align-self: center; margin: 4px 0 8px; padding: 2px 9px; border-radius: 99px; background: #ffffff14; color: #c4cbd5; font-size: 12.5px }
+    .row {
+      display: grid; grid-template-rows: 1fr; margin-top: 6px;
+      transition: grid-template-rows 520ms cubic-bezier(.3,.9,.2,1), margin 520ms cubic-bezier(.3,.9,.2,1);
+    }
+    .row[data-gone] { grid-template-rows: 0fr; margin-top: 0 }
+    .slot { min-height: 0; display: flex; padding: 0 2px }
+    .row.out .slot { justify-content: flex-end }
+    .bubble {
+      position: relative; max-width: 78%; cursor: pointer;
+      transition: transform 260ms cubic-bezier(.3,1.3,.5,1), opacity 160ms;
+      transform-origin: var(--origin, left center);
+    }
+    .row.out .bubble { --origin: right center }
+    .bubble[data-hidden] { visibility: hidden }
+    .text { padding: 6px 10px 6px 12px; border-radius: 18px 18px 18px 6px; background: #23262d }
+    .row.out .text { border-radius: 18px 18px 6px 18px; background: #3f8fdc }
+    .t { white-space: pre; font-size: 16px; line-height: 21px }
+    .meta { display: inline-block; margin-left: 8px; font-size: 11.5px; line-height: 14px; color: #ffffff70; vertical-align: -2px }
+    .row.out .meta { color: #ffffffb0 }
+    .media { width: 220px; border-radius: 16px; overflow: hidden; background: #23262d }
+    .media img { display: block; width: 100%; height: 190px; object-fit: cover }
+    .stamp { position: absolute; right: 7px; bottom: 7px; padding: 1px 7px; border-radius: 99px; background: #00000066; font-size: 11.5px; line-height: 17px; color: #fff }
+    .sticker { width: 150px }
+    .sticker img { display: block; width: 100%; height: auto }
+    .sticker .stamp { right: 2px; bottom: -2px }
+    .voice { display: flex; align-items: center; gap: 9px; padding: 7px 10px 7px 7px; border-radius: 18px 18px 6px 18px; background: #3f8fdc; width: 236px }
+    .play { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #3f8fdc; display: grid; place-items: center; font-size: 14px; line-height: 1; padding-left: 3px }
+    .wave-box { flex: 1; min-width: 0 }
+    .wave { display: flex; align-items: center; gap: 2px; height: 22px }
+    .wave i { flex: 1; border-radius: 2px; background: #ffffffd9; min-height: 3px }
+    .vfoot { display: flex; justify-content: space-between; margin-top: 2px; font-size: 11.5px; line-height: 14px; color: #ffffffb0 }
+
+    .composer { display: flex; align-items: center; gap: 8px; padding: 7px 10px 26px; background: #13161ccc; backdrop-filter: blur(20px); border-top: .5px solid #ffffff12; z-index: 2 }
+    .composer .ic { width: 30px; height: 30px; display: grid; place-items: center; color: #8b95a3 }
+    .composer svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+    .field { flex: 1; height: 34px; border-radius: 18px; border: .5px solid #ffffff1f; background: #0b0d12; color: #69727f; display: flex; align-items: center; padding: 0 13px; font-size: 15px }
+
+    /* ---------- 长按菜单 ---------- */
+    .scrim {
+      position: absolute; inset: 0; z-index: 5; opacity: 0; pointer-events: none;
+      background: #05070acc; backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px);
+      transition: opacity 240ms ease;
+    }
+    .screen[data-menu] .scrim { opacity: 1; pointer-events: auto }
+    .row[data-lifted] { position: relative; z-index: 6 }
+    .react, .menu {
+      position: absolute; z-index: 7; opacity: 0; pointer-events: none;
+      transform: scale(.7); transition: opacity 180ms, transform 340ms cubic-bezier(.3,1.35,.5,1);
+    }
+    .screen[data-menu] .react, .screen[data-menu] .menu { opacity: 1; pointer-events: auto; transform: none }
+    .react { display: flex; gap: 2px; padding: 5px 6px; border-radius: 99px; background: #26292fee; box-shadow: 0 8px 30px #0008; font-size: 23px; line-height: 1 }
+    .react span { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50% }
+    .react span:hover { background: #ffffff14 }
+    .menu {
+      width: 226px; border-radius: 14px; overflow: hidden; background: #26292fee; box-shadow: 0 14px 40px #000a;
+      display: grid; align-items: start; transition: opacity 180ms, transform 340ms cubic-bezier(.3,1.35,.5,1), height 300ms cubic-bezier(.3,1,.4,1);
+    }
+    .page { grid-area: 1 / 1; transition: opacity 200ms, transform 320ms cubic-bezier(.3,1,.4,1) }
+    .menu[data-step="2"] .p1, .menu:not([data-step="2"]) .p2 { opacity: 0; pointer-events: none }
+    .menu.instant, .menu.instant .page { transition: none }
+    .menu[data-step="2"] .p1 { transform: translateX(-30%) }
+    .menu:not([data-step="2"]) .p2 { transform: translateX(30%) }
+    .item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 11px 14px;
+      font-size: 16px; text-align: left; border-bottom: .5px solid #ffffff12;
+    }
+    .item:last-child { border-bottom: 0 }
+    .item:hover, .item[data-hot] { background: #ffffff12 }
+    .item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .9 }
+    .item.danger { color: #ff5d58 }
+    .gap { height: 7px; background: #0000004d }
+    .p2 .item { justify-content: flex-start }
+    .p2 .back2 { color: #c4cbd5; gap: 8px }
+
+    .side {
+      position: absolute; z-index: 8; left: 50%; top: 112px; transform: translateX(-50%);
+      display: flex; gap: 8px; align-items: center;
+    }
+    @media (min-width: 620px) {
+      .side { left: calc(100% + 22px); top: auto; bottom: 36px; transform: none; flex-direction: column; align-items: flex-start }
+    }
+    .pillbtn {
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      padding: 7px 14px 7px 11px; border-radius: 99px; background: #2a2e35e6; backdrop-filter: blur(12px); font-size: 13.5px; color: #d6dce4;
+      box-shadow: 0 6px 20px #0006; transition: opacity 220ms, transform 320ms cubic-bezier(.3,1.4,.5,1), background 200ms;
+    }
+    .pillbtn:hover { background: #343943f0 }
+    .pillbtn:active { transform: scale(.95) }
+    .pillbtn svg { width: 14px; height: 14px; fill: currentColor }
+    .autoplay .pause, .autoplay[aria-pressed="true"] .play-i { display: none }
+    .autoplay[aria-pressed="true"] .pause { display: block }
+    .autoplay[aria-pressed="true"] { color: #fff; background: #3f8fdcd9 }
+    .autoplay[aria-pressed="true"]:hover { background: #4a98e2 }
+    .restore { opacity: 0; pointer-events: none; transform: translateY(6px) }
+    .restore[data-show] { opacity: 1; pointer-events: auto; transform: none }
+    .caption { position: absolute; left: 0; right: 0; top: 18px; text-align: center; color: #8b95a3; font-size: 13px; letter-spacing: .02em }
+    .dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20 }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+    @media (max-height: 700px) { .caption { display: none } }
+    @media (prefers-reduced-motion: reduce) { .row, .bubble, .react, .menu, .page, .scrim, .pillbtn { transition: none } }
+  </style>
+</head>
+<body>
+  <p class="caption">点按任意消息，选择「删除」</p>
+  <div class="phone">
+    <main class="screen" aria-label="聊天">
+      <div class="status" aria-hidden="true">
+        <span>9:41</span><span class="island"></span>
+        <span class="sys"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bat"><i></i></span></span>
+      </div>
+      <header class="top">
+        <span class="back" aria-hidden="true"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8"/></svg>返回</span>
+        <div class="peer"><b>林悦</b><span>在线</span></div>
+        <img class="ava" src="./assets/avatar.webp" alt="" aria-hidden="true">
+      </header>
+      <section class="thread" aria-label="消息">
+        <div class="list"></div>
+      </section>
+      <footer class="composer" aria-hidden="true">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M16.5 7.5l-7.8 7.8a2.2 2.2 0 003.1 3.1l8-8a4.1 4.1 0 00-5.8-5.8l-8.2 8.2a6 6 0 008.5 8.5L21 14"/></svg></span>
+        <span class="field">消息</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></span>
+      </footer>
+      <div class="scrim"></div>
+      <div class="react" aria-hidden="true"><span>👍</span><span>❤️</span><span>😂</span><span>🎁</span><span>🔥</span><span>🥳</span><span>👀</span></div>
+      <div class="menu" role="menu" aria-label="消息操作">
+        <div class="page p1">
+          <button class="item" role="menuitem" data-close>回复<svg viewBox="0 0 24 24"><path d="M10 6L4 12l6 6M4 12h10a6 6 0 016 6"/></svg></button>
+          <button class="item" role="menuitem" data-close>复制<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button>
+          <button class="item" role="menuitem" data-close>置顶<svg viewBox="0 0 24 24"><path d="M9 4h6M10 4v6l-3 4h10l-3-4V4M12 14v6"/></svg></button>
+          <button class="item" role="menuitem" data-close>转发<svg viewBox="0 0 24 24"><path d="M14 6l6 6-6 6M20 12H10a6 6 0 00-6 6"/></svg></button>
+          <button class="item danger" role="menuitem" data-delete>删除<svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5.2c0-.7.5-1.2 1.2-1.2h2.6c.7 0 1.2.5 1.2 1.2V7M6.5 7l.8 11.7c.1 1 .9 1.8 1.9 1.8h5.6c1 0 1.8-.8 1.9-1.8L17.5 7"/></svg></button>
+          <div class="gap"></div>
+          <button class="item" role="menuitem" data-close>多选<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></button>
+        </div>
+        <div class="page p2">
+          <button class="item back2" role="menuitem" data-step1><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>返回</button>
+          <div class="gap"></div>
+          <button class="item danger" role="menuitem" data-confirm>为我和林悦删除</button>
+          <button class="item danger" role="menuitem" data-confirm>仅为我删除</button>
+        </div>
+      </div>
+    </main>
+    <div class="side">
+      <button class="pillbtn autoplay" type="button" aria-pressed="false">
+        <svg class="play-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2c.5-.3.5-1 0-1.3l-8-5.1c-.5-.4-1.2 0-1.2.6z"/></svg>
+        <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+        <span>自动播放</span>
+      </button>
+      <button class="pillbtn restore" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 11-5.2 3.7.75.75 0 111.4.5A4 4 0 108 4h-.6l1 1a.75.75 0 01-1.1 1.1L5 3.8a.75.75 0 010-1.1L7.3.4a.75.75 0 011.1 1.1l-.6.6.2.4z"/></svg><span>恢复对话</span></button>
+    </div>
+  </div>
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <p class="live sr-only" role="status"></p>
+
+  <script>
+    // Interaction reference: https://x.com/howfxr/status/1742196004714086655
+    const MESSAGES = [
+      { type: 'text', text: '礼物都准备好了吗？', time: '9:38' },
+      { type: 'text', out: true, text: '还没开始买 😅', time: '9:39' },
+      { type: 'sticker', time: '9:39' },
+      { type: 'photo', time: '9:40' },
+      { type: 'text', text: '我的已经全包好啦', time: '9:40' },
+      { type: 'voice', out: true, time: '9:41', dur: '0:12' },
+      { type: 'text', text: '现在买也来得及，\n线上送礼一下就到', time: '9:41' }
+    ];
+    const screen = document.querySelector('.screen');
+    const thread = document.querySelector('.thread');
+    const list = document.querySelector('.list');
+    const menu = document.querySelector('.menu');
+    const react = document.querySelector('.react');
+    const restoreBtn = document.querySelector('.restore');
+    const status = document.querySelector('.live');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    function bubbleHTML(m) {
+      const check = m.out ? ' ✓✓' : '';
+      if (m.type === 'text') return `<div class="bubble text" tabindex="0"><span class="t"></span><span class="meta">${m.time}${check}</span></div>`;
+      if (m.type === 'photo') return `<div class="bubble media" tabindex="0"><img src="./assets/photo.webp" alt="桌上包好的礼物盒"><span class="stamp">${m.time}</span></div>`;
+      if (m.type === 'sticker') return `<div class="bubble sticker" tabindex="0"><img src="./assets/sticker.webp" alt="笑出眼泪的橘猫贴纸"><span class="stamp">${m.time}</span></div>`;
+      const bars = Array.from({ length: 30 }, (_, i) => `<i style="height:${Math.round(4 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * .43)) * 18)}px"></i>`).join('');
+      return `<div class="bubble voice" tabindex="0"><span class="play">▶︎</span><span class="wave-box"><span class="wave">${bars}</span><span class="vfoot"><span>${m.dur}</span><span>${m.time}${check}</span></span></span></div>`;
+    }
+
+    function render(animate) {
+      const day = '<span class="day">今天</span>';
+      list.innerHTML = day + MESSAGES.map(m => `<div class="row ${m.out ? 'out' : 'in'}"><div class="slot">${bubbleHTML(m)}</div></div>`).join('');
+      list.querySelectorAll('.row').forEach((row, i) => {
+        const t = row.querySelector('.t');
+        if (t) t.textContent = MESSAGES[i].text;
+        if (animate && !reduceMotion.matches) {
+          row.querySelector('.bubble').animate([
+            { opacity: 0, transform: 'translateY(16px) scale(.94)' }, { opacity: 1, transform: 'none' }
+          ], { duration: 480, delay: i * 60, easing: 'cubic-bezier(.2,1.2,.35,1)', fill: 'backwards' });
+        }
+      });
+      thread.scrollTop = thread.scrollHeight;
+      restoreBtn.removeAttribute('data-show');
+    }
+
+    // ---------- 把 DOM 气泡栅格化到画布 ----------
+    function radiusOf(cs, key, w, h) {
+      const v = cs[key];
+      return v.endsWith('%') ? parseFloat(v) / 100 * Math.min(w, h) : parseFloat(v) || 0;
+    }
+    function rasterize(root, dpr) {
+      const R = root.getBoundingClientRect();
+      const c = document.createElement('canvas');
+      c.width = Math.ceil(R.width * dpr);
+      c.height = Math.ceil(R.height * dpr);
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.scale(dpr, dpr);
+      g.translate(-R.left, -R.top);
+      const clipStack = [];
+      for (const el of [root, ...root.querySelectorAll('*')]) {
+        const cs = getComputedStyle(el);
+        if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+        const r = el.getBoundingClientRect();
+        const radii = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'].map(k => radiusOf(cs, k, r.width, r.height));
+        g.save();
+        // 父元素 overflow:hidden 的圆角裁切
+        if (el !== root && root.matches('.media') && el.tagName === 'IMG') {
+          const rr = root.getBoundingClientRect();
+          const cr = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'].map(k => radiusOf(getComputedStyle(root), k, rr.width, rr.height));
+          g.beginPath(); g.roundRect(rr.left, rr.top, rr.width, rr.height, cr); g.clip();
+        }
+        const bg = cs.backgroundColor;
+        if (bg && !/rgba\(.*,\s*0\)$/.test(bg) && bg !== 'transparent') {
+          g.fillStyle = bg;
+          g.beginPath(); g.roundRect(r.left, r.top, r.width, r.height, radii); g.fill();
+        }
+        if (el.tagName === 'IMG' && el.complete && el.naturalWidth) {
+          const fit = cs.objectFit === 'cover';
+          let sx = 0, sy = 0, sw = el.naturalWidth, sh = el.naturalHeight;
+          if (fit) {
+            const s = Math.max(r.width / sw, r.height / sh);
+            const vw = r.width / s, vh = r.height / s;
+            sx = (sw - vw) / 2; sy = (sh - vh) / 2; sw = vw; sh = vh;
+          }
+          g.drawImage(el, sx, sy, sw, sh, r.left, r.top, r.width, r.height);
+        }
+        for (const node of el.childNodes) {
+          if (node.nodeType !== 3 || !node.textContent.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const rects = [...range.getClientRects()].filter(x => x.width > 0.5);
+          const lines = node.textContent.split('\n').filter(l => l.length);
+          g.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          g.fillStyle = cs.color;
+          g.textBaseline = 'middle';
+          rects.forEach((rc, i) => { if (lines[i] != null) g.fillText(lines[i], rc.left, rc.top + rc.height / 2 + .5); });
+        }
+        g.restore();
+      }
+      return { canvas: c, rect: R, data: g.getImageData(0, 0, c.width, c.height).data };
+    }
+
+    // ---------- WebGL 粉尘 ----------
+    const canvas = document.querySelector('.dust');
+    const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+    const VS = `
+      attribute vec2 aPos; attribute vec2 aUv; attribute vec4 aRnd;
+      uniform float uT; uniform vec2 uRes; uniform float uDpr; uniform float uCell; uniform vec4 uBox;
+      varying vec2 vUv; varying float vA; varying float vFlash;
+      void main() {
+        float nx = (aPos.x - uBox.x) / uBox.z;
+        float ny = (aPos.y - uBox.y) / uBox.w;
+        // 从左侧起爆，向右扫过
+        float delay = nx * 520.0 + aRnd.x * 140.0 + abs(ny - 0.5) * 60.0;
+        float life = 1300.0 + aRnd.y * 1100.0;
+        float t = clamp((uT - delay) / life, 0.0, 1.0);
+        float s = (uT - delay) / 1000.0;
+        float e = 1.0 - exp(-max(s, 0.0) * 2.2);
+        // 风向：往右上；越早起飞，被吹得越远
+        vec2 wind = vec2(1.0, -0.42 - aRnd.w * 0.55) * (55.0 + aRnd.y * 150.0 + (1.0 - nx) * 40.0);
+        // 从气泡中心向外弥散
+        vec2 rad = (vec2(nx, ny) - vec2(0.35, 0.5)) * vec2(uBox.z * 0.5, uBox.w + 40.0) * (0.3 + aRnd.z * 0.9);
+        vec2 p = aPos + (wind + rad) * e;
+        // 湍流
+        float k = max(s, 0.0);
+        p += vec2(sin(k * 3.1 + aRnd.z * 40.0) + sin(k * 1.7 + aRnd.x * 17.0),
+                  cos(k * 2.6 + aRnd.w * 33.0) + cos(k * 1.3 + aRnd.y * 21.0)) * 9.0 * t;
+        // 起爆前的细微颤动
+        float pre = smoothstep(-140.0, 0.0, uT - delay) * step(uT, delay);
+        p += vec2(sin(uT * 0.11 + aRnd.z * 60.0), cos(uT * 0.097 + aRnd.y * 45.0)) * 0.7 * pre;
+        vA = 1.0 - smoothstep(0.45, 1.0, t);
+        vFlash = exp(-max(s, 0.0) * 9.0) * step(0.0001, t) * (1.0 - nx * 0.6);
+        vUv = aUv;
+        gl_PointSize = uCell * uDpr * (1.0 + smoothstep(0.0, 0.25, t) * (0.5 + aRnd.z * 0.9));
+        vec2 clip = p / uRes * 2.0 - 1.0;
+        gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
+      }`;
+    const FS = `
+      precision mediump float;
+      uniform sampler2D uTex; varying vec2 vUv; varying float vA; varying float vFlash;
+      void main() {
+        vec4 c = texture2D(uTex, vUv);
+        float a = c.a * vA;
+        if (a < 0.01) discard;
+        vec3 rgb = c.rgb / max(c.a, 0.001);
+        rgb = mix(rgb, vec3(1.0), vFlash * 0.75);
+        gl_FragColor = vec4(rgb * a, a);
+      }`;
+    let U = {}, A = [], glOK = !!gl;
+    if (glOK) {
+      const sh = (type, src) => {
+        const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      for (const n of ['uT', 'uRes', 'uDpr', 'uCell', 'uBox', 'uTex']) U[n] = gl.getUniformLocation(prog, n);
+      A = ['aPos', 'aUv', 'aRnd'].map(n => gl.getAttribLocation(prog, n));
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.enable(gl.SCISSOR_TEST);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    }
+    let dpr = 1;
+    function fit() {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      if (glOK) gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    fit();
+    addEventListener('resize', fit);
+
+    const bursts = new Set();
+    const LIFE = 520 + 140 + 60 + 2400;
+    let frame = 0;
+
+    function burst(bubble) {
+      const { canvas: tc, rect, data } = rasterize(bubble, dpr);
+      const step = Math.max(1, Math.round(dpr)); // 每颗粒子约 1 个 CSS 像素
+      const verts = [];
+      for (let y = 0; y < tc.height; y += step) {
+        for (let x = 0; x < tc.width; x += step) {
+          if (data[(y * tc.width + x) * 4 + 3] < 10) continue;
+          verts.push(rect.left + (x + step / 2) / dpr, rect.top + (y + step / 2) / dpr,
+            (x + step / 2) / tc.width, (y + step / 2) / tc.height,
+            Math.random(), Math.random(), Math.random(), Math.random());
+        }
+      }
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tc);
+      bursts.add({ buf, tex, count: verts.length / 8, cell: step / dpr, rect, start: performance.now() });
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+
+    function draw(now) {
+      // 粉尘只在屏幕内可见
+      const s = screen.getBoundingClientRect();
+      gl.scissor(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.scissor(Math.round(s.left * dpr), Math.round((innerHeight - s.bottom) * dpr), Math.round(s.width * dpr), Math.round(s.height * dpr));
+      gl.uniform2f(U.uRes, innerWidth, innerHeight);
+      gl.uniform1f(U.uDpr, dpr);
+      gl.uniform1i(U.uTex, 0);
+      for (const b of bursts) {
+        const t = now - b.start;
+        if (t > LIFE) { gl.deleteBuffer(b.buf); gl.deleteTexture(b.tex); bursts.delete(b); continue; }
+        gl.bindBuffer(gl.ARRAY_BUFFER, b.buf);
+        const sizes = [2, 2, 4];
+        let off = 0;
+        A.forEach((a, i) => { gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, sizes[i], gl.FLOAT, false, 32, off); off += sizes[i] * 4; });
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, b.tex);
+        gl.uniform1f(U.uT, t);
+        gl.uniform1f(U.uCell, b.cell);
+        gl.uniform4f(U.uBox, b.rect.left, b.rect.top, b.rect.width, b.rect.height);
+        gl.drawArrays(gl.POINTS, 0, b.count);
+      }
+      frame = bursts.size ? requestAnimationFrame(draw) : 0;
+    }
+
+    // ---------- 菜单 ----------
+    let target = null;
+    function setStep(n) {
+      menu.dataset.step = n;
+      menu.style.height = menu.querySelector(n === '2' ? '.p2' : '.p1').offsetHeight + 'px';
+    }
+    function openMenu(row) {
+      if (target || row.hasAttribute('data-gone')) return;
+      target = row;
+      const bubble = row.querySelector('.bubble');
+      const S = screen.getBoundingClientRect();
+      const b = bubble.getBoundingClientRect();
+      setStep('1');
+      const menuH = 300, reactH = 52, pad = 14;
+      const bottomLimit = S.height - 30;
+      // 菜单放不下时，把消息整体往上抬
+      const want = (b.bottom - S.top) + 10 + menuH;
+      const lift = Math.min(0, bottomLimit - want);
+      const top = Math.max(pad + reactH + 60, b.top - S.top + lift) - (b.top - S.top);
+      const dy = Math.min(0, top);
+      row.setAttribute('data-lifted', '');
+      bubble.style.transform = `translateY(${dy}px) scale(1.03)`;
+      const out = row.classList.contains('out');
+      const bTop = b.top - S.top + dy, bBottom = b.bottom - S.top + dy;
+      const side = out ? { right: `${S.right - b.right}px`, left: 'auto' } : { left: `${b.left - S.left}px`, right: 'auto' };
+      // 菜单和表情条始终留在屏幕内；放不下时盖住气泡下半部分
+      const realH = menu.querySelector('.p1').offsetHeight;
+      const menuTop = Math.min(bBottom + 10, S.height - realH - 28);
+      const reactTop = Math.max(58, Math.min(bTop - reactH - 8, menuTop - reactH - 12));
+      Object.assign(react.style, side, { top: `${reactTop}px`, transformOrigin: out ? 'right bottom' : 'left bottom' });
+      Object.assign(menu.style, side, { top: `${menuTop}px`, transformOrigin: out ? 'right top' : 'left top' });
+      screen.setAttribute('data-menu', '');
+      menu.querySelector('.item').focus({ preventScroll: true });
+    }
+    function closeMenu() {
+      if (!target) return null;
+      const row = target;
+      target = null;
+      screen.removeAttribute('data-menu');
+      row.querySelector('.bubble').style.transform = '';
+      menu.querySelectorAll('[data-hot]').forEach(el => el.removeAttribute('data-hot'));
+      setTimeout(() => { row.removeAttribute('data-lifted'); if (!target) { menu.classList.add('instant'); setStep('1'); menu.offsetHeight; menu.classList.remove('instant'); } }, 280);
+      return row;
+    }
+
+    async function snap(row) {
+      const bubble = row.querySelector('.bubble');
+      bubble.tabIndex = -1;
+      // 等气泡回到原位再拆
+      if (!reduceMotion.matches) await sleep(270);
+      let ok = glOK && !reduceMotion.matches;
+      if (ok) {
+        try { burst(bubble); } catch (err) { ok = false; }
+      }
+      if (!ok && !reduceMotion.matches) await bubble.animate([{ opacity: 1 }, { opacity: 0, filter: 'blur(6px)' }], { duration: 300 }).finished;
+      bubble.setAttribute('data-hidden', '');
+      setTimeout(() => row.setAttribute('data-gone', ''), ok ? 360 : 0);
+      restoreBtn.setAttribute('data-show', '');
+      status.textContent = '消息已删除';
+    }
+
+    list.addEventListener('click', e => {
+      const row = e.target.closest('.row');
+      if (row && !target) { setAuto(false); openMenu(row); }
+    });
+    list.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.bubble')) { e.preventDefault(); setAuto(false); openMenu(e.target.closest('.row')); }
+    });
+    list.addEventListener('contextmenu', e => {
+      const row = e.target.closest('.row');
+      if (row) { e.preventDefault(); setAuto(false); openMenu(row); }
+    });
+    document.querySelector('.scrim').addEventListener('click', () => { setAuto(false); closeMenu(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && target) { setAuto(false); closeMenu(); } });
+    menu.addEventListener('click', e => {
+      const btn = e.target.closest('.item');
+      if (!btn) return;
+      if (e.isTrusted) setAuto(false);
+      if (btn.matches('[data-delete]')) { setStep('2'); menu.querySelector('[data-confirm]').focus({ preventScroll: true }); }
+      else if (btn.matches('[data-step1]')) { setStep('1'); }
+      else if (btn.matches('[data-confirm]')) { const row = closeMenu(); if (row) snap(row); }
+      else closeMenu();
+    });
+    restoreBtn.addEventListener('click', () => { render(true); status.textContent = '对话已恢复'; });
+
+    // ---------- 自动播放 ----------
+    const autoBtn = document.querySelector('.autoplay');
+    let auto = false, runId = 0, autoMenu = false;
+    function setAuto(on) {
+      if (on === auto) return;
+      auto = on;
+      autoBtn.setAttribute('aria-pressed', on);
+      runId++;
+      if (on) loop(runId);
+      else if (autoMenu && target) closeMenu();
+      autoMenu = false;
+    }
+    autoBtn.addEventListener('click', () => {
+      setAuto(!auto);
+      status.textContent = auto ? '自动播放已开启' : '自动播放已暂停';
+    });
+    async function loop(id) {
+      const alive = () => auto && runId === id;
+      await sleep(target ? 300 : 900);
+      if (target && alive()) closeMenu();
+      while (alive()) {
+        const rows = [...list.querySelectorAll('.row:not([data-gone])')];
+        if (rows.length <= 3) {
+          await sleep(900); if (!alive()) break;
+          render(true); await sleep(2000); continue;
+        }
+        const row = rows[1 + Math.floor(Math.random() * (rows.length - 1))];
+        autoMenu = true;
+        openMenu(row); await sleep(1000); if (!alive()) break;
+        const del = menu.querySelector('[data-delete]');
+        del.setAttribute('data-hot', ''); await sleep(380); if (!alive()) break;
+        del.click(); await sleep(850); if (!alive()) break;
+        const confirm = menu.querySelectorAll('[data-confirm]')[1];
+        confirm.setAttribute('data-hot', ''); await sleep(380); if (!alive()) break;
+        confirm.click(); autoMenu = false;
+        await sleep(2600);
+      }
+    }
+
+    render(false);
+    setAuto(true);
+    addEventListener('load', () => { thread.scrollTop = thread.scrollHeight });
+  </script>
+</body>
+</html>

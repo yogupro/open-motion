@@ -166,6 +166,16 @@
 | 54 枚 WebGL2 加载动效矩阵 | WebGL 2 实例化与 HDR 泛光 | [界面入口](./17-loading-matrix-webgl/index.html) | [README](./17-loading-matrix-webgl/README.md) |
 | Vercel BFCM 2026 · 全景数据流卷轴 | WebGL 2 与滚动叙事 | [界面入口](./18-vercel-bfcm-webgl/index.html) | [README](./18-vercel-bfcm-webgl/README.md) |
 
+## Star History
+
+<a href="https://www.star-history.com/?repos=yogupro%2Fopen-motion&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yogupro/open-motion&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=yogupro/open-motion&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=yogupro/open-motion&type=date&legend=top-left" />
+  </picture>
+</a>
+
 ## 关于智慧力量
 
 杭州智慧力量科技有限公司专注打造 AI 产品，服务个人与团队的知识工作、内容生产和业务流程。

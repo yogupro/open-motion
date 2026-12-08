@@ -166,6 +166,16 @@
 | 54 WebGL 2 Loading Animations | WebGL 2 instancing and HDR bloom | [Demo source](./17-loading-matrix-webgl/index.html) | [README](./17-loading-matrix-webgl/README.md) |
 | Vercel BFCM 2026 Scroll Experience | WebGL 2 and scroll-driven animation | [Demo source](./18-vercel-bfcm-webgl/index.html) | [README](./18-vercel-bfcm-webgl/README.md) |
 
+## Star History
+
+<a href="https://www.star-history.com/?repos=yogupro%2Fopen-motion&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yogupro/open-motion&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=yogupro/open-motion&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=yogupro/open-motion&type=date&legend=top-left" />
+  </picture>
+</a>
+
 ## About Yogu
 
 Yogu builds AI products for individuals and teams working with knowledge, creating content, and managing business workflows.

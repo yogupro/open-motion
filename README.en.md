@@ -154,6 +154,14 @@
       <a href="https://yogupro.github.io/open-motion/demos/20-liquid-metal-border-webgl/index.html">Live demo</a> · <a href="./demos/20-liquid-metal-border-webgl/README.md">Case notes</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/21-liquid-glass-widgets/index.html"><img src="./assets/21-liquid-glass-widgets.webp" alt="Six white liquid glass widgets: a results card, an action menu, notifications, a color picker, a night weather card and a music player" width="480"></a><br>
+      <strong>Liquid Glass Widgets</strong><br>
+      Six liquid glass widgets loop in sync. A search field buds filter chips and pulls them back, a menu flows out of its button and grows a submenu, and a prism sweep refracts a weather card from day to night.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/21-liquid-glass-widgets/index.html">Live demo</a> · <a href="./demos/21-liquid-glass-widgets/README.md">Case notes</a>
+    </td>
+  </tr>
 </table>
 
 ## Source Index
@@ -180,6 +188,7 @@
 | Vercel BFCM 2026 Scroll Experience | WebGL 2 and scroll-driven animation | [Demo source](./demos/18-vercel-bfcm-webgl/index.html) | [README](./demos/18-vercel-bfcm-webgl/README.md) |
 | Message Dissolve on Delete | WebGL point particles | [Demo source](./demos/19-snap-dissolve-webgl/index.html) | [README](./demos/19-snap-dissolve-webgl/README.md) |
 | Liquid Metal Border | WebGL SDF shader | [Demo source](./demos/20-liquid-metal-border-webgl/index.html) | [README](./demos/20-liquid-metal-border-webgl/README.md) |
+| Liquid Glass Widgets | SVG goo filter and WebGL refraction | [Demo source](./demos/21-liquid-glass-widgets/index.html) | [README](./demos/21-liquid-glass-widgets/README.md) · [Quick reference](./demos/21-liquid-glass-widgets/液态玻璃组件-微交互原理速查手册.md) |
 
 ## Star History
 

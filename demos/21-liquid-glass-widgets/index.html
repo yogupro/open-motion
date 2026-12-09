@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>液态玻璃组件 · 六则微交互</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./motion.js"></script>
+  <script defer src="./widgets.js"></script>
+  <script defer src="./weather.js"></script>
+  <script defer src="./main.js"></script>
+</head>
+<body>
+  <!--
+    液态玻璃材质滤镜。粘滞层里的 .blob 只提供形状（黑色实心矩形），
+    颜色、内侧压暗、外缘亮线和投影全部在这里生成：
+      1. 模糊 + 透明度阈值 → 相邻形状在靠近时长出液桥（metaball）
+      2. 形状减去自身模糊 → 贴着内缘的一圈灰，像厚玻璃边缘的折射
+      3. 形状减去腐蚀 1.2px 的自身 → 最外缘一道白色亮线
+      4. 下移 8px 再模糊 → 投影；下移 1px 小模糊 → 接触阴影
+  -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="lg-glass" x="-15%" y="-15%" width="130%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 20 -8" result="shape"/>
+      <feFlood flood-color="#f9fafc"/>
+      <feComposite in2="shape" operator="in" result="body"/>
+      <feGaussianBlur in="shape" stdDeviation="3.5" result="soft"/>
+      <feComposite in="shape" in2="soft" operator="arithmetic" k2="1" k3="-1" result="edge"/>
+      <feFlood flood-color="#7d879c" flood-opacity="0.5"/>
+      <feComposite in2="edge" operator="in" result="shade"/>
+      <feMorphology in="shape" operator="erode" radius="1.2" result="core"/>
+      <feComposite in="shape" in2="core" operator="out" result="rim"/>
+      <feOffset in="shape" dy="8" result="drop"/>
+      <feGaussianBlur in="drop" stdDeviation="10" result="dropBlur"/>
+      <feFlood flood-color="#1c2536" flood-opacity="0.18"/>
+      <feComposite in2="dropBlur" operator="in" result="shadow"/>
+      <feOffset in="shape" dy="1" result="near"/>
+      <feGaussianBlur in="near" stdDeviation="1.2" result="nearBlur"/>
+      <feFlood flood-color="#1c2536" flood-opacity="0.08"/>
+      <feComposite in2="nearBlur" operator="in" result="contact"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="contact"/>
+        <feMergeNode in="body"/>
+        <feMergeNode in="shade"/>
+        <feMergeNode in="rim"/>
+      </feMerge>
+    </filter>
+  </svg>
+
+  <main class="stage" aria-label="六个液态玻璃组件的循环演示">
+    <section class="cell" aria-label="搜索框"><div class="halo"></div></section>
+    <section class="cell mist" aria-label="操作菜单"></section>
+    <section class="cell mist" aria-label="通知堆叠"></section>
+    <section class="cell" aria-label="取色器"><div class="halo"></div></section>
+    <section class="cell" aria-label="天气卡片"></section>
+    <section class="cell mist" aria-label="播放器"></section>
+  </main>
+
+  <nav class="controls" aria-label="播放控制">
+    <button type="button" data-act="play" aria-pressed="false">暂停</button>
+    <button type="button" data-act="slow" aria-pressed="false">0.25×</button>
+    <button type="button" data-act="replay">重播</button>
+    <span class="time" aria-live="off">0.00s</span>
+  </nav>
+</body>
+</html>

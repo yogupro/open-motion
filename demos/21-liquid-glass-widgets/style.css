@@ -1,0 +1,146 @@
+:root {
+  --ink: #16181d;
+  --muted: #8a8f99;
+  --blue: #0a84ff;
+  --red: #ff3b30;
+  --paper: #ffffff;
+  --mist: #efeff3;
+  --glass: #f9fafc;
+  --font: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box }
+html, body { height: 100%; margin: 0 }
+body {
+  overflow: hidden;
+  background: #e9e9ee;
+  color: var(--ink);
+  font: 500 15px/1.2 var(--font);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+/* 1280 × 1200 舞台：与参考录像同尺寸，整体按窗口等比缩放 */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 1200px;
+  display: grid;
+  grid-template-columns: 640px 640px;
+  grid-template-rows: 400px 400px 400px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  transform-origin: 50% 50%;
+}
+
+.cell { position: relative; overflow: hidden; background: var(--paper) }
+.cell.mist { background: var(--mist) }
+
+/* 白底格子里，组件下方有一团很淡的蓝色环境光 */
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 420px;
+  height: 300px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(196, 212, 245, 0.55), rgba(196, 212, 245, 0));
+  pointer-events: none;
+}
+
+/* ---------- 粘滞层：只提供形状，材质全部由 #lg-glass 滤镜生成 ---------- */
+.goo { position: absolute; inset: 0; filter: url(#lg-glass) }
+.blob { position: absolute; background: #000; will-change: left, top, width, height }
+.ui { position: absolute; inset: 0; pointer-events: none }
+.abs { position: absolute }
+
+/* ---------- 不需要融合的组件用 CSS 复刻同一种玻璃 ---------- */
+.glass {
+  position: absolute;
+  background: linear-gradient(180deg, #fcfcfd, #f6f7f9);
+  box-shadow:
+    inset 0 0 0 1.25px rgba(255, 255, 255, 0.95),
+    inset 0 0 7px 1px rgba(132, 141, 160, 0.22),
+    0 9px 22px -6px rgba(28, 37, 54, 0.2),
+    0 1px 3px rgba(28, 37, 54, 0.07);
+}
+
+/* ---------- 通用文字 ---------- */
+.label { font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap }
+.sub { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap }
+.blue { color: var(--blue) }
+.danger { color: #e5383b }
+svg.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+
+/* ---------- 01 搜索 ---------- */
+.search-row { display: flex; align-items: center; gap: 9px; height: 54px; padding: 0 18px; color: #6e7380 }
+.search-row svg { width: 19px; height: 19px; flex: none }
+.search-row .placeholder { font-size: 15px; font-weight: 500; color: #8b909a }
+.search-row .typed { font-size: 15px; font-weight: 600; color: var(--ink) }
+.caret { display: inline-block; width: 2px; height: 19px; margin-left: 1px; vertical-align: -3px; background: #4a9bff; border-radius: 1px }
+.chip-text { display: grid; place-items: center; font-size: 13.5px; font-weight: 600 }
+.results { overflow: hidden }
+.results .divider { position: absolute; left: 14px; right: 14px; top: 56px; height: 1px; background: rgba(20, 30, 50, 0.06) }
+.row { position: absolute; left: 0; right: 0; height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 22px; font-size: 15px; font-weight: 600 }
+.hl { position: absolute; border-radius: 12px; background: #e3eefc }
+.app-ico { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; flex: none }
+.app-ico::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #fff; opacity: 0.92 }
+
+/* ---------- 02 操作菜单 ---------- */
+.menu-item { position: absolute; left: 0; right: 0; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 14.5px; font-weight: 500 }
+.menu-item svg { width: 13px; height: 13px; stroke-width: 2.2 }
+.check { width: 15px; height: 15px; stroke-width: 2.6 }
+
+/* ---------- 03 通知 ---------- */
+.note { display: flex; align-items: center; gap: 12px; padding: 0 16px; overflow: hidden; border-radius: 20px }
+.note .app-ico { width: 30px; height: 30px; border-radius: 9px }
+.note .app-ico::after { width: 11px; height: 11px }
+.note .txt { display: grid; gap: 3px }
+.note .label { font-size: 15px }
+
+/* ---------- 04 取色器 ---------- */
+.orb-icon { display: grid; grid-template-columns: 10px 10px; gap: 3px }
+.orb-icon i { width: 10px; height: 10px; border-radius: 50% }
+.swatch { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50% }
+.ring {
+  position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  box-shadow: inset 0 0 0 4.5px #fff, inset 0 0 0 5.5px rgba(0, 0, 0, 0.04), 0 3px 9px rgba(28, 37, 54, 0.22);
+}
+.track { position: absolute; height: 5px; border-radius: 3px; background: rgba(30, 40, 60, 0.06) }
+.fill { position: absolute; height: 5px; border-radius: 3px }
+.thumb {
+  position: absolute; width: 42px; height: 26px; margin: -13px 0 0 -21px; border-radius: 13px;
+  display: grid; place-items: center;
+  background: linear-gradient(180deg, #ffffff, #f1f2f5);
+  box-shadow: inset 0 0 0 1px #fff, inset 0 0 5px rgba(132, 141, 160, 0.3), 0 3px 8px rgba(28, 37, 54, 0.22);
+}
+.thumb i { width: 14px; height: 14px; border-radius: 50% }
+
+/* ---------- 05 天气 ---------- */
+.weather-shadow { position: absolute; border-radius: 28px; box-shadow: 0 14px 30px -8px rgba(28, 37, 54, 0.26), 0 2px 5px rgba(28, 37, 54, 0.08) }
+.weather-canvas { position: absolute }
+
+/* ---------- 06 播放器 ---------- */
+.art { border-radius: 30%; position: relative; overflow: hidden }
+.art::after { content: ""; position: absolute; left: 22%; top: 22%; width: 56%; height: 56%; border-radius: 50%; background: rgba(255, 255, 255, 0.28) }
+.wave { display: flex; align-items: center; gap: 2.5px; height: 18px }
+.wave i { width: 3px; border-radius: 2px; background: currentColor }
+.progress { position: absolute; height: 4px; border-radius: 2px; background: rgba(20, 24, 32, 0.08) }
+.progress i { display: block; height: 100%; border-radius: 2px; background: #1c1d21 }
+.ctl { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; border-radius: 50%; color: #16181d }
+.ctl svg { width: 18px; height: 18px; fill: currentColor; stroke: none }
+.ctl.press { background: #dcebfd; color: var(--blue) }
+
+/* ---------- 控制条 ---------- */
+.controls {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9;
+  display: flex; gap: 4px; padding: 4px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(12px);
+  box-shadow: 0 6px 18px -6px rgba(28, 37, 54, 0.25), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  font: 500 12.5px/1 var(--font);
+}
+.controls button { font: inherit; border: 0; background: none; padding: 7px 12px; border-radius: 99px; color: #6b707a; cursor: pointer }
+.controls button[aria-pressed="true"] { background: #eceef2; color: var(--ink) }
+.controls .time { padding: 7px 10px 7px 6px; color: #9aa0aa; font-variant-numeric: tabular-nums; min-width: 52px }
+.is-preview .controls { display: none }

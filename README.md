@@ -154,6 +154,14 @@
       <a href="https://yogupro.github.io/open-motion/demos/20-liquid-metal-border-webgl/index.html">在线体验</a> · <a href="./demos/20-liquid-metal-border-webgl/README.md">案例资料</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/21-liquid-glass-widgets/index.html"><img src="./assets/21-liquid-glass-widgets.webp" alt="六个白色液态玻璃组件：结果卡片、操作菜单、通知、取色器、夜间天气卡片和播放器" width="480"></a><br>
+      <strong>液态玻璃组件</strong><br>
+      六个液态玻璃组件同步循环：搜索框吐出标签再吸回，菜单从按钮里流出子菜单，一道棱镜光带把天气卡片从白天折射成夜晚。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/21-liquid-glass-widgets/index.html">在线体验</a> · <a href="./demos/21-liquid-glass-widgets/README.md">案例资料</a>
+    </td>
+  </tr>
 </table>
 
 ## 资料索引
@@ -180,6 +188,7 @@
 | Vercel BFCM 2026 · 全景数据流卷轴 | WebGL 2 与滚动叙事 | [界面入口](./demos/18-vercel-bfcm-webgl/index.html) | [README](./demos/18-vercel-bfcm-webgl/README.md) |
 | 消息消散删除 | WebGL 点粒子 | [界面入口](./demos/19-snap-dissolve-webgl/index.html) | [README](./demos/19-snap-dissolve-webgl/README.md) |
 | 液态金属边框 | WebGL SDF 着色器 | [界面入口](./demos/20-liquid-metal-border-webgl/index.html) | [README](./demos/20-liquid-metal-border-webgl/README.md) |
+| 液态玻璃组件 | SVG 粘滞滤镜与 WebGL 折射 | [界面入口](./demos/21-liquid-glass-widgets/index.html) | [README](./demos/21-liquid-glass-widgets/README.md) · [原理速查手册](./demos/21-liquid-glass-widgets/液态玻璃组件-微交互原理速查手册.md) |
 
 ## Star History
 

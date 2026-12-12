@@ -161,6 +161,20 @@
       Six liquid glass widgets loop in sync. A search field buds filter chips and pulls them back, a menu flows out of its button and grows a submenu, and a prism sweep refracts a weather card from day to night.<br>
       <a href="https://yogupro.github.io/open-motion/demos/21-liquid-glass-widgets/index.html">Live demo</a> · <a href="./demos/21-liquid-glass-widgets/README.md">Case notes</a>
     </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/22-pixel-toggle/index.html"><img src="./assets/22-pixel-toggle.webp" alt="Pixel Day/Night Toggle" width="480"></a><br>
+      <strong>Pixel Day/Night Toggle</strong><br>
+      Click or drag to scatter a pixel sun and reassemble it as a crescent under a moving rim light.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/22-pixel-toggle/index.html">Live demo</a> · <a href="./demos/22-pixel-toggle/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/23-liquid-stepper/index.html"><img src="./assets/23-liquid-stepper.webp" alt="Liquid Stepper" width="480"></a><br>
+      <strong>Liquid Stepper</strong><br>
+      Select a checkout step to merge glowing capsules and turn completed labels into checkmarks.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/23-liquid-stepper/index.html">Live demo</a> · <a href="./demos/23-liquid-stepper/README.md">Case notes</a>
+    </td>
   </tr>
 </table>
 
@@ -189,6 +203,8 @@
 | Message Dissolve on Delete | WebGL point particles | [Demo source](./demos/19-snap-dissolve-webgl/index.html) | [README](./demos/19-snap-dissolve-webgl/README.md) |
 | Liquid Metal Border | WebGL SDF shader | [Demo source](./demos/20-liquid-metal-border-webgl/index.html) | [README](./demos/20-liquid-metal-border-webgl/README.md) |
 | Liquid Glass Widgets | SVG goo filter and WebGL refraction | [Demo source](./demos/21-liquid-glass-widgets/index.html) | [README](./demos/21-liquid-glass-widgets/README.md) · [Quick reference](./demos/21-liquid-glass-widgets/液态玻璃组件-微交互原理速查手册.md) |
+| Pixel Day/Night Toggle | Canvas 2D | [Demo source](./demos/22-pixel-toggle/index.html) | [README](./demos/22-pixel-toggle/README.md) |
+| Liquid Stepper | Canvas 2D + Bézier | [Demo source](./demos/23-liquid-stepper/index.html) | [README](./demos/23-liquid-stepper/README.md) |
 
 ## Star History
 

@@ -161,6 +161,20 @@
       六个液态玻璃组件同步循环：搜索框吐出标签再吸回，菜单从按钮里流出子菜单，一道棱镜光带把天气卡片从白天折射成夜晚。<br>
       <a href="https://yogupro.github.io/open-motion/demos/21-liquid-glass-widgets/index.html">在线体验</a> · <a href="./demos/21-liquid-glass-widgets/README.md">案例资料</a>
     </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/22-pixel-toggle/index.html"><img src="./assets/22-pixel-toggle.webp" alt="粒子昼夜开关" width="480"></a><br>
+      <strong>粒子昼夜开关</strong><br>
+      点击或拖动开关，像素太阳散开后重组成月牙，沿边缘游走的光从暖金过渡到蓝紫。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/22-pixel-toggle/index.html">在线体验</a> · <a href="./demos/22-pixel-toggle/README.md">案例资料</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/23-liquid-stepper/index.html"><img src="./assets/23-liquid-stepper.webp" alt="液态步骤指示器" width="480"></a><br>
+      <strong>液态步骤指示器</strong><br>
+      选择结账步骤，粉色、紫色和绿色胶囊依次融合，已完成的步骤变成对勾。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/23-liquid-stepper/index.html">在线体验</a> · <a href="./demos/23-liquid-stepper/README.md">案例资料</a>
+    </td>
   </tr>
 </table>
 
@@ -189,6 +203,8 @@
 | 消息消散删除 | WebGL 点粒子 | [界面入口](./demos/19-snap-dissolve-webgl/index.html) | [README](./demos/19-snap-dissolve-webgl/README.md) |
 | 液态金属边框 | WebGL SDF 着色器 | [界面入口](./demos/20-liquid-metal-border-webgl/index.html) | [README](./demos/20-liquid-metal-border-webgl/README.md) |
 | 液态玻璃组件 | SVG 粘滞滤镜与 WebGL 折射 | [界面入口](./demos/21-liquid-glass-widgets/index.html) | [README](./demos/21-liquid-glass-widgets/README.md) · [原理速查手册](./demos/21-liquid-glass-widgets/液态玻璃组件-微交互原理速查手册.md) |
+| 粒子昼夜开关 | Canvas 2D | [界面入口](./demos/22-pixel-toggle/index.html) | [README](./demos/22-pixel-toggle/README.md) |
+| 液态步骤指示器 | Canvas 2D + Bézier | [界面入口](./demos/23-liquid-stepper/index.html) | [README](./demos/23-liquid-stepper/README.md) |
 
 ## Star History
 

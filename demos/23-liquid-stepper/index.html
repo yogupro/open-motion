@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>液态步骤指示器 · OpenMotion</title>
+<style>
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden;background:#020101 url(folds.webp) center/cover}
+nav{position:relative;width:min(65vw,86.67vh);aspect-ratio:624/72;display:flex;container-type:inline-size}
+canvas{position:absolute;width:128.205%;height:400%;left:-14.10256%;top:-150%;pointer-events:none}
+button{position:relative;flex:1;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;color:transparent}
+button:focus-visible{border-radius:30px;outline:2px solid white;outline-offset:5px}
+</style>
+<nav aria-label="结账进度">
+<canvas width="1600" height="576"></canvas>
+<button>Payment</button><button>Review</button><button>Confirm</button>
+</nav>
+<script src="motion.js"></script>
+</html>

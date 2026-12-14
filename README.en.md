@@ -175,6 +175,26 @@
       Select a checkout step to merge glowing capsules and turn completed labels into checkmarks.<br>
       <a href="https://yogupro.github.io/open-motion/demos/23-liquid-stepper/index.html">Live demo</a> · <a href="./demos/23-liquid-stepper/README.md">Case notes</a>
     </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/24-liquid-gooey/index.html"><img src="./assets/24-liquid-gooey.webp" alt="Liquid Gooey" width="480"></a><br>
+      <strong>Liquid Gooey</strong><br>
+      Expand the radial menu, drag the avatar or press the logo to switch to the email field and elastic slider.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/24-liquid-gooey/index.html">Live demo</a> · <a href="./demos/24-liquid-gooey/README.md">Case notes</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/25-vibe-select/index.html"><img src="./assets/25-vibe-select.webp" alt="Vibe Select" width="480"></a><br>
+      <strong>Vibe Select</strong><br>
+      A wave of pixels reveals the menu and flows back into the selector in the chosen color.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/25-vibe-select/index.html">Live demo</a> · <a href="./demos/25-vibe-select/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/26-atlas-release/index.html"><img src="./assets/26-atlas-release.webp" alt="Atlas Release" width="480"></a><br>
+      <strong>Atlas Release</strong><br>
+      A pill expands into a four-stage release panel with live logs and a countdown, then folds away.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/26-atlas-release/index.html">Live demo</a> · <a href="./demos/26-atlas-release/README.md">Case notes</a>
+    </td>
   </tr>
 </table>
 
@@ -205,6 +225,9 @@
 | Liquid Glass Widgets | SVG goo filter and WebGL refraction | [Demo source](./demos/21-liquid-glass-widgets/index.html) | [README](./demos/21-liquid-glass-widgets/README.md) · [Quick reference](./demos/21-liquid-glass-widgets/液态玻璃组件-微交互原理速查手册.md) |
 | Pixel Day/Night Toggle | Canvas 2D | [Demo source](./demos/22-pixel-toggle/index.html) | [README](./demos/22-pixel-toggle/README.md) |
 | Liquid Stepper | Canvas 2D + Bézier | [Demo source](./demos/23-liquid-stepper/index.html) | [README](./demos/23-liquid-stepper/README.md) |
+| Liquid Gooey | SVG + CSS | [Demo source](./demos/24-liquid-gooey/index.html) | [README](./demos/24-liquid-gooey/README.md) |
+| Vibe Select | Canvas 2D | [Demo source](./demos/25-vibe-select/index.html) | [README](./demos/25-vibe-select/README.md) |
+| Atlas Release | CSS + JavaScript | [Demo source](./demos/26-atlas-release/index.html) | [README](./demos/26-atlas-release/README.md) |
 
 ## Star History
 

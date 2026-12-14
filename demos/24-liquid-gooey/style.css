@@ -1,0 +1,48 @@
+* { box-sizing: border-box }
+body { margin: 0; overflow: hidden; background: #f5f7f5; font: 16px Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #161917 }
+main { position: absolute; top: 50%; left: 50%; width: 760px; height: 572px;
+  transform: translate(-50%,-50%) scale(var(--scale,1)); user-select: none }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent }
+button:focus-visible { outline: 2px solid #5998fa; outline-offset: 2px }
+.brand { position:absolute; top:27px; left:236px; width:260px; font-size:18px; line-height:24px }
+.brand span { display:block; color:#929694; font-size:17px }
+.brand i { display:block; margin:0 auto 13px; width:55px; height:55px; border-radius:18px; background:linear-gradient(#fff,#e6eae6,#fbfcfb); box-shadow:inset 0 0 10px white, 0 0 3px #0002, 10px 13px 28px #0001 }
+.brand i:before { content:''; display:block; height:100%; background:linear-gradient(#aaa,#ddd) center/100% 17px no-repeat; mask:radial-gradient(circle at 34px 28px,black 8px,transparent 9px),radial-gradient(circle at 18px 28px,black 6px,transparent 7px),radial-gradient(ellipse 9px 4px at center,black 85%,transparent) }
+section { position:absolute; inset:170px 0 0; transition:opacity .18s,transform .28s }
+section[inert] { opacity:0; transform:translateY(12px); pointer-events:none }
+.surface,.goo { position:absolute; inset:0; pointer-events:none }
+.surface { filter:drop-shadow(0 0 1px #28352d55) drop-shadow(0 5px 6px #17251908) drop-shadow(0 10px 20px #1725190b) }
+.goo { filter:url(#goo) }
+.goo i { position:absolute; background:white; border-radius:100px }
+section button { position:absolute; display:grid; place-items:center; border-radius:60px }
+button svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round }
+.menu { position:absolute; left:158px; top:166px; width:70px; height:70px }
+.menu :is(button,i) { width:70px; height:70px; transition:transform .55s cubic-bezier(.27,1.21,.42,1),opacity .18s }
+.menu :nth-of-type(1):is(i,button) { --move:translate(-98px,-62px) }
+.menu :nth-of-type(2):is(i,button) { --move:translate(0,-118px) }
+.menu :nth-of-type(3):is(i,button) { --move:translate(98px,-62px) }
+.menu.open :is(button,i) { transform:var(--move,rotate(45deg)) }
+.menu:not(.open) button:not(:last-child) { opacity:0; pointer-events:none }
+.menu button:hover svg { scale:1.13 }
+.share { position:absolute; top:142px; left:406px; width:255px; height:94px }
+.share i:first-child { width:calc(100% + var(--extra,0px)); height:100% }
+#share { display:flex; padding-left:29px; gap:16px; height:100%; font-size:22px }
+#share img { width:128px; border-radius:26px }
+.orb { width:84px; height:84px; left:-42px; top:-42px; transform:translate(var(--x),var(--y)); touch-action:none; cursor:grab }
+.orb img { width:64px; border-radius:50%; pointer-events:none; transform:scale(var(--size,1)); filter:blur(var(--blur,0px)) }
+.orb:active { cursor:grabbing }
+form { position:absolute; top:89px; left:149px; width:300px; height:75px; transition:translate .45s cubic-bezier(.25,1.32,.35,1) }
+form i:first-child { inset:0 }
+form input { position:relative; width:100%; height:100%; padding:0 27px; font-size:20px; outline:none }
+form input::placeholder { color:#909494 }
+form i:last-child,form button { width:66px; height:66px; top:5px; left:222px; transition:transform .48s cubic-bezier(.25,1.35,.38,1),opacity .2s }
+form:not(.active):not(:focus-within) button { opacity:0; pointer-events:none }
+form.active, form:focus-within { translate:-45px }
+form:is(.active,:focus-within) :is(i:last-child,button) { transform:translateX(104px) }
+label { position:absolute; left:352px; top:280px; width:320px; height:46px }
+label:before { content:''; position:absolute; top:17px; width:100%; height:12px; border-radius:10px; background:#ebeeeb; box-shadow:inset 0 1px 3px #0001 }
+label input { position:absolute; inset:0; width:100%; height:100%; margin:0; cursor:grab; opacity:0 }
+label svg { pointer-events:none; position:absolute; left:50%; width:70px; margin-left:-35px; fill:white; filter:drop-shadow(0 0 1px #0004) drop-shadow(0 3px 5px #0001) }
+label:focus-within svg { stroke:#a0a6a2 }
+#share { gap:19px; letter-spacing:.25px }

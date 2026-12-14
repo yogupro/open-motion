@@ -1,0 +1,49 @@
+* { box-sizing: border-box }
+body { margin: 0; overflow: hidden; background: #f5f7f5; font: 16px Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #161917 }
+main { position: absolute; top: 50%; left: 50%; width: 760px; height: 555px;
+  transform: translate(-50%,-50%) scale(var(--scale,1)); user-select: none }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent }
+button:focus-visible { outline: 2px solid #5998fa; outline-offset: 2px }
+main { font-weight:400 }
+.window { position:absolute; left:59px; top:95px; width:641px; height:385px; border-radius:28px; background:linear-gradient(165deg,#eceeec,#fafbfa 60%); mask-image:linear-gradient(black 14%,transparent 100%) }
+header { display:flex; align-items:center; gap:13px; padding:0 21px 0 23px; height:79px; border-bottom:1px solid #0002; font-size:18px }
+b { width:24px; height:24px; background:linear-gradient(130deg,#646662,#101210); border-radius:8px }
+#share { position:relative; margin-left:auto; width:81px; height:42px; font-size:17px; background:#fff; border:1px solid #cfd4cf; border-radius:24px }
+.live #share::after { content:'1'; position:absolute; top:-10px; right:-10px; border-radius:50%; background:#22d45c; color:white; border:3px solid #f6f8f6; font:bold 14px/24px Arial; width:24px; animation:pop .42s both }
+#skeleton { display:grid; grid-template-columns:181px 102px 68px 159px; gap:24px 0; justify-content:space-between; padding:28px 23px; transition:filter .4s }
+#skeleton i { height:11px; background:#dfe2df; border-radius:9px }
+#skeleton i:nth-child(4n+2) { width:70% }
+#skeleton i:nth-child(4n+3) { width:56% }
+#skeleton i:nth-child(8n+5),#skeleton i:nth-child(8n+8) { width:65% }
+.expanded #skeleton { filter:blur(5px) }
+#pill,#panel { position:absolute; color:white; background:#1a1d1a; box-shadow:0 18px 60px #12171240,0 3px 10px #141b1421, inset 0 0 0 1px #0002 }
+#pill { left:221px; top:110px; width:318px; height:49px; border-radius:30px; font-size:18px; display:flex; gap:11px; align-items:center; padding:0 15px 0 9px; background:linear-gradient(95deg,transparent calc(var(--fill) - 36px),#1a1d1a calc(var(--fill) + 30px)),linear-gradient(#4afa82,#1ab64c); transition:scale .38s cubic-bezier(.2,1.7,.38,1),translate .3s }
+#badge { width:32px; height:32px; background:#ffffff24; border:1px solid #fff3; border-radius:50%; display:grid; place-items:center }
+#status { margin-left:auto; color:#ffffffbd; font-size:17px; font-weight:400 }
+#pill i { width:19px; height:19px; background:conic-gradient(white var(--progress),#fff2 0); mask:radial-gradient(circle, transparent 6px, black 6.6px); border-radius:50% }
+.live #pill { scale:1.065 }
+#panel { top:189px; left:143px; width:474px; border-radius:34px; padding:19px; transform-origin:50% 0; transition:transform .48s cubic-bezier(.2,1.2,.31,1), opacity .2s }
+#panel[inert] { transform:translateY(-26px) scale(.61,.12); opacity:0; transition:transform .32s ease-in,opacity .14s .18s }
+.body { transition:opacity .24s .19s,filter .26s .16s }
+[inert] .body { opacity:0; filter:blur(6px); transition:opacity .1s,filter .15s }
+#steps,footer { display:flex; gap:8px }
+#steps span { position:relative; flex:1; padding:16px 0 0 21px; font-size:15px; line-height:19px; color:#ffffff70; font-weight:400 }
+#steps span::before { content:''; position:absolute; inset:0 0 auto; height:6px; border-radius:6px; background:linear-gradient(90deg,white var(--pct),#fff2 0) }
+#steps .done::after { content:'✓'; position:absolute; left:2px; font-weight:bold }
+#steps span.done { color:#ffffffb3 }
+#steps span.active { color:white }
+#line { margin-top:15px; height:35px; display:flex; align-items:center; padding:0 12px; background:#ffffff0f; border:1px solid #fff1; border-radius:11px; font:400 16px Menlo,monospace; color:#ffffff90 }
+code { font:inherit }
+code::before { content:'› ' }
+code::after { content:''; display:inline-block; height:16px; width:8px; background:#fffb; vertical-align:-2px; margin-left:3px; animation:blink .75s steps(2) infinite }
+output,strong { margin-left:auto; color:white }
+#eta { margin:17px 0 15px; line-height:22px; display:flex; color:#fffa; font-weight:400 }
+#eta em,strong { font-style:normal; font-weight:500; color:white }
+footer button { flex:1; height:51px; border-radius:16px; background:linear-gradient(#414441,#2b2e2b); box-shadow:inset 0 1px 2px #ffffff30,0 3px 6px #0002; font-size:18px }
+#view { background:linear-gradient(white,#e5e8e5); color:#101210 }
+button:active { translate:0 1px }
+.spark { position:absolute; width:5px; height:5px; border-radius:50%; background:#2dcd60; animation:burst .85s ease-out both }
+@keyframes blink { 50% { opacity:.3 } }
+@keyframes pop { from { scale:0 } 70% { scale:1.18 } }
+@keyframes burst { to { transform:translate(var(--dx),var(--dy)); opacity:0 } }

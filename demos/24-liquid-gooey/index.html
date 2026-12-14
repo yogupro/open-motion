@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquid gooey · OpenMotion</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="motion.js"></script>
+</head>
+<body>
+<main>
+  <svg width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="goo" x="-60%" y="-80%" width="220%" height="260%" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="8"/>
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/>
+      </filter>
+    </defs>
+  </svg>
+  <button class="brand" aria-label="Switch examples"><i></i>Liquid gooey<span>Liquid effects for React UI</span></button>
+  <section id="actions">
+    <div class="menu">
+      <div class="surface"><div class="goo"><i></i><i></i><i></i><i></i></div></div>
+      <button aria-label="Document"><svg><path d="M6 3h8l6 6v12H4V3h2M14 3v6h6"/></svg></button>
+      <button aria-label="Image"><svg><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8" cy="8" r="2"/><path d="M5 22l10-12 7 7"/></svg></button>
+      <button aria-label="Folder"><svg><path d="M2 5q0-2 2-2h5l3 4h8q2 0 2 2v10q0 2-2 2H4q-2 0-2-2Z"/></svg></button>
+      <button aria-label="Add" aria-expanded="false"><svg><path d="M2 12h20M12 2v20"/></svg></button>
+    </div>
+    <div class="share">
+      <div class="surface"><div class="goo"><i></i><i class="orb"></i></div></div>
+      <button id="share">Share<img src="faces.webp" alt=""></button>
+      <button class="orb" aria-label="Drag avatar to share"><img src="guest.webp" alt=""></button>
+    </div>
+  </section>
+  <section id="controls" inert>
+    <form>
+      <div class="surface"><div class="goo"><i></i><i></i></div></div>
+      <input type="email" required placeholder="Enter your email" aria-label="Email">
+      <button aria-label="Confirm"><svg><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <label><input type="range" aria-label="Liquid slider"><svg viewBox="0 0 70 46"><path/></svg></label>
+  </section>
+</main>
+</body>
+</html>

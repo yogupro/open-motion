@@ -175,6 +175,26 @@
       选择结账步骤，粉色、紫色和绿色胶囊依次融合，已完成的步骤变成对勾。<br>
       <a href="https://yogupro.github.io/open-motion/demos/23-liquid-stepper/index.html">在线体验</a> · <a href="./demos/23-liquid-stepper/README.md">案例资料</a>
     </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/24-liquid-gooey/index.html"><img src="./assets/24-liquid-gooey.webp" alt="液态交互组件" width="480"></a><br>
+      <strong>液态交互组件</strong><br>
+      展开环形菜单、拖动分享头像，点击顶部图标切换至邮箱和弹性滑杆。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/24-liquid-gooey/index.html">在线体验</a> · <a href="./demos/24-liquid-gooey/README.md">案例资料</a>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/25-vibe-select/index.html"><img src="./assets/25-vibe-select.webp" alt="像素粒子选择器" width="480"></a><br>
+      <strong>像素粒子选择器</strong><br>
+      展开菜单时像素向下铺开，选中不同主题后，粒子变色并收回选择框。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/25-vibe-select/index.html">在线体验</a> · <a href="./demos/25-vibe-select/README.md">案例资料</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/26-atlas-release/index.html"><img src="./assets/26-atlas-release.webp" alt="Atlas 发布进度" width="480"></a><br>
+      <strong>Atlas 发布进度</strong><br>
+      胶囊展开为四阶段发布面板，同步显示日志和剩余时间，完成后收起。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/26-atlas-release/index.html">在线体验</a> · <a href="./demos/26-atlas-release/README.md">案例资料</a>
+    </td>
   </tr>
 </table>
 
@@ -205,6 +225,9 @@
 | 液态玻璃组件 | SVG 粘滞滤镜与 WebGL 折射 | [界面入口](./demos/21-liquid-glass-widgets/index.html) | [README](./demos/21-liquid-glass-widgets/README.md) · [原理速查手册](./demos/21-liquid-glass-widgets/液态玻璃组件-微交互原理速查手册.md) |
 | 粒子昼夜开关 | Canvas 2D | [界面入口](./demos/22-pixel-toggle/index.html) | [README](./demos/22-pixel-toggle/README.md) |
 | 液态步骤指示器 | Canvas 2D + Bézier | [界面入口](./demos/23-liquid-stepper/index.html) | [README](./demos/23-liquid-stepper/README.md) |
+| 液态交互组件 | SVG + CSS | [界面入口](./demos/24-liquid-gooey/index.html) | [README](./demos/24-liquid-gooey/README.md) |
+| 像素粒子选择器 | Canvas 2D | [界面入口](./demos/25-vibe-select/index.html) | [README](./demos/25-vibe-select/README.md) |
+| Atlas 发布进度 | CSS + JavaScript | [界面入口](./demos/26-atlas-release/index.html) | [README](./demos/26-atlas-release/README.md) |
 
 ## Star History
 

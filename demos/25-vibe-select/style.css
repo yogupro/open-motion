@@ -1,0 +1,21 @@
+* { box-sizing: border-box }
+body { margin: 0; overflow: hidden; background: #f8faf8; font: 16px Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #161917 }
+main { position: absolute; top: 50%; left: 50%; width: 760px; height: 570px;
+  transform: translate(-50%,-50%) scale(var(--scale,1)); user-select: none }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent }
+button:focus-visible { outline: 2px solid #5998fa; outline-offset: 2px }
+#select { position:absolute; left:249px; top:154px; width:261px; letter-spacing:.1px; font-size:13px; font-weight:500 }
+#trigger,#menu { background:#fefefd; border:1px solid #dde0dd; box-shadow:0 3px 6px #15201808 }
+#trigger { display:flex; align-items:center; border-radius:25px; width:100%; height:47px; padding:0 19px; gap:10px; position:relative; z-index:2 }
+#trigger:hover,#trigger[aria-expanded=true] { border-color:#b8bdb9 }
+span { color:#6d706e; font-weight:400 }
+strong { font-weight:500 }
+i { margin-left:auto; width:6px; height:6px; border:solid currentColor; border-width:0 1.7px 1.7px 0; transform:rotate(45deg); transition:transform .18s }
+[aria-expanded=true] i { transform:rotate(225deg) }
+#menu { margin-top:6px; padding:5px; border-radius:16px; box-shadow:0 14px 32px #1622171c; opacity:0 }
+#menu button { display:flex; align-items:center; justify-content:space-between; width:100%; height:39px; border-radius:9px; padding:0 9px; font-size:13px; text-align:left; color:#363936 }
+#menu button:is(:hover,:focus-visible,.hover) { background:#f0f2ef }
+#menu [aria-pressed=true] { color:black; font-weight:500 }
+[aria-pressed=true]::after { content:''; width:8px; height:4px; border:solid; border-width:0 0 1.5px 1.5px; transform:rotate(-45deg) }
+canvas { position:absolute; inset:0; pointer-events:none; image-rendering:pixelated }

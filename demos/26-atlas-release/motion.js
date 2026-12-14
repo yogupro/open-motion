@@ -8,7 +8,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const $ = selector => document.querySelector(selector)
 const pill = $('#pill'), panel = $('#panel'), pause = $('#pause'), view = $('#view')
 const steps = [...document.querySelectorAll('#steps span')]
-const phases = ['Building','Signing','Notarizing','Uploading','Live']
+const phases = ['构建中','签名中','公证中','上传中','已上线']
 const limits = [0,29,46,69,100]
 let elapsed = reduced ? 5500 : 0, paused = reduced, manual = false
 let version = 5, live = false, detail = false
@@ -41,13 +41,13 @@ function render() {
     scene.classList.toggle('live',live)
     if (live) celebrate()
   }
-  const logs = ['compiling modules','signing with developer id','waiting on notary service','uploading atlas-2.'+version+'.zip','release published']
+  const logs = ['正在编译模块','正在使用开发者证书签名','正在等待公证结果','正在上传 atlas-2.'+version+'.zip','版本发布成功']
   const age = phase===4 ? t-12 : t-limits[phase]/10
-  const stats = [Math.round(p/29*1284).toLocaleString('en-US')+' / 1,284',
-    Math.min(3,Math.floor(age*1.95)+1)+' / 3',(age*4.1).toFixed(1)+'s',
+  const stats = [Math.round(p/29*1284).toLocaleString('zh-CN')+' / 1,284',
+    Math.min(3,Math.floor(age*1.95)+1)+' / 3',(age*4.1).toFixed(1)+' 秒',
     Math.round(84+11*Math.cos(age*4))+' MB/s','']
-  $('#title').textContent = name+(live?' is live':p===0?' release':'')
-  $('#status').textContent = paused?'Paused':p===0?'0%':phases[phase]
+  $('#title').textContent = name+(live?' 已上线':p===0?' 版本发布':'')
+  $('#status').textContent = paused?'已暂停':p===0?'0%':phases[phase]
   $('#badge path').setAttribute('d',live?'M3 8l4 4 6-8':'M8 13V2M4 7l4-5 4 5')
   pill.style.setProperty('--progress',p+'%')
   pill.style.setProperty('--fill',(-30+3.8*p)+'px')
@@ -58,10 +58,10 @@ function render() {
   })
   $('code').textContent = detail ? name+' · '+phases[phase] : logs[phase].slice(0,1+Math.floor(age*40))
   $('output').textContent = detail ? '' : stats[phase]
-  $('#eta span').innerHTML = live?'Shipped <em>just now</em>':'About <em>'+Math.max(1,Math.round(11.2-t))+'s</em> left'
+  $('#eta span').innerHTML = live?'<em>刚刚</em>发布':'预计还需 <em>'+Math.max(1,Math.round(11.2-t))+' 秒</em>'
   $('strong').textContent = Math.round(p)+'%'
-  view.textContent = detail?'Back':live?'Open release':'View build'
-  pause.textContent = live?'Ship 2.'+(version+1):paused?'Resume':'Pause'
+  view.textContent = detail?'返回':live?'查看发布详情':'查看构建详情'
+  pause.textContent = live?'发布 2.'+(version+1):paused?'继续':'暂停'
 }
 pill.onclick = () => {
   manual = true

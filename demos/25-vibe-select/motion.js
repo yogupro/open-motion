@@ -6,11 +6,11 @@ resize()
 addEventListener('resize', resize)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const options = [
-  ['Aurora Veil', ['#8840ff','#a976fa','#db52d9','#50d4d5']],
-  ['Ember Rite', ['#db3510','#ff5317','#fe9330','#ffc13c']],
-  ['Obsidian Omen', ['#101010','#221f1d','#393536','#524e49']],
-  ['Tidecaller', ['#0364da','#2363ef','#107ced','#15a6ce']],
-  ['Verdant Sigil', ['#44cb0e','#5ee515','#75f008','#a6ec28']]
+  ['极光之幕', ['#8840ff','#a976fa','#db52d9','#50d4d5']],
+  ['余烬之仪', ['#db3510','#ff5317','#fe9330','#ffc13c']],
+  ['黑曜之兆', ['#101010','#221f1d','#393536','#524e49']],
+  ['唤潮者', ['#0364da','#2363ef','#107ced','#15a6ce']],
+  ['翠绿印记', ['#44cb0e','#5ee515','#75f008','#a6ec28']]
 ]
 const menu = document.querySelector('#menu')
 const trigger = document.querySelector('#trigger')

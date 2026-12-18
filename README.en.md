@@ -196,6 +196,20 @@
       <a href="https://yogupro.github.io/open-motion/demos/26-atlas-release/index.html">Live demo</a> · <a href="./demos/26-atlas-release/README.md">Case notes</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/27-elastic-upload/index.html"><img src="./assets/27-elastic-upload.webp" alt="Elastic File Upload" width="480"></a><br>
+      <strong>Elastic File Upload</strong><br>
+      Drop a file into the button. Its edges stretch around the moving file before closing into a green pill.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/27-elastic-upload/index.html">Live demo</a> · <a href="./demos/27-elastic-upload/README.md">Case notes</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/28-coupon-dust/index.html"><img src="./assets/28-coupon-dust.webp" alt="Coupon Dust" width="480"></a><br>
+      <strong>Coupon Dust</strong><br>
+      Pick a coupon and watch its particles gather beside the updated total.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/28-coupon-dust/index.html">Live demo</a> · <a href="./demos/28-coupon-dust/README.md">Case notes</a>
+    </td>
+  </tr>
 </table>
 
 ## Source Index
@@ -228,6 +242,8 @@
 | Liquid Gooey | SVG + CSS | [Demo source](./demos/24-liquid-gooey/index.html) | [README](./demos/24-liquid-gooey/README.md) |
 | Vibe Select | Canvas 2D | [Demo source](./demos/25-vibe-select/index.html) | [README](./demos/25-vibe-select/README.md) |
 | Atlas Release | CSS + JavaScript | [Demo source](./demos/26-atlas-release/index.html) | [README](./demos/26-atlas-release/README.md) |
+| Elastic File Upload | Canvas 2D + Pointer Events | [Demo source](./demos/27-elastic-upload/index.html) | [README](./demos/27-elastic-upload/README.md) |
+| Coupon Dust | Canvas 2D + Particles | [Demo source](./demos/28-coupon-dust/index.html) | [README](./demos/28-coupon-dust/README.md) |
 
 ## Star History
 

@@ -196,6 +196,20 @@
       <a href="https://yogupro.github.io/open-motion/demos/26-atlas-release/index.html">在线体验</a> · <a href="./demos/26-atlas-release/README.md">案例资料</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/27-elastic-upload/index.html"><img src="./assets/27-elastic-upload.webp" alt="弹性文件上传" width="480"></a><br>
+      <strong>弹性文件上传</strong><br>
+      拖入文件，按钮边缘随文件移动而隆起，完成后收成绿色胶囊。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/27-elastic-upload/index.html">在线体验</a> · <a href="./demos/27-elastic-upload/README.md">案例资料</a>
+    </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/28-coupon-dust/index.html"><img src="./assets/28-coupon-dust.webp" alt="优惠券粒子转移" width="480"></a><br>
+      <strong>优惠券粒子转移</strong><br>
+      点击优惠券，票面化作粒子飞向总价，再聚合成缩略券。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/28-coupon-dust/index.html">在线体验</a> · <a href="./demos/28-coupon-dust/README.md">案例资料</a>
+    </td>
+  </tr>
 </table>
 
 ## 资料索引
@@ -228,6 +242,8 @@
 | 液态交互组件 | SVG + CSS | [界面入口](./demos/24-liquid-gooey/index.html) | [README](./demos/24-liquid-gooey/README.md) |
 | 像素粒子选择器 | Canvas 2D | [界面入口](./demos/25-vibe-select/index.html) | [README](./demos/25-vibe-select/README.md) |
 | Atlas 发布进度 | CSS + JavaScript | [界面入口](./demos/26-atlas-release/index.html) | [README](./demos/26-atlas-release/README.md) |
+| 弹性文件上传 | Canvas 2D + Pointer Events | [界面入口](./demos/27-elastic-upload/index.html) | [README](./demos/27-elastic-upload/README.md) |
+| 优惠券粒子转移 | Canvas 2D + Particles | [界面入口](./demos/28-coupon-dust/index.html) | [README](./demos/28-coupon-dust/README.md) |
 
 ## Star History
 

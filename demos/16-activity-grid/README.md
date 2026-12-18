@@ -6,6 +6,4 @@
 - [activity-grid.tsx](./activity-grid.tsx) 提供 React 组件版本。
 - [geist.css](./geist.css) 定义 Geist 字体样式。
 
-改编自 Motion Brew 的 ActivityGrid，原作者为 Md Eftakher，许可为 MIT。
-
 [在线体验](https://yogupro.github.io/open-motion/demos/16-activity-grid/activity-grid.html)

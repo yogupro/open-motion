@@ -37,7 +37,7 @@ function createWater() {
   }
 
   // 低频交叉波控制水光，叠加交互波的斜率和曲率。
-  function draw(c, t) {
+  function draw(c, t, surface) {
     const data = pixels.data
     for (let j = 1; j < h - 1; j++) {
       for (let i = 1; i < w - 1; i++) {
@@ -49,36 +49,39 @@ function createWater() {
         const m = Math.sin(0.19 * (i + j) + u - v + t * 0.5)
         const f = Math.cos(0.21 * (i - j) + v + u - t * 0.8)
         const lap = now[k - 1] + now[k + 1] + now[k - w] + now[k + w] - 4 * now[k]
-        dx[k] = 0.62 * u + 0.31 * f + 16 * Math.tanh((now[k - 1] - now[k + 1]) * 0.18)
-        dy[k] = 0.68 * v + 0.32 * m + 16 * Math.tanh((now[k - w] - now[k + w]) * 0.18)
-        const glow = Math.max(0, 1.25 - Math.abs(m + 0.6 * f + 0.38 * u) * 3.3)
-        const l = 8 * (u + v) + glow * glow * (34 + 24 * f + 22 * v) + Math.min(148, Math.max(-46, lap * 210))
+        dx[k] = 0.53 * u + 0.31 * f + 16 * Math.tanh((now[k - 1] - now[k + 1]) * 0.18)
+        dy[k] = 0.56 * v + 0.32 * m + 16 * Math.tanh((now[k - w] - now[k + w]) * 0.18)
+        const glow = Math.max(0, 1.28 - Math.abs(m + 0.6 * f + 0.38 * u) * 1.85)
+        const l = 8 * (u + v) + glow * glow * (24 + 24 * f + 21 * v) + Math.min(148, Math.max(-46, lap * 210))
         data[4 * k] = 79 + l * 1.24
         data[4 * k + 1] = 189 + l * 0.83
         data[4 * k + 2] = 221 + l * 0.7
-        data[4 * k + 3] = 255
+        data[4 * k + 3] = Math.min(255, 48 * Math.min(i, j, w - 1 - i, h - 1 - j))
       }
     }
     ctx.putImageData(pixels, 0, 0)
     c.imageSmoothingQuality = 'high'
+    c.drawImage(light, -75, -75, 770, 378)
     c.drawImage(light, -7.5, -7.5, w * 3, h * 3)
     c.beginPath()
     for (let i = 3; i < w; i += 10) {
       for (let j = 1; j < h - 1; j++) {
         const k = j * w + i,
-          x = i * 3 - 6 + dx[k],
-          y = j * 3 - 6 + dy[k]
-        if (j === 1) c.moveTo(x, y)
-        else c.lineTo(x, y)
+          [ox, oy] = surface.offset(i * 3 - 6, j * 3 - 6),
+          x = i * 3 - 6 + dx[k] + ox,
+          y = j * 3 - 6 + dy[k] + oy
+        if (j === 1) c.moveTo(x, y - 12)
+        else c.lineTo(x, y + (j === h - 2 ? 12 : 0))
       }
     }
     for (let j = 8; j < h; j += 10) {
       for (let i = 1; i < w - 1; i++) {
         const k = j * w + i,
-          x = i * 3 - 6 + dx[k],
-          y = j * 3 - 6 + dy[k]
-        if (i === 1) c.moveTo(x, y)
-        else c.lineTo(x, y)
+          [ox, oy] = surface.offset(i * 3 - 6, j * 3 - 6),
+          x = i * 3 - 6 + dx[k] + ox,
+          y = j * 3 - 6 + dy[k] + oy
+        if (i === 1) c.moveTo(x - 12, y)
+        else c.lineTo(x + (i === w - 2 ? 12 : 0), y)
       }
     }
     c.lineWidth = 2.2

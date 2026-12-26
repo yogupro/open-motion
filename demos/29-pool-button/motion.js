@@ -5,16 +5,16 @@ const water = createWater()
 const tau = Math.PI * 2
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
 new ResizeObserver(() => {
-  const scale = Math.min(2.5, (canvas.clientWidth * devicePixelRatio) / 820)
-  canvas.width = Math.round(820 * scale)
-  canvas.height = Math.round(428 * scale)
+  const scale = Math.min(2.5, (canvas.clientWidth * devicePixelRatio) / 1180)
+  canvas.width = Math.round(1180 * scale)
+  canvas.height = Math.round(788 * scale)
   c.setTransform(
-    canvas.width / 820,
+    canvas.width / 1180,
     0,
     0,
-    canvas.height / 428,
-    (100 * canvas.width) / 820,
-    (100 * canvas.height) / 428,
+    canvas.height / 788,
+    (280 * canvas.width) / 1180,
+    (280 * canvas.height) / 788,
   )
 }).observe(button)
 
@@ -90,11 +90,14 @@ const floats = bodies.map(([homeX, homeY, angle, shape], i) => ({
   letter: i < 4,
 }))
 const drops = []
+const surface = createSurface(c)
 let pointer = null,
+  idle = 0,
+  ripple = null,
   energy = 0
-function splash(x, y, power) {
+function splash(x, y, power, force = 1) {
   water.disturb(x, y, power, power > 5 ? 28 : 19)
-  energy = Math.min(1, energy + power * 0.09)
+  energy = Math.min(1, energy + power * 0.09 * force)
   for (let i = 0; i < Math.floor(power * 2); i++) {
     const a = Math.random() * tau,
       speed = 1 + Math.random() * power * 0.56
@@ -111,53 +114,94 @@ function splash(x, y, power) {
     const dx = b.x - x,
       dy = b.y - y,
       d = Math.hypot(dx, dy) || 1
-    const push = power * Math.exp(-d / 115) * (b.letter ? 1.7 : 0.72)
+    const push = power * force * Math.exp(-d / 94) * (b.letter ? 1.32 : 1.08)
     b.vx += (dx / d) * push
     b.vy += (dy / d) * push
-    b.spin += push * (dx > 0 ? 1 : -1) * 0.025
+    b.spin += push * (dx > 0 ? 1 : -1) * (b.letter ? 0.021 : 0.034)
   }
 }
 function track(e) {
   const rect = button.getBoundingClientRect()
   const x = ((e.clientX - rect.left) * 620) / rect.width,
     y = ((e.clientY - rect.top) * 228) / rect.height
+  if (surface.distance(x, y) > 0) {
+    leave(e)
+    return
+  }
   const distance = pointer ? Math.hypot(x - pointer.x, y - pointer.y) : 0
+  if (distance > 0) {
+    // 向池沿拉水时保留完整水波，降低对已归位文字的推力。
+    const outward = (surface.distance(x, y) - surface.distance(pointer.x, pointer.y)) / distance
+    const force = clamp(-surface.distance(x, y) / 77, 0.1, 1) * (1 - 0.94 * clamp(outward, 0, 1))
+    if (force > 0.75 && (idle < 24 || distance > 1.5)) idle = 0
+    splash(x, y, Math.min(4, distance * 0.15), force)
+  }
   pointer = { x, y }
-  if (distance > 0) splash(x, y, Math.min(3, distance * 0.12))
 }
 button.onpointerenter = button.onpointermove = track
+function plunge(x, y) {
+  ripple = { x, y, age: 0 }
+  idle = 0
+  splash(x, y, 9)
+}
 button.onpointerdown = (e) => {
   track(e)
-  splash(pointer.x, pointer.y, 10)
+  if (pointer) plunge(pointer.x, pointer.y)
 }
 button.onclick = (e) => {
-  if (!e.detail) splash(310, 114, 10)
+  if (!e.detail) plunge(310, 114)
 }
-button.onpointerleave = button.onpointercancel = () => {
-  if (pointer) splash(pointer.x, pointer.y, 3)
+function leave(e) {
+  if (!pointer) return
+  const rect = button.getBoundingClientRect()
+  const x = ((e.clientX - rect.left) * 620) / rect.width
+  const y = ((e.clientY - rect.top) * 228) / rect.height
+  const edge = surface.release(pointer, x, y)
+  splash(edge.x - edge.nx * 12, edge.y - edge.ny * 12, 5, 0.04)
+  energy *= 0.48
+  pointer = null
+}
+button.onpointerleave = leave
+button.onpointercancel = () => {
   pointer = null
 }
 button.onpointerup = (e) => {
-  if (e.pointerType !== 'mouse') pointer = null
+  if (e.pointerType === 'mouse') return
+  if (pointer && surface.distance(pointer.x, pointer.y) > -20) leave(e)
+  else pointer = null
 }
-
+window.addEventListener('pointermove', (e) => {
+  if (!surface.active() || pointer) return
+  const rect = button.getBoundingClientRect()
+  const x = ((e.clientX - rect.left) * 620) / rect.width
+  const y = ((e.clientY - rect.top) * 228) / rect.height
+  surface.trail(x, y)
+})
 function tick() {
+  surface.tick()
+  idle++
+  if (ripple) {
+    ripple.age++
+    if (ripple.age % 10 === 0) water.disturb(ripple.x, ripple.y, 12 - ripple.age * 0.18, 31)
+    if (ripple.age >= 40) ripple = null
+  }
   water.step()
   water.step()
-  energy *= 0.967
+  energy *= pointer && idle < 24 ? 0.967 : 0.916
   for (const b of floats) {
-    const spring = pointer ? 0.001 : 0.014
-    if (pointer) {
+    const spring = pointer && idle < 24 ? 0.00065 : 0.018
+    if (pointer && idle < 24) {
       const dx = b.x - pointer.x,
         dy = b.y - pointer.y,
         d = Math.hypot(dx, dy) || 1
-      const push = Math.max(0, 100 - d) * 0.026
+      const push = Math.max(0, 92 - d) * 0.013
       b.vx += (push * dx) / d
       b.vy += (push * dy) / d
     }
-    b.vx = (b.vx + (b.homeX - b.x) * spring) * 0.91
-    b.vy = (b.vy + (b.homeY - b.y) * spring) * 0.91
-    b.spin = (b.spin + (b.angle - b.a) * spring - b.vx * 0.0015) * 0.92
+    const drag = spring > 0.01 ? 0.82 : 0.927
+    b.vx = (b.vx + (b.homeX - b.x) * spring) * drag
+    b.vy = (b.vy + (b.homeY - b.y) * spring) * drag
+    b.spin = (b.spin + (b.angle - b.a) * spring - b.vx * 0.0015) * (b.letter ? drag : 0.92)
     b.x += b.vx
     b.y += b.vy
     b.a += b.spin
@@ -179,8 +223,8 @@ function tick() {
     const dx = b.x - clamp(b.x, 114, 506),
       dy = b.y - 114,
       d = Math.hypot(dx, dy)
-    if (d > 112 - b.radius) {
-      const excess = (d - 112 + b.radius) / d
+    if (d > 108 - b.radius) {
+      const excess = (d - 108 + b.radius) / d
       b.x -= dx * excess
       b.y -= dy * excess
       const bounce = (Math.max(0, b.vx * dx + b.vy * dy) * 1.5) / (d * d)
@@ -203,20 +247,16 @@ function bubble(x, y, r) {
   oval(x - r * 0.35, y - r * 0.46, r * 0.28, r * 0.24, 'white')
 }
 function draw(t) {
-  c.clearRect(-100, -100, 820, 428)
+  c.clearRect(-280, -280, 1180, 788)
   c.save()
-  c.beginPath()
-  c.roundRect(0, 0, 620, 228, 114)
-  c.clip()
-  water.draw(c, t)
-  c.lineWidth = 6
-  c.strokeStyle = '#104b7b44'
-  c.shadowColor = '#0b467a99'
-  c.shadowBlur = 11
-  c.beginPath()
-  c.roundRect(-2, -2, 624, 232, 116)
-  c.stroke()
-  c.shadowBlur = 0
+  const rim = surface.outline(pointer, energy, t)
+  surface.base(rim)
+  c.clip(rim)
+  water.draw(c, t, surface)
+  surface.highlight()
+  c.lineWidth = 3
+  c.strokeStyle = '#12457b45'
+  c.stroke(rim)
   for (let i = 0; i < 9; i++) {
     bubble(
       78 + i * 55 + 4 * Math.sin(i + t),
@@ -237,7 +277,9 @@ function draw(t) {
       c.shadowOffsetX = 9
       c.shadowOffsetY = 15
       c.fillStyle = '#061932'
-      c.globalAlpha = 1 - energy * 0.5 * (1 + Math.sin(i * 2 + t * 5)) * 0.75
+      const depth = energy * (1 + Math.sin(i * 2 + t * 5)) * 0.5
+      c.globalAlpha = 1 - depth * 0.85
+      if (depth > 0.3) c.filter = 'blur(' + depth * 3 + 'px)'
       c.fillText(b.shape, 0, 1)
     } else {
       c.save()
@@ -250,6 +292,7 @@ function draw(t) {
     c.restore()
   }
   c.restore()
+  surface.drawDrops()
   for (const p of drops) bubble(p.x, p.y, p.r * p.life)
 }
 let last = 0,

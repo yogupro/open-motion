@@ -20,13 +20,10 @@
         padding: 0;
         border: 0;
         border-radius: 999px;
-        background: #58c1de;
+        background: transparent;
         cursor: pointer;
         touch-action: none;
         -webkit-tap-highlight-color: transparent;
-        box-shadow:
-          0 2px 12px #17334f55,
-          5px 13px 22px -5px #154e7e66;
       }
       button:focus-visible {
         outline: 3px solid #12679b;
@@ -34,10 +31,10 @@
       }
       canvas {
         position: absolute;
-        width: 132.258%;
-        height: 187.719%;
-        top: -43.86%;
-        left: -16.129%;
+        width: 190.32258%;
+        height: 345.61404%;
+        top: -122.80702%;
+        left: -45.16129%;
         pointer-events: none;
       }
       @media (max-aspect-ratio: 1) {
@@ -50,6 +47,7 @@
   <body>
     <button aria-label="跃入水中"><canvas aria-hidden="true"></canvas></button>
     <script src="water.js"></script>
+    <script src="surface.js"></script>
     <script src="motion.js"></script>
   </body>
 </html>

@@ -210,6 +210,14 @@
       <a href="https://yogupro.github.io/open-motion/demos/28-coupon-dust/index.html">在线体验</a> · <a href="./demos/28-coupon-dust/README.md">案例资料</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/29-pool-button/index.html"><img src="./assets/29-pool-button.webp" alt="泳池按钮" width="480"></a><br>
+      <strong>泳池按钮</strong><br>
+      划过水面拨开文字和玩具，点击激起环形波纹。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/29-pool-button/index.html">在线体验</a> · <a href="./demos/29-pool-button/README.md">案例资料</a>
+    </td>
+  </tr>
 </table>
 
 ## 资料索引
@@ -244,6 +252,7 @@
 | Atlas 发布进度 | CSS + JavaScript | [界面入口](./demos/26-atlas-release/index.html) | [README](./demos/26-atlas-release/README.md) |
 | 弹性文件上传 | Canvas 2D + Pointer Events | [界面入口](./demos/27-elastic-upload/index.html) | [README](./demos/27-elastic-upload/README.md) |
 | 优惠券粒子转移 | Canvas 2D + Particles | [界面入口](./demos/28-coupon-dust/index.html) | [README](./demos/28-coupon-dust/README.md) |
+| 泳池按钮 | Canvas 2D + Waves | [界面入口](./demos/29-pool-button/index.html) | [README](./demos/29-pool-button/README.md) |
 
 ## Star History
 

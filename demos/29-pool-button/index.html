@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>泳池按钮</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100dvh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: white;
+      }
+      button {
+        position: relative;
+        width: min(67vw, 107vh, 820px);
+        aspect-ratio: 620/228;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: #58c1de;
+        cursor: pointer;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+        box-shadow:
+          0 2px 12px #17334f55,
+          5px 13px 22px -5px #154e7e66;
+      }
+      button:focus-visible {
+        outline: 3px solid #12679b;
+        outline-offset: 8px;
+      }
+      canvas {
+        position: absolute;
+        width: 132.258%;
+        height: 187.719%;
+        top: -43.86%;
+        left: -16.129%;
+        pointer-events: none;
+      }
+      @media (max-aspect-ratio: 1) {
+        button {
+          width: 88vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button aria-label="跃入水中"><canvas aria-hidden="true"></canvas></button>
+    <script src="water.js"></script>
+    <script src="motion.js"></script>
+  </body>
+</html>

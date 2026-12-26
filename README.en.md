@@ -210,6 +210,14 @@
       <a href="https://yogupro.github.io/open-motion/demos/28-coupon-dust/index.html">Live demo</a> · <a href="./demos/28-coupon-dust/README.md">Case notes</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/29-pool-button/index.html"><img src="./assets/29-pool-button.webp" alt="Pool Button" width="480"></a><br>
+      <strong>Pool Button</strong><br>
+      Sweep across the pool to scatter the characters and toys. Click to send a ripple across the tiles.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/29-pool-button/index.html">Live demo</a> · <a href="./demos/29-pool-button/README.md">Case notes</a>
+    </td>
+  </tr>
 </table>
 
 ## Source Index
@@ -244,6 +252,7 @@
 | Atlas Release | CSS + JavaScript | [Demo source](./demos/26-atlas-release/index.html) | [README](./demos/26-atlas-release/README.md) |
 | Elastic File Upload | Canvas 2D + Pointer Events | [Demo source](./demos/27-elastic-upload/index.html) | [README](./demos/27-elastic-upload/README.md) |
 | Coupon Dust | Canvas 2D + Particles | [Demo source](./demos/28-coupon-dust/index.html) | [README](./demos/28-coupon-dust/README.md) |
+| Pool Button | Canvas 2D + Waves | [Demo source](./demos/29-pool-button/index.html) | [README](./demos/29-pool-button/README.md) |
 
 ## Star History
 

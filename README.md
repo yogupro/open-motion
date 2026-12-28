@@ -217,6 +217,12 @@
       划过水面拨开文字和玩具，点击激起环形波纹。<br>
       <a href="https://yogupro.github.io/open-motion/demos/29-pool-button/index.html">在线体验</a> · <a href="./demos/29-pool-button/README.md">案例资料</a>
     </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/30-motion-dials/index.html"><img src="./assets/30-motion-dials.webp" alt="28 枚动态表盘" width="480"></a><br>
+      <strong>28 枚动态表盘</strong><br>
+      28 枚表盘同步循环，点击暂停，横向拖动查看细节。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/30-motion-dials/index.html">在线体验</a> · <a href="./demos/30-motion-dials/README.md">案例资料</a>
+    </td>
   </tr>
 </table>
 
@@ -253,6 +259,7 @@
 | 弹性文件上传 | Canvas 2D + Pointer Events | [界面入口](./demos/27-elastic-upload/index.html) | [README](./demos/27-elastic-upload/README.md) |
 | 优惠券粒子转移 | Canvas 2D + Particles | [界面入口](./demos/28-coupon-dust/index.html) | [README](./demos/28-coupon-dust/README.md) |
 | 泳池按钮 | Canvas 2D + Waves | [界面入口](./demos/29-pool-button/index.html) | [README](./demos/29-pool-button/README.md) |
+| 28 枚动态表盘 | Canvas 2D + Timeline | [界面入口](./demos/30-motion-dials/index.html) | [README](./demos/30-motion-dials/README.md) |
 
 ## Star History
 

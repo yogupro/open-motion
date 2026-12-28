@@ -217,6 +217,12 @@
       Sweep across the pool to scatter the characters and toys. Click to send a ripple across the tiles.<br>
       <a href="https://yogupro.github.io/open-motion/demos/29-pool-button/index.html">Live demo</a> · <a href="./demos/29-pool-button/README.md">Case notes</a>
     </td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/30-motion-dials/index.html"><img src="./assets/30-motion-dials.webp" alt="28 Animated Dials" width="480"></a><br>
+      <strong>28 Animated Dials</strong><br>
+      Watch 28 dials change over four seconds. Click to pause or drag to scrub.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/30-motion-dials/index.html">Live demo</a> · <a href="./demos/30-motion-dials/README.md">Case notes</a>
+    </td>
   </tr>
 </table>
 
@@ -253,6 +259,7 @@
 | Elastic File Upload | Canvas 2D + Pointer Events | [Demo source](./demos/27-elastic-upload/index.html) | [README](./demos/27-elastic-upload/README.md) |
 | Coupon Dust | Canvas 2D + Particles | [Demo source](./demos/28-coupon-dust/index.html) | [README](./demos/28-coupon-dust/README.md) |
 | Pool Button | Canvas 2D + Waves | [Demo source](./demos/29-pool-button/index.html) | [README](./demos/29-pool-button/README.md) |
+| 28 Animated Dials | Canvas 2D + Timeline | [Demo source](./demos/30-motion-dials/index.html) | [README](./demos/30-motion-dials/README.md) |
 
 ## Star History
 

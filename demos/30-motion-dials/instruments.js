@@ -144,29 +144,25 @@ function humidity(f) {
   text('%', 28, -63, 45, black, 460)
   text('Humidity', 0, -95, 13.5, ink, 390)
   text('Dew point 13°', 0, -32, 12.5, ink, 390)
-  const t = (turn * f) / 240
-  // 各层的平均高度和长短波振幅。所有相位在 4 秒内回到起点。
-  const heights = [-6.9, 1.2, 9.5, 18.5, 27.5, 36.5, 46, 55, 64, 73, 82, 91.5, 101, 111, 121, 131]
-  const previous = new Float32Array(125).fill(-40)
-  for (let i = 0; i < heights.length; i++) {
-    const z = min(1, i / 10)
-    const base = heights[i] + (1.77 + 0.9 * z) * cos(t + 2.6) + (0.25 + 0.45 * z) * cos(2 * t + 0.45)
+  const heights = [-7, 1, 9, 17, 26, 35, 44, 53, 63, 73, 83, 94, 106, 118]
+  const previous = new Float32Array(31).fill(-40)
+  waterOffsets.forEach((layer, i) => {
+    // 先沿时间插值，再用相邻控制点的切线连接波峰，避免水纹交叉。
+    const y = layer.map((offset, j) => {
+      previous[j] = max(previous[j] + 2.5, heights[i] + 0.5 + sample(f, offset) / 2)
+      return previous[j]
+    })
+    const slope = (j) => (y[min(j + 1, 30)] - y[max(j - 1, 0)]) / 6
     ctx.beginPath()
-    for (let x = -124; x <= 124; x += 2) {
-      const swell =
-        (1.46 + 1.2 * z) * cos(2 * t - 0.058 * x - 2.24 + 0.88 * sin(0.24 * i)) +
-        (0.38 + 2.85 * z * z) * cos(t - 0.019 * x + 1.6 + 0.5 * sin(0.8 * i))
-      const ripple =
-        (0.65 + 2.25 * z) * cos(3 * t - 0.1 * x - 2.15 + 0.26 * sin(i * 1.6)) +
-        (0.13 + 1.48 * z) * cos(5 * t - 0.136 * x + 2.5 + 2.3 * ease(i, 0, 5)) +
-        (0.24 + 0.4 * z) * cos(4 * t - 0.265 * x - 1.2 - 0.1 * i) +
-        (0.35 + 0.6 * z) * cos(3 * t - 0.056 * x - 0.4 * i)
-      const k = (x + 124) / 2
-      previous[k] = max(previous[k] + 3, base + swell + ripple)
-      ctx.lineTo(x, previous[k])
+    ctx.moveTo(-123, y[0])
+    ctx.lineTo(-120, y[0])
+    for (let j = 0; j < 30; j++) {
+      const x = j * 8 - 120
+      ctx.bezierCurveTo(x + 8 / 3, y[j] + slope(j), x + 16 / 3, y[j + 1] - slope(j + 1), x + 8, y[j + 1])
     }
+    ctx.lineTo(123, y[30])
     stroke(i ? black : orange, i ? 1 + i * 0.062 : 2)
-  }
+  })
 }
 
 function wind(f) {

@@ -202,40 +202,70 @@ function medication(f) {
   text('Next dose, 1 capsule', 0, 52, 14.5, grey)
 }
 
+// 每个关键帧依次记录帧号、半径、振幅、包络相位、亮线和暗线各三条的相位（度）。
+const paymentKeys = [
+  [0, 96.8, 10.1, 3, 86, 200, 324, 34, 161, 278],
+  [10, 96.8, 10.1, -4, 93, 219, 336, 28, 141, 265],
+  [20, 96.8, 10.1, -13, 105, 247, 356, 18, 114, 246],
+  [30, 96.8, 10.1, -22, 111, 276, 372, 12, 84, 226],
+  [40, 96.7, 10.6, -28, 119, 298, 388, 2, 62, 213],
+  [45, 96.5, 11.3, -32, 122, 307, 396, -2, 48, 206],
+  [50, 95.1, 11.2, -37, 128, 326, 405, -8, 32, 192],
+  [55, 91.5, 9.8, -47, 138, 352, 425, -18, 8, 172],
+  [60, 87.3, 4.3, -65, 155, 410, 450, -35, -50, 145],
+  [65, 85.7, 0.6, -80, 170, 440, 470, -50, -80, 130],
+  [68, 85.3, 0, -85, 180, 450, 480, -60, -90, 120],
+  [86, 85.3, 0, 95, -100, 60, 200, 160, 200, 0],
+  [92, 81.6, 0, 95, -120, -95, -50, 240, 335, 410],
+  [94, 86, 4, 96, -104, -55, 10, 224, 295, 350],
+  [97, 93, 8, 87, -58, 31, 129, 178, 209, 231],
+  [100, 96, 10.5, 80, -24, 97, 222, 144, 143, 138],
+  [103, 97, 12, 77, -5, 139, 285, 125, 101, 75],
+  [105, 97.6, 12.4, 74, 5, 161, 315, 115, 79, 44],
+  [108, 98, 13, 71, 17, 184, 349, 103, 56, 9],
+  [110, 98, 13, 68, 22, 194, 364, 98, 45, -4],
+  [115, 98, 13, 62, 31, 210, 389, 89, 30, -31],
+  [120, 98, 13, 57, 40, 220, 399, 86, 26, -44],
+  [130, 97.8, 12.6, 54, 42, 226, 406, 82, 22, -60],
+  [140, 97.4, 12.2, 51, 42, 226, 410, 80, 18, -60],
+  [150, 97, 11.6, 48, 42, 234, 426, 76, 8, -66],
+  [160, 96.8, 10.5, 41, 48, 244, 440, 74, -4, -80],
+  [180, 96.8, 10.1, 32, 58, 264, 470, 62, -24, -108],
+  [200, 96.8, 10.1, 21, 66, 284, 500, 58, -44, -138],
+  [220, 96.8, 10.1, 10, 76, 302, 530, 46, -64, -168],
+  [240, 96.8, 10.1, 3, 86, 324, 560, 34, -82, -199],
+]
+
 function payment(f) {
   ctx.translate(0, -0.35)
-  const t = (turn * f) / 240
-  const collapse = ease(f, 41, 70) - ease(f, 92, 101)
-  const burst = ease(f, 91, 102) - ease(f, 113, 161)
-  const radius = 96 - 11 * collapse + 1.7 * burst - 3 * (ease(f, 86, 92) - ease(f, 92, 96))
-  const billow = (9.1 + burst * 6.4 + 3.6 * cos(t * 3) ** 2) * (1 - collapse)
-  const twist = sample(
-    f,
-    [
-      0, 0.1, 0.3, 0.68, 1, 1.25, 2, 2, 2, 2, 0.55, 0.65, 0.75, 0.8, 0.82, 0.9, 0.94, 1, 1.1, 1.3, 1.55, 1.83,
-      2.01, 2.06,
-    ],
-    turn / 3,
-  )
-  const split = ease(f, 10, 55) - ease(f, 61, 72) + ease(f, 93, 115) - ease(f, 141, 212)
+  const next = paymentKeys.findIndex(([at]) => at > f)
+  const from = paymentKeys[next - 1]
+  const to = paymentKeys[next]
+  const u = (f - from[0]) / (to[0] - from[0])
+  const [, radius, amplitude, envelope, ...phases] = from.map((v, i) => mix(v, to[i], u))
   arc(117, 0, 360, '#303134')
-  if (billow > 0) {
-    // 支付时先把交织的曲线束收成单环，再随脉冲向外张开。
-    for (let j = 0; j < 6; j++) {
+  if (amplitude > 0) {
+    phases.forEach((phase, j) => {
+      const offset = (j < 3 ? envelope : -envelope) * rad
       ctx.beginPath()
-      for (let i = 0; i <= 432; i++) {
-        const a = (turn * i) / 432
-        const phase = ((j % 3) - 1) * (turn / 3 - 0.72 * split)
-        const edge = j < 3 ? 1 : -1
-        const amplitude = billow * (0.82 + 0.18 * cos(6 * a))
-        const r = radius + amplitude * cos(18 * a - twist + phase + edge * (0.45 + 0.23 * sin(6 * a + 2 * t)))
+      for (let i = 0; i <= 576; i++) {
+        const a = (turn * i) / 576
+        const r = radius + amplitude * (1 + 0.4 * cos(6 * a + offset)) * cos(18 * a - phase * rad)
         ctx.lineTo(r * sin(a), -r * cos(a))
       }
-      stroke('#eeeff1be', 0.8)
-    }
+      stroke(j < 3 ? '#eeeff1de' : '#eeeff18a', 0.83)
+    })
   } else arc(radius, 0, 360, white, 1)
+  // 成功时，交错的两圈短线从编织环中向外闪出。
+  const flash = ease(f, 92, 99) - ease(f, 102, 111)
+  if (flash > 0) {
+    for (let i = 0; i < 36; i++) {
+      const length = (i % 2 ? 19 : 13) * flash
+      ray(i * 10 + 5, radius, radius + length, 'rgba(244,245,247,0.45)', flash)
+    }
+  }
   const sweep = ease(f, 61, 85)
-  const release = ease(f, 101, 126)
+  const release = ease(f, 103, 126)
   if (sweep > release) arc(radius, 360 * release, 360 * sweep, orange, 2.6)
 
   // 成功反馈的两个扩散圈相差 7 帧。

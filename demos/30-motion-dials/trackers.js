@@ -1,29 +1,23 @@
 'use strict'
 
 function energy(f) {
-  const surface = sample(
-    f,
-    [60, 56, 55, 59, 78, 95, 102, 100, 99, 101, 101, 99, 100, 100, 99, 97, 89, 80, 73, 70, 65, 62, 61, 61],
-  )
   const level = 76 + 14 * ease(f, 27, 62)
-  const t = (turn * f) / 240
-  // 六边形排列，圆点在能量边缘缩小并变色。
+  const limits = [10, 9.5, 9, 9.5, 9, 8.5, 8, 7.5, 7, 5.5, 4, 2.5]
+  const edge = energyEdge.map((column) => sample(f, column) / 10)
   for (let row = -11; row <= 11; row++) {
-    const y = row * 9.94 - 0.27
-    for (let col = -10; col <= 10; col++) {
-      const x = (col + (row % 2) * 0.5) * 11.46
-      const r = Math.hypot(x, y)
-      if (r < 51 || r > 116) continue
-      const depth = y + surface
-      const crest = depth + sin(x * 0.038 + t * 3) * 3.1 + sin(x * 0.13 - t * 4) * 1.5
-      const size =
-        1.18 + 0.0325 * depth + 0.34 * cos(depth * 0.077 - 2 * t - 2.1) + 0.12 * cos(x * 0.056 - 3 * t + 1.4)
-      dot(
-        x,
-        y,
-        crest < -5 ? 0.65 : abs(crest) <= 5 ? 2.13 : min(5.24, max(1.5, size)),
-        crest < -5 ? ash : crest <= 5 ? orange : black,
-      )
+    const y = row * 9.9 - 0.28
+    const limit = limits[abs(row)]
+    const radii = energyRadii[row + 11]?.map((points) => sample(f, points) / 10 + 0.09)
+    for (let col = -limit; col <= limit; col++) {
+      const x = col * 11.43
+      if (Math.hypot(x, y) <= 51) continue
+      const depth = row + (edge[10 + floor(col)] + edge[10 + Math.ceil(col)]) / 2
+      const u = clamp((col + 8) / 16) * 4
+      const j = min(3, floor(u))
+      const size = radii ? mix(radii[j], radii[j + 1], u - j) : 5.35
+      if (depth < -0.5) dot(x, y, 0.65, ash)
+      else if (depth <= 0.5) dot(x, y, 2.2, orange)
+      else dot(x, y, size, black)
     }
   }
   roll(

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小羊加载进度条 · OpenMotion</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; display: grid; place-items: center; grid-template-rows: 100%; height: 100dvh; background: #eee3ce; overflow: hidden }
+    canvas { width: min(100vw, 160dvh); aspect-ratio: 4/3; display: block; cursor: pointer; touch-action: pan-y }
+    canvas:focus-visible { outline: 2px solid #594632; outline-offset: -3px }
+  </style>
+</head>
+<body>
+  <canvas width="1440" height="1080" tabindex="0" role="button" aria-label="小羊加载动画，点击或按空格暂停和继续，横向拖动或用方向键逐帧查看"></canvas>
+  <script src="scene.js"></script>
+  <script src="wool.js"></script>
+  <script src="sheep.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>

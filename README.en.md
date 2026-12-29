@@ -224,6 +224,16 @@
       <a href="https://yogupro.github.io/open-motion/demos/30-motion-dials/index.html">Live demo</a> · <a href="./demos/30-motion-dials/README.md">Case notes</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html"><img src="./assets/31-sheep-loader.webp" alt="Sheep Loader" width="480"></a><br>
+      <strong>Sheep Loader</strong><br>
+      The last sheep gets stuck at 99%, backs up and tries again.<br>
+      <a href="https://x.com/rohangotwal">Rohan Gotwal</a> · <a href="https://x.com/rohangotwal/status/2137534045320086006">Original post</a><br>
+      <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html">Live demo</a> · <a href="./demos/31-sheep-loader/README.md">Case notes</a>
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Source Index
@@ -260,6 +270,7 @@
 | Coupon Dust | Canvas 2D + Particles | [Demo source](./demos/28-coupon-dust/index.html) | [README](./demos/28-coupon-dust/README.md) |
 | Pool Button | Canvas 2D + Waves | [Demo source](./demos/29-pool-button/index.html) | [README](./demos/29-pool-button/README.md) |
 | 28 Animated Dials | Canvas 2D + Timeline | [Demo source](./demos/30-motion-dials/index.html) | [README](./demos/30-motion-dials/README.md) |
+| Sheep Loader | Canvas 2D + Timeline | [Demo source](./demos/31-sheep-loader/index.html) | [README](./demos/31-sheep-loader/README.md) |
 
 ## Star History
 

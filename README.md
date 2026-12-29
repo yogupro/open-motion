@@ -224,6 +224,16 @@
       <a href="https://yogupro.github.io/open-motion/demos/30-motion-dials/index.html">在线体验</a> · <a href="./demos/30-motion-dials/README.md">案例资料</a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html"><img src="./assets/31-sheep-loader.webp" alt="小羊加载进度条" width="480"></a><br>
+      <strong>小羊加载进度条</strong><br>
+      最后一只羊卡在 99%，退后助跑，再次越栏。<br>
+      <a href="https://x.com/rohangotwal">Rohan Gotwal</a> · <a href="https://x.com/rohangotwal/status/2137534045320086006">原帖</a><br>
+      <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html">在线体验</a> · <a href="./demos/31-sheep-loader/README.md">案例资料</a>
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## 资料索引
@@ -260,6 +270,7 @@
 | 优惠券粒子转移 | Canvas 2D + Particles | [界面入口](./demos/28-coupon-dust/index.html) | [README](./demos/28-coupon-dust/README.md) |
 | 泳池按钮 | Canvas 2D + Waves | [界面入口](./demos/29-pool-button/index.html) | [README](./demos/29-pool-button/README.md) |
 | 28 枚动态表盘 | Canvas 2D + Timeline | [界面入口](./demos/30-motion-dials/index.html) | [README](./demos/30-motion-dials/README.md) |
+| 小羊加载进度条 | Canvas 2D + Timeline | [界面入口](./demos/31-sheep-loader/index.html) | [README](./demos/31-sheep-loader/README.md) |
 
 ## Star History
 

@@ -58,10 +58,10 @@
   </tr>
   <tr valign="top">
     <td width="50%">
-      <a href="https://yogupro.github.io/open-motion/demos/08-kippe-progress-motion/index.html"><img src="./assets/08-kippe-progress-motion.webp" alt="暂停中的进度线在端点附近折出波形" width="480"></a><br>
+      <a href="https://yogupro.github.io/open-motion/demos/08-progress-motion/index.html"><img src="./assets/08-progress-motion.webp" alt="暂停中的进度线在端点附近折出波形" width="480"></a><br>
       <strong>进度线的暂停与回弹</strong><br>
       暂停时进度线折起，继续时从折痕处展开并接着前进。<br>
-      <a href="https://yogupro.github.io/open-motion/demos/08-kippe-progress-motion/index.html">在线体验</a> · <a href="./demos/08-kippe-progress-motion/README.md">案例资料</a>
+      <a href="https://yogupro.github.io/open-motion/demos/08-progress-motion/index.html">在线体验</a> · <a href="./demos/08-progress-motion/README.md">案例资料</a>
     </td>
     <td width="50%">
       <a href="https://yogupro.github.io/open-motion/demos/09-cutout-particles-webgl/index.html"><img src="./assets/09-cutout-particles-webgl.webp" alt="柠檬主体浮出背景并形成贴纸白边" width="480"></a><br>
@@ -86,10 +86,10 @@
   </tr>
   <tr valign="top">
     <td width="50%">
-      <a href="https://yogupro.github.io/open-motion/demos/11-anuar-node-connections/index.html"><img src="./assets/11-anuar-node-connections.webp" alt="文档接入、内容解析和索引写入节点之间亮起连线" width="480"></a><br>
+      <a href="https://yogupro.github.io/open-motion/demos/11-node-connections/index.html"><img src="./assets/11-node-connections.webp" alt="文档接入、内容解析和索引写入节点之间亮起连线" width="480"></a><br>
       <strong>文档索引工作流</strong><br>
       启动工作流后，数据包沿连线依次经过接入、解析和索引写入。<br>
-      <a href="https://yogupro.github.io/open-motion/demos/11-anuar-node-connections/index.html">在线体验</a> · <a href="./demos/11-anuar-node-connections/README.md">案例资料</a>
+      <a href="https://yogupro.github.io/open-motion/demos/11-node-connections/index.html">在线体验</a> · <a href="./demos/11-node-connections/README.md">案例资料</a>
     </td>
     <td width="50%">
       <a href="https://yogupro.github.io/open-motion/demos/12-voice-particles-webgl/index.html"><img src="./assets/12-voice-particles-webgl.webp" alt="两个深色语音面板底部呈现彩色粒子声波" width="480"></a><br>
@@ -229,7 +229,6 @@
       <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html"><img src="./assets/31-sheep-loader.webp" alt="小羊加载进度条" width="480"></a><br>
       <strong>小羊加载进度条</strong><br>
       最后一只羊卡在 99%，退后助跑，再次越栏。<br>
-      <a href="https://x.com/rohangotwal">Rohan Gotwal</a> · <a href="https://x.com/rohangotwal/status/2137534045320086006">原帖</a><br>
       <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html">在线体验</a> · <a href="./demos/31-sheep-loader/README.md">案例资料</a>
     </td>
     <td width="50%"></td>
@@ -246,11 +245,11 @@
 | Agent Orb | WebGL 点阵球 | [界面入口](./demos/02-agent-orb/index.html) | [README](./demos/02-agent-orb/README.md) |
 | Codex Ultra 能量滑轨 | 弹簧与 WebGL | [界面入口](./demos/01-codex-ultra-slider/codex-ultra-slider.html) | [README](./demos/01-codex-ultra-slider/README.md) · [原理速查手册](./demos/01-codex-ultra-slider/Codex-Ultra-微交互原理速查手册.md) |
 | 导出光带 | WebGL 着色器 | [单文件 HTML](./demos/03-webgl-loading/index.html) | [README](./demos/03-webgl-loading/README.md) · [原理速查手册](./demos/03-webgl-loading/导出光带-微交互原理速查手册.md) |
-| 进度线的暂停与回弹 | SVG 与弹簧 | [界面入口](./demos/08-kippe-progress-motion/index.html) | [README](./demos/08-kippe-progress-motion/README.md) |
+| 进度线的暂停与回弹 | SVG 与弹簧 | [界面入口](./demos/08-progress-motion/index.html) | [README](./demos/08-progress-motion/README.md) |
 | 抠图粒子消散与高光描边 | WebGL 2 粒子 | [界面入口](./demos/09-cutout-particles-webgl/index.html) | [README](./demos/09-cutout-particles-webgl/README.md) |
 | 流光棱镜微交互按钮 | CSS Houdini | [界面入口](./demos/10-tactile-button/index.html) | [README](./demos/10-tactile-button/README.md) |
 | 上滑转账 | 手势与 WebGL | [界面入口](./demos/04-swipe-send/index.html) | [README](./demos/04-swipe-send/README.md) · [原理速查手册](./demos/04-swipe-send/上滑转账-微交互原理速查手册.md) |
-| 文档索引工作流 | Vue Flow 与 WebGL | [界面入口](./demos/11-anuar-node-connections/index.html) | [README](./demos/11-anuar-node-connections/README.md) |
+| 文档索引工作流 | Vue Flow 与 WebGL | [界面入口](./demos/11-node-connections/index.html) | [README](./demos/11-node-connections/README.md) |
 | 语音助手 · 粒子声波 | WebGL 粒子 | [界面入口](./demos/12-voice-particles-webgl/index.html) | [README](./demos/12-voice-particles-webgl/README.md) |
 | 卡片状态切换 · 光带折射 | WebGL 折射 | [界面入口](./demos/13-prism-transitions-webgl/index.html) | [README](./demos/13-prism-transitions-webgl/README.md) |
 | 3D 光谱文字丝带 | WebGL 3D 文字 | [界面入口](./demos/14-kinetic-type-ribbons-webgl/index.html) | [README](./demos/14-kinetic-type-ribbons-webgl/README.md) |

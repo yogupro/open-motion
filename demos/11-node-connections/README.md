@@ -7,4 +7,4 @@
 - [wires.js](./wires.js) 以 WebGL 绘制连线和插口，并提供 Canvas 2D 回退。
 - [vendor](./vendor/) 包含 Vue、Vue Flow 及其许可证。
 
-[在线体验](https://yogupro.github.io/open-motion/demos/11-anuar-node-connections/index.html)
+[在线体验](https://yogupro.github.io/open-motion/demos/11-node-connections/index.html)

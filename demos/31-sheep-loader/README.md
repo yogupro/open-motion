@@ -2,8 +2,6 @@
 
 ![小羊加载进度条](../../assets/31-sheep-loader.webp)
 
-原作者 [Rohan Gotwal（@rohangotwal）](https://x.com/rohangotwal) · [原帖「I created a loading UI but it's Sheep Edition 🐑」](https://x.com/rohangotwal/status/2137534045320086006)
-
 小羊依次跳过木栏，挤进草地进度条。最后一只没跳过去，进度停在 99%。它翻身站起，后退助跑，跳进队伍。加载完成后，羊群四散，羊毛飘落，留下一只小羊开始下一轮。
 
 ## 动效与源码

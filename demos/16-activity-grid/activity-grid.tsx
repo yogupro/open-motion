@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ActivityGrid, from https://motion-brew.com/components/activity-grid
+ * ActivityGrid
  *
  * One self contained file: the component, its animated icons and the cn()
  * helper. Needs React 18 or 19 and Tailwind CSS v4.

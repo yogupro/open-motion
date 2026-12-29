@@ -4,4 +4,4 @@
 
 [界面源码](./index.html) 用 SVG 路径绘制进度线，用弹簧分别驱动凹槽的深度与宽度。暂停和继续共享同一条动画时间轴。
 
-[在线体验](https://yogupro.github.io/open-motion/demos/08-kippe-progress-motion/index.html)
+[在线体验](https://yogupro.github.io/open-motion/demos/08-progress-motion/index.html)

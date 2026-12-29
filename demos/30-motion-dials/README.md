@@ -2,7 +2,7 @@
 
 ![28 枚动态表盘](../../assets/30-motion-dials.webp)
 
-参考 Divan Raj（@desdivj）的 [Motion is pure bliss.](https://x.com/desdivj/status/2136783685668245675)。4 列、7 行的表盘共享 4 秒时间轴。所有图形和读数均由 Canvas 2D 实时绘制，数据为本地模拟。
+4 列、7 行的表盘共享 4 秒时间轴。所有图形和读数均由 Canvas 2D 实时绘制，数据为本地模拟。
 
 点击或按空格暂停与继续，横向拖动定位时间，左右方向键逐帧查看。启用系统「减少动态效果」时，默认停在首帧。
 

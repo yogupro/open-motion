@@ -19,10 +19,10 @@
       '05-liquid-dock',
       '06-before-after-physics',
       '07-patient-funnel-webgl',
-      '08-kippe-progress-motion',
+      '08-progress-motion',
       '09-cutout-particles-webgl',
       '10-tactile-button',
-      '11-anuar-node-connections',
+      '11-node-connections',
       '12-voice-particles-webgl',
       '13-prism-transitions-webgl',
       '14-kinetic-type-ribbons-webgl',
@@ -39,7 +39,10 @@
     };
     const base = location.pathname.startsWith('/open-motion/') ? '/open-motion/' : '/';
     document.querySelector('#home').href = base;
-    const oldDemo = /^([^/]+)(?:\/([^/]*))?$/.exec(location.pathname.slice(base.length));
+    // Normalize older demo URLs before checking the allowed entries.
+    const path = location.pathname.slice(base.length)
+      .replace(/^(?:demos\/)?(08|11)-[a-z]+-(?=progress-motion|node-connections)/, '$1-');
+    const oldDemo = /^([^/]+)(?:\/([^/]*))?$/.exec(path);
     if (oldDemo && legacyDemos.has(oldDemo[1])) {
       const [, demo, file] = oldDemo;
       const entry = entryFiles[demo] || 'index.html';

@@ -58,10 +58,10 @@
   </tr>
   <tr valign="top">
     <td width="50%">
-      <a href="https://yogupro.github.io/open-motion/demos/08-kippe-progress-motion/index.html"><img src="./assets/08-kippe-progress-motion.webp" alt="A paused progress line bent into a wave near its endpoint" width="480"></a><br>
+      <a href="https://yogupro.github.io/open-motion/demos/08-progress-motion/index.html"><img src="./assets/08-progress-motion.webp" alt="A paused progress line bent into a wave near its endpoint" width="480"></a><br>
       <strong>Progress Line Pause and Springback</strong><br>
       The line folds when paused, then unfolds from the bend and continues when resumed.<br>
-      <a href="https://yogupro.github.io/open-motion/demos/08-kippe-progress-motion/index.html">Live demo</a> · <a href="./demos/08-kippe-progress-motion/README.md">Case notes</a>
+      <a href="https://yogupro.github.io/open-motion/demos/08-progress-motion/index.html">Live demo</a> · <a href="./demos/08-progress-motion/README.md">Case notes</a>
     </td>
     <td width="50%">
       <a href="https://yogupro.github.io/open-motion/demos/09-cutout-particles-webgl/index.html"><img src="./assets/09-cutout-particles-webgl.webp" alt="A lemon lifts away from the background and gains a white sticker outline" width="480"></a><br>
@@ -86,10 +86,10 @@
   </tr>
   <tr valign="top">
     <td width="50%">
-      <a href="https://yogupro.github.io/open-motion/demos/11-anuar-node-connections/index.html"><img src="./assets/11-anuar-node-connections.webp" alt="Illuminated connections between document intake, parsing, and index writing nodes" width="480"></a><br>
+      <a href="https://yogupro.github.io/open-motion/demos/11-node-connections/index.html"><img src="./assets/11-node-connections.webp" alt="Illuminated connections between document intake, parsing, and index writing nodes" width="480"></a><br>
       <strong>Document Indexing Workflow</strong><br>
       Start the workflow to watch data packets move through intake, parsing, and index writing.<br>
-      <a href="https://yogupro.github.io/open-motion/demos/11-anuar-node-connections/index.html">Live demo</a> · <a href="./demos/11-anuar-node-connections/README.md">Case notes</a>
+      <a href="https://yogupro.github.io/open-motion/demos/11-node-connections/index.html">Live demo</a> · <a href="./demos/11-node-connections/README.md">Case notes</a>
     </td>
     <td width="50%">
       <a href="https://yogupro.github.io/open-motion/demos/12-voice-particles-webgl/index.html"><img src="./assets/12-voice-particles-webgl.webp" alt="Colorful particle waves along the bottom of two dark voice panels" width="480"></a><br>
@@ -229,7 +229,6 @@
       <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html"><img src="./assets/31-sheep-loader.webp" alt="Sheep Loader" width="480"></a><br>
       <strong>Sheep Loader</strong><br>
       The last sheep gets stuck at 99%, backs up and tries again.<br>
-      <a href="https://x.com/rohangotwal">Rohan Gotwal</a> · <a href="https://x.com/rohangotwal/status/2137534045320086006">Original post</a><br>
       <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html">Live demo</a> · <a href="./demos/31-sheep-loader/README.md">Case notes</a>
     </td>
     <td width="50%"></td>
@@ -246,11 +245,11 @@
 | Agent Orb | WebGL point-cloud sphere | [Demo source](./demos/02-agent-orb/index.html) | [README](./demos/02-agent-orb/README.md) |
 | Codex Ultra Power Slider | Springs and WebGL | [Demo source](./demos/01-codex-ultra-slider/codex-ultra-slider.html) | [README](./demos/01-codex-ultra-slider/README.md) · [Quick reference](./demos/01-codex-ultra-slider/Codex-Ultra-微交互原理速查手册.md) |
 | Export Progress Glow | WebGL shaders | [Single-file HTML](./demos/03-webgl-loading/index.html) | [README](./demos/03-webgl-loading/README.md) · [Quick reference](./demos/03-webgl-loading/导出光带-微交互原理速查手册.md) |
-| Progress Line Pause and Springback | SVG and springs | [Demo source](./demos/08-kippe-progress-motion/index.html) | [README](./demos/08-kippe-progress-motion/README.md) |
+| Progress Line Pause and Springback | SVG and springs | [Demo source](./demos/08-progress-motion/index.html) | [README](./demos/08-progress-motion/README.md) |
 | Cutout Particles and Highlight Outline | WebGL 2 particles | [Demo source](./demos/09-cutout-particles-webgl/index.html) | [README](./demos/09-cutout-particles-webgl/README.md) |
 | Prism Glow Button | CSS Houdini | [Demo source](./demos/10-tactile-button/index.html) | [README](./demos/10-tactile-button/README.md) |
 | Swipe to Send | Gestures and WebGL | [Demo source](./demos/04-swipe-send/index.html) | [README](./demos/04-swipe-send/README.md) · [Quick reference](./demos/04-swipe-send/上滑转账-微交互原理速查手册.md) |
-| Document Indexing Workflow | Vue Flow and WebGL | [Demo source](./demos/11-anuar-node-connections/index.html) | [README](./demos/11-anuar-node-connections/README.md) |
+| Document Indexing Workflow | Vue Flow and WebGL | [Demo source](./demos/11-node-connections/index.html) | [README](./demos/11-node-connections/README.md) |
 | Voice Assistant Particle Waves | WebGL particles | [Demo source](./demos/12-voice-particles-webgl/index.html) | [README](./demos/12-voice-particles-webgl/README.md) |
 | Refractive Card Transitions | WebGL refraction | [Demo source](./demos/13-prism-transitions-webgl/index.html) | [README](./demos/13-prism-transitions-webgl/README.md) |
 | 3D Spectrum Text Ribbons | WebGL 3D typography | [Demo source](./demos/14-kinetic-type-ribbons-webgl/index.html) | [README](./demos/14-kinetic-type-ribbons-webgl/README.md) |

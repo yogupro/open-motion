@@ -231,7 +231,12 @@
       最后一只羊卡在 99%，退后助跑，再次越栏。<br>
       <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html">在线体验</a> · <a href="./demos/31-sheep-loader/README.md">案例资料</a>
     </td>
-    <td width="50%"></td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/32-pearl-captcha/index.html"><img src="./assets/32-pearl-captcha.webp" alt="珍珠滑块验证" width="480"></a><br>
+      <strong>珍珠滑块验证</strong><br>
+      拖动滑块，把珍珠还给少女。蓝金色笔触从她身后散开。<br>
+      <a href="https://yogupro.github.io/open-motion/demos/32-pearl-captcha/index.html">在线体验</a> · <a href="./demos/32-pearl-captcha/README.md">案例资料</a>
+    </td>
   </tr>
 </table>
 
@@ -270,6 +275,7 @@
 | 泳池按钮 | Canvas 2D + Waves | [界面入口](./demos/29-pool-button/index.html) | [README](./demos/29-pool-button/README.md) |
 | 28 枚动态表盘 | Canvas 2D + Timeline | [界面入口](./demos/30-motion-dials/index.html) | [README](./demos/30-motion-dials/README.md) |
 | 小羊加载进度条 | Canvas 2D + Timeline | [界面入口](./demos/31-sheep-loader/index.html) | [README](./demos/31-sheep-loader/README.md) |
+| 珍珠滑块验证 | Canvas 2D + Particles | [界面入口](./demos/32-pearl-captcha/index.html) | [README](./demos/32-pearl-captcha/README.md) |
 
 ## Star History
 

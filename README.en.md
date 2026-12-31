@@ -231,7 +231,12 @@
       The last sheep gets stuck at 99%, backs up and tries again.<br>
       <a href="https://yogupro.github.io/open-motion/demos/31-sheep-loader/index.html">Live demo</a> · <a href="./demos/31-sheep-loader/README.md">Case notes</a>
     </td>
-    <td width="50%"></td>
+    <td width="50%">
+      <a href="https://yogupro.github.io/open-motion/demos/32-pearl-captcha/index.html"><img src="./assets/32-pearl-captcha.webp" alt="Pearl Slider" width="480"></a><br>
+      <strong>Pearl Slider</strong><br>
+      Slide the pearl back to her ear to release a burst of blue and gold brushstrokes.<br>
+      <a href="https://yogupro.github.io/open-motion/demos/32-pearl-captcha/index.html">Live demo</a> · <a href="./demos/32-pearl-captcha/README.md">Case notes</a>
+    </td>
   </tr>
 </table>
 
@@ -270,6 +275,7 @@
 | Pool Button | Canvas 2D + Waves | [Demo source](./demos/29-pool-button/index.html) | [README](./demos/29-pool-button/README.md) |
 | 28 Animated Dials | Canvas 2D + Timeline | [Demo source](./demos/30-motion-dials/index.html) | [README](./demos/30-motion-dials/README.md) |
 | Sheep Loader | Canvas 2D + Timeline | [Demo source](./demos/31-sheep-loader/index.html) | [README](./demos/31-sheep-loader/README.md) |
+| Pearl Slider | Canvas 2D + Particles | [Demo source](./demos/32-pearl-captcha/index.html) | [README](./demos/32-pearl-captcha/README.md) |
 
 ## Star History
 
